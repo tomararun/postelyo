@@ -1,9 +1,16 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Archivo, Archivo_Narrow, Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
+// Station board world (public site; the dashboard moves over in step B).
+const archivo = Archivo({ subsets: ['latin'], display: 'swap', variable: '--font-archivo' });
+const archivoNarrow = Archivo_Narrow({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-archivo-narrow',
+});
 
 const siteUrl = process.env['APP_BASE_URL'] ?? 'http://localhost:3001';
 const description =
@@ -40,7 +47,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     // Browser extensions (scroll lockers, translators, password managers) add attributes such as
     // style="overflow…" to <html>/<body> before React hydrates. suppressHydrationWarning ignores
     // attribute differences on these two elements only; mismatches inside the page still report.
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${archivo.variable} ${archivoNarrow.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-screen antialiased" suppressHydrationWarning>
         {children}
       </body>

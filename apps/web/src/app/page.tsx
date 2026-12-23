@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Icon, type IconName } from '@/components/icons';
-import { Check, PlanCards } from '@/components/plan-cards';
-import { CtaLink, Eyebrow, SiteFooter, SiteHeader } from '@/components/site';
+import { DeparturesBoard } from '@/components/departures-board';
+import { PlanCards } from '@/components/plan-cards';
+import { CtaLink, SignupForm, SiteFooter, SiteHeader } from '@/components/site';
+import { StatusLabel } from '@/components/status';
 import { getMe } from '@/lib/api';
 import { loadPlans } from '@/lib/plans';
 
@@ -13,52 +14,84 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const STEPS: { title: string; body: string }[] = [
+const STOPS: { title: string; body: string; card: [string, ReactNode][] }[] = [
   {
-    title: 'Connect your Notion',
-    body: 'Sign in, connect Notion in one click and pick a page. Postelyo creates a ready-made content calendar, or uses the database you already have.',
+    title: 'Set the page to Scheduled',
+    body: 'Write in your Notion content database as you do today. Pick the platforms and a date, then flip Status to Scheduled.',
+    card: [
+      ['Status', 'Scheduled'],
+      ['Platforms', 'LinkedIn, X'],
+      ['Publish Date', 'Tue 14 Jan, 09:00'],
+    ],
   },
   {
-    title: 'Connect your social accounts',
-    body: 'Link LinkedIn profiles and Pages, X, Facebook Pages and Instagram. Tokens are encrypted and never leave Postelyo.',
+    title: 'Postelyo publishes it once',
+    body: 'At the scheduled time the post goes out to every platform you picked, with its own text per platform if you wrote one.',
+    card: [
+      ['LinkedIn', <StatusLabel key="li" status="published" />],
+      ['X', <StatusLabel key="x" status="published" />],
+      ['Published At', '09:00'],
+    ],
   },
   {
-    title: 'Set a page to Scheduled',
-    body: 'Write in Notion, pick platforms and a date, flip the status. Postelyo publishes on time and writes the live link back to the page.',
+    title: 'The result lands on the page',
+    body: 'Postelyo Status, the live links and, later, impressions and clicks are written back to the same Notion page.',
+    card: [
+      ['Postelyo Status', <StatusLabel key="ps" status="published" />],
+      ['Published URLs', 'linkedin.com/…, x.com/…'],
+      ['Impressions', '1,284'],
+    ],
   },
 ];
 
-const FEATURES: { icon: IconName; title: string; body: string }[] = [
+const OUTAGE: {
+  time: string;
+  event: string;
+  status?: 'scheduled' | 'publishing' | 'published_late';
+}[] = [
+  { time: '08:55', event: 'Worker stops responding. An operational alert goes out.' },
   {
-    icon: 'posts',
-    title: 'Notion is your calendar',
-    body: 'No new editor to learn. Drafts, reviews and schedules live in the Notion database your team already uses.',
+    time: '09:00',
+    event: 'Scheduled time passes. The post waits; nothing is lost.',
+    status: 'scheduled',
   },
-  {
-    icon: 'connections',
-    title: 'Every major platform',
-    body: 'LinkedIn profiles and Pages, X, Facebook Pages and Instagram, with per-platform text and images.',
-  },
-  {
-    icon: 'security',
-    title: 'Published exactly once',
-    body: 'Leases, retries and reconciliation mean an outage delays a post, it never doubles it. Every step is audited.',
-  },
-  {
-    icon: 'analytics',
-    title: 'Results back in Notion',
-    body: 'Impressions, reactions and clicks land on each page, plus weekly rollups, best times and a Monday report.',
-  },
-  {
-    icon: 'team',
-    title: 'Campaigns and approvals',
-    body: 'Group posts into campaigns, repeat evergreen content, and require a reviewer before anything goes live.',
-  },
-  {
-    icon: 'ai',
-    title: 'AI that drafts, you decide',
-    body: 'Turn ideas into drafts and posts into platform variants in your brand voice. Nothing is scheduled without you.',
-  },
+  { time: '09:40', event: 'Worker is back and finds the overdue post.', status: 'publishing' },
+  { time: '09:41', event: 'Published once, with the delay recorded.', status: 'published_late' },
+];
+
+const PLATFORMS: [string, string, string][] = [
+  ['LinkedIn', 'Personal profiles', 'LinkedIn Text'],
+  ['LinkedIn Pages', 'Company Pages you administer', 'LinkedIn Text'],
+  ['X', 'Posts from your account', 'X Text'],
+  ['Facebook Pages', 'Pages you manage', 'Facebook Text'],
+  ['Instagram', 'Business accounts, with an image', 'Instagram Caption'],
+];
+
+const ALSO: [string, string][] = [
+  [
+    'Campaigns and series',
+    'Group posts into campaigns, repeat evergreen content on a schedule, add a first comment and UTM-tagged short links.',
+  ],
+  [
+    'Approvals',
+    'Optionally require a reviewer. They approve the exact text they see in Notion; a later edit needs a new approval.',
+  ],
+  [
+    'Results back in Notion',
+    'Impressions, reactions and clicks on each page, weekly rollups, best-time suggestions and a Monday report.',
+  ],
+  [
+    'AI that drafts, you decide',
+    'Turn ideas into drafts and posts into platform variants in your brand voice. Nothing is scheduled without a person.',
+  ],
+  [
+    'API and webhooks',
+    'Team plans and above get a public API, signed webhooks and an audit export, documented with OpenAPI.',
+  ],
+  [
+    'Security',
+    'Tokens are encrypted and never reach Notion, logs or the browser. Workspaces are isolated in the database; Enterprise adds SSO and its own keys.',
+  ],
 ];
 
 const FAQ: { q: string; a: string }[] = [
@@ -91,342 +124,285 @@ const FAQ: { q: string; a: string }[] = [
 export default async function HomePage() {
   const [me, plans] = await Promise.all([getMe(), loadPlans()]);
   const signedIn = me !== null;
-  const primaryCta = signedIn
-    ? { href: '/workspaces', label: 'Open dashboard' }
-    : { href: '/sign-up', label: 'Get started free' };
 
   return (
-    <div className="bg-white">
+    <div className="site bg-ground">
       <SiteHeader signedIn={signedIn} />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-40 h-[36rem] bg-[radial-gradient(60%_50%_at_50%_0%,rgb(99_102_241/0.18),transparent)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgb(15_23_42/0.04)_1px,transparent_1px),linear-gradient(90deg,rgb(15_23_42/0.04)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_70%)]"
-        />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pt-16 pb-20 lg:grid-cols-[1.15fr_1fr] lg:pt-24 lg:pb-28">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-              Now in early access
-            </span>
-            <h1 className="mt-6 text-4xl leading-[1.08] font-semibold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem]">
+      <main>
+        {/* First viewport: the promise, the action, and the board. */}
+        <section className="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-6 lg:px-12 lg:pt-12 lg:pb-24">
+          <div className="grid gap-8 lg:grid-cols-[1fr_minmax(0,500px)] lg:items-end lg:gap-14">
+            <h1 className="text-[44px] leading-[0.98] font-extrabold tracking-[-0.03em] sm:text-6xl lg:text-[68px] xl:text-[76px]">
               Plan in Notion.
               <br />
-              <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 bg-clip-text whitespace-nowrap text-transparent">
-                Publish everywhere.
+              <span className="whitespace-nowrap">
+                Departs <span className="bg-signal px-2">on time</span>,
               </span>
+              <br />
+              exactly once.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-              Postelyo turns your Notion content database into a social media scheduler. Set a page
-              to <em className="font-medium text-slate-800 not-italic">Scheduled</em> and it goes
-              live on LinkedIn, X, Facebook and Instagram, on time and exactly once.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <CtaLink href={primaryCta.href} size="lg">
-                {primaryCta.label}
-                <Icon name="arrow" className="h-4 w-4" />
-              </CtaLink>
-              <CtaLink href="/#how-it-works" size="lg" variant="secondary">
-                See how it works
-              </CtaLink>
+            <div className="pb-1">
+              <p className="mb-6 text-lg leading-7 text-ink-2">
+                Set a Notion page to <strong className="text-navy">Scheduled</strong>. Postelyo
+                publishes it to LinkedIn, X, Facebook and Instagram, never twice, and writes the
+                live link back to the page.
+              </p>
+              {signedIn ? (
+                <CtaLink href="/workspaces" size="lg">
+                  Open dashboard
+                </CtaLink>
+              ) : (
+                <SignupForm />
+              )}
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500">
-              {[
-                'Free plan, no card needed',
-                'Set up in 5 minutes',
-                'Your content stays in Notion',
-              ].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <Check className="text-emerald-500" />
-                  {t}
+          </div>
+          <div className="mt-10 lg:mt-12">
+            <DeparturesBoard />
+          </div>
+        </section>
+
+        {/* How it works: one post's journey, three stops on a line. */}
+        <section id="how-it-works" className="scroll-mt-20 border-t border-rule bg-white">
+          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-12 lg:py-28">
+            <h2 className="max-w-3xl text-4xl leading-[1.02] font-extrabold tracking-[-0.025em] sm:text-5xl lg:text-6xl">
+              From a Notion page to a live post, and back.
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg leading-7 text-ink-2">
+              Your writers never leave Notion. Postelyo works behind the database and keeps every
+              page up to date.
+            </p>
+            <ol className="relative mt-14 grid gap-12 lg:grid-cols-3 lg:gap-8">
+              <span
+                aria-hidden="true"
+                className="absolute top-[11px] bottom-0 left-[11px] w-[3px] bg-navy lg:top-[11px] lg:right-0 lg:bottom-auto lg:left-0 lg:h-[3px] lg:w-auto"
+              />
+              {STOPS.map((s, i) => (
+                <li key={s.title} className="relative pl-12 lg:pt-12 lg:pl-0">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-0 left-0 h-[25px] w-[25px] border-[3px] border-navy ${
+                      i === STOPS.length - 1 ? 'bg-signal' : 'bg-white'
+                    }`}
+                  />
+                  <h3 className="text-2xl font-bold tracking-[-0.01em]">{s.title}</h3>
+                  <p className="mt-3 max-w-sm text-base leading-7 text-ink-2">{s.body}</p>
+                  <dl className="mt-6 max-w-sm border-[1.5px] border-navy bg-white text-sm">
+                    {s.card.map(([k, v]) => (
+                      <div
+                        key={k}
+                        className="grid grid-cols-[130px_1fr] border-b border-rule last:border-b-0"
+                      >
+                        <dt className="bg-ground px-3 py-2.5 font-narrow font-semibold tracking-[0.02em] text-ink-2">
+                          {k}
+                        </dt>
+                        <dd className="px-3 py-2.5 font-medium">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </li>
               ))}
-            </ul>
+            </ol>
+            <p className="mt-8 text-sm text-ink-2">Example values.</p>
           </div>
-          <HeroVisual />
-        </div>
-      </section>
+        </section>
 
-      {/* Platforms strip */}
-      <section className="border-y border-slate-100 bg-slate-50/60">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-5 py-6 text-sm font-semibold text-slate-400">
-          <span className="text-xs font-medium tracking-wide text-slate-400 uppercase">
-            Publishes to
-          </span>
-          {['LinkedIn', 'LinkedIn Pages', 'X', 'Facebook Pages', 'Instagram'].map((p) => (
-            <span key={p} className="text-slate-500">
-              {p}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section id="how-it-works" className="scroll-mt-20">
-        <div className="mx-auto max-w-6xl px-5 py-24">
-          <SectionHeading
-            eyebrow="How it works"
-            title="From Notion page to live post in three steps"
-            body="No new tool for your writers. Postelyo works in the background and keeps Notion up to date."
-          />
-          <ol className="mt-14 grid gap-6 md:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <li
-                key={s.title}
-                className="relative rounded-2xl border border-slate-200 bg-white p-7 shadow-sm"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-sm font-semibold text-white shadow-md shadow-indigo-600/25">
-                  {i + 1}
-                </span>
-                <h3 className="mt-5 font-semibold text-slate-900">{s.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section id="features" className="scroll-mt-20 bg-slate-50/70">
-        <div className="mx-auto max-w-6xl px-5 py-24">
-          <SectionHeading
-            eyebrow="Features"
-            title="Everything a content team needs, nothing it has to babysit"
-          />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((f) => (
-              <div
-                key={f.title}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-[var(--primary)] ring-1 ring-indigo-100">
-                  <Icon name={f.icon} className="h-5 w-5" />
-                </span>
-                <h3 className="mt-5 font-semibold text-slate-900">{f.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{f.body}</p>
+        {/* The exactly-once guarantee, shown as what happens during an outage. */}
+        <section className="border-t border-rule">
+          <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:px-12 lg:py-28">
+            <div>
+              <h2 className="text-4xl leading-[1.02] font-extrabold tracking-[-0.025em] sm:text-5xl lg:text-6xl">
+                An outage delays a post. It never doubles it.
+              </h2>
+              <ul className="mt-8 space-y-5 text-base leading-7 text-ink-2">
+                <li>
+                  <strong className="text-navy">Retries on its own.</strong> Temporary platform
+                  errors are retried up to five times over about thirty minutes.
+                </li>
+                <li>
+                  <strong className="text-navy">Stops when unsure.</strong> If a platform&apos;s
+                  answer is unclear, the post moves to <em className="not-italic">Needs review</em>{' '}
+                  for a person to resolve. It is never re-posted on a guess.
+                </li>
+                <li>
+                  <strong className="text-navy">Tells you why.</strong> Every failure lands in
+                  Notion with a reason, and every step is kept in an audit log.
+                </li>
+              </ul>
+            </div>
+            <div>
+              <div className="border-[1.5px] border-navy bg-white">
+                <p className="border-b border-rule px-5 py-3 font-narrow text-sm font-semibold tracking-[0.06em] text-ink-2 uppercase">
+                  Post scheduled for 09:00 · example
+                </p>
+                <ol>
+                  {OUTAGE.map((o) => (
+                    <li
+                      key={o.time}
+                      className="grid grid-cols-[64px_1fr] gap-x-4 gap-y-1 border-b border-rule px-5 py-4 last:border-b-0 sm:grid-cols-[72px_1fr_auto]"
+                    >
+                      <span className="tnum font-narrow text-xl font-bold">{o.time}</span>
+                      <span className="text-[15px] leading-6 text-ink-2">{o.event}</span>
+                      <span className="col-start-2 sm:col-start-3">
+                        {o.status && <StatusLabel status={o.status} className="text-sm" />}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
               </div>
-            ))}
+              <div className="mt-4 border-[1.5px] border-navy bg-navy px-5 py-4 text-white">
+                <p className="font-narrow text-xs font-semibold tracking-[0.12em] text-board-muted uppercase">
+                  Postelyo Note, in Notion
+                </p>
+                <p className="mt-1.5 text-[17px]">Scheduled 09:00, published 09:41 (41 min late)</p>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Pricing */}
-      <section id="pricing" className="scroll-mt-20">
-        <div className="mx-auto max-w-6xl px-5 py-24">
-          <SectionHeading
-            eyebrow="Pricing"
-            title="Start free, grow when you need to"
-            body="Every plan includes the full Notion workflow, exactly-once publishing and results in Notion."
-          />
-          <div className="mt-14">
-            <PlanCards plans={plans} signedIn={signedIn} />
+        {/* Platforms: the same board, read as destinations. */}
+        <section id="platforms" className="on-navy scroll-mt-20 bg-navy text-white">
+          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-12 lg:py-28">
+            <div className="grid gap-6 lg:grid-cols-[1fr_minmax(0,440px)] lg:items-end lg:gap-16">
+              <h2 className="text-4xl leading-[1.02] font-extrabold tracking-[-0.025em] sm:text-5xl lg:text-6xl">
+                Five destinations, one Notion page.
+              </h2>
+              <p className="text-lg leading-7 text-board-muted">
+                Each platform can carry its own text from its own Notion property. When it&apos;s
+                empty, the page body is used.
+              </p>
+            </div>
+            <table className="mt-12 w-full border-collapse text-left">
+              <caption className="sr-only">
+                Supported platforms and their Notion text property
+              </caption>
+              <thead className="max-sm:sr-only">
+                <tr className="border-b-2 border-signal text-xs tracking-[0.12em] text-board-muted uppercase">
+                  <th scope="col" className="py-3 pr-4 font-semibold">
+                    Destination
+                  </th>
+                  <th scope="col" className="py-3 pr-4 font-semibold">
+                    Publishes to
+                  </th>
+                  <th scope="col" className="py-3 font-semibold">
+                    Own text from
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {PLATFORMS.map(([name, to, prop]) => (
+                  <tr
+                    key={name}
+                    className="border-b border-navy-rule odd:bg-navy-2 max-sm:grid max-sm:gap-1.5 max-sm:px-1 max-sm:py-4"
+                  >
+                    <th
+                      scope="row"
+                      className="py-5 pr-4 pl-1 font-narrow text-[30px] leading-9 font-bold max-sm:p-0 max-sm:text-[26px]"
+                    >
+                      {name}
+                    </th>
+                    <td className="py-5 pr-4 text-[17px] text-[#d6e0ee] max-sm:p-0">{to}</td>
+                    <td className="py-5 pr-1 max-sm:p-0">
+                      <span className="mr-2 text-sm text-board-muted sm:hidden">Own text from</span>
+                      <code className="inline-block bg-signal px-2.5 py-1 font-narrow text-base font-bold text-navy">
+                        {prop}
+                      </code>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <p className="mt-6 text-center text-sm">
-            <a href="/pricing" className="font-medium text-[var(--primary)] hover:underline">
-              Compare all plans in detail
-            </a>
-          </p>
-        </div>
-      </section>
+        </section>
 
-      {/* FAQ */}
-      <section id="faq" className="scroll-mt-20 bg-slate-50/70">
-        <div className="mx-auto max-w-3xl px-5 py-24">
-          <SectionHeading eyebrow="FAQ" title="Questions, answered" />
-          <div className="mt-12 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-sm">
-            {FAQ.map((f) => (
-              <details key={f.q} className="group px-6 py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-slate-900">
-                  {f.q}
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-transform group-open:rotate-45">
+        {/* Everything else: a full-width heading over a three-column timetable of features. */}
+        <section id="features" className="scroll-mt-20 bg-white">
+          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-12 lg:py-28">
+            <h2 className="max-w-3xl text-4xl leading-[1.02] font-extrabold tracking-[-0.025em] sm:text-5xl lg:text-6xl">
+              Also on board.
+            </h2>
+            {/* [display:grid], not `grid`: the dashboard's `main dl.grid` stat-tile rule must not apply. */}
+            <dl className="mt-12 gap-x-10 [display:grid] sm:grid-cols-2 lg:grid-cols-3">
+              {ALSO.map(([k, v]) => (
+                <div key={k} className="border-t-[3px] border-navy pt-5 pb-10">
+                  <dt className="text-xl font-bold tracking-[-0.01em]">{k}</dt>
+                  <dd className="mt-2.5 max-w-[42ch] text-base leading-7 text-ink-2">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* Pricing */}
+        <section id="pricing" className="scroll-mt-20 border-t border-rule bg-white">
+          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-12 lg:py-28">
+            <h2 className="max-w-3xl text-4xl leading-[1.02] font-extrabold tracking-[-0.025em] sm:text-5xl lg:text-6xl">
+              Start free. Grow when you need to.
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg leading-7 text-ink-2">
+              Every plan includes the full Notion workflow, exactly-once publishing and results in
+              Notion.
+            </p>
+            <div className="mt-12">
+              <PlanCards plans={plans} signedIn={signedIn} />
+            </div>
+            <p className="mt-8">
+              <a
+                href="/pricing"
+                className="text-base font-semibold underline decoration-2 underline-offset-4 hover:decoration-signal"
+              >
+                Compare all plans in detail
+              </a>
+            </p>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="scroll-mt-20 border-t border-rule">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:px-12 lg:py-28">
+            <h2 className="text-4xl leading-[1.02] font-extrabold tracking-[-0.025em] sm:text-5xl">
+              Questions, answered.
+            </h2>
+            <div className="border-t-2 border-navy">
+              {FAQ.map((f) => (
+                <details key={f.q} className="group border-b border-rule">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                    {f.q}
                     <svg
                       viewBox="0 0 20 20"
-                      className="h-3.5 w-3.5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
+                      className="h-5 w-5 shrink-0 transition-transform group-open:rotate-45"
                       aria-hidden="true"
                     >
-                      <path d="M10 4v12M4 10h12" strokeLinecap="round" />
+                      <path d="M10 3v14M3 10h14" stroke="currentColor" strokeWidth="2" />
                     </svg>
-                  </span>
-                </summary>
-                <p className="mt-3 text-sm leading-6 text-slate-600">{f.a}</p>
-              </details>
-            ))}
+                  </summary>
+                  <p className="max-w-[68ch] pb-6 text-base leading-7 text-ink-2">{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Final CTA */}
-      <section className="px-5 py-24">
-        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 px-8 py-16 text-center text-white shadow-2xl shadow-indigo-900/20 sm:px-16">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:22px_22px]"
-          />
-          <h2 className="relative text-3xl font-semibold tracking-tight sm:text-4xl">
-            Your next post is already in Notion.
-          </h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-indigo-100">
-            Connect your database, link an account and schedule it in minutes. Free to start.
-          </p>
-          <div className="relative mt-8 flex justify-center">
-            <CtaLink href={primaryCta.href} size="lg" variant="light">
-              {signedIn ? 'Open dashboard' : 'Connect your Notion'}
-              <Icon name="arrow" className="h-4 w-4" />
-            </CtaLink>
+        {/* Close */}
+        <section className="on-navy border-b border-navy-rule bg-navy text-white">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_minmax(0,520px)] lg:items-end lg:gap-16 lg:px-12 lg:py-24">
+            <h2 className="text-4xl leading-[1.02] font-extrabold tracking-[-0.025em] sm:text-5xl lg:text-6xl">
+              Your next post is already in Notion.
+            </h2>
+            {signedIn ? (
+              <div>
+                <CtaLink href="/workspaces" size="lg" variant="light">
+                  Open dashboard
+                </CtaLink>
+              </div>
+            ) : (
+              <SignupForm onNavy id="signup-email-close" />
+            )}
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <SiteFooter />
-    </div>
-  );
-}
-
-function SectionHeading({
-  eyebrow,
-  title,
-  body,
-}: {
-  eyebrow: string;
-  title: string;
-  body?: string;
-}) {
-  return (
-    <div className="mx-auto max-w-2xl text-center">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-        {title}
-      </h2>
-      {body && <p className="mt-4 text-lg leading-8 text-slate-600">{body}</p>}
-    </div>
-  );
-}
-
-/** Illustration: a Notion-style row on the left becomes live posts on the right. */
-function HeroVisual() {
-  return (
-    <div className="relative" aria-hidden="true">
-      <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-indigo-100 via-white to-violet-100 blur-2xl" />
-      <div className="relative space-y-4">
-        <Window title="Content calendar · Notion">
-          <div className="grid grid-cols-[1.6fr_1fr_1fr] gap-3 border-b border-slate-100 pb-2 text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
-            <span>Name</span>
-            <span>Status</span>
-            <span>Publish date</span>
-          </div>
-          <Row title="Launch week recap" status="Scheduled" tone="indigo" date="Thu 09:00" />
-          <Row
-            title="5 lessons from onboarding"
-            status="Published"
-            tone="emerald"
-            date="Tue 08:30"
-          />
-          <Row title="Customer story: Acme" status="In review" tone="amber" date="Fri 12:00" />
-        </Window>
-        <div className="flex items-center justify-center gap-2 text-xs font-medium text-indigo-600">
-          <span className="h-px w-10 bg-indigo-200" />
-          Postelyo publishes on time
-          <span className="h-px w-10 bg-indigo-200" />
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <PostCard
-            network="LinkedIn"
-            color="bg-[#0a66c2]"
-            handle="Acme Corp"
-            metric="1,284 impressions"
-          />
-          <PostCard network="X" color="bg-slate-900" handle="@acme" metric="312 likes" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Window({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5">
-      <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-4 py-2.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
-        <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
-        <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
-        <span className="ml-2 text-xs font-medium text-slate-500">{title}</span>
-      </div>
-      <div className="space-y-1 p-4">{children}</div>
-    </div>
-  );
-}
-
-function Row({
-  title,
-  status,
-  tone,
-  date,
-}: {
-  title: string;
-  status: string;
-  tone: 'indigo' | 'emerald' | 'amber';
-  date: string;
-}) {
-  const tones = {
-    indigo: 'bg-indigo-50 text-indigo-700 ring-indigo-200',
-    emerald: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
-    amber: 'bg-amber-50 text-amber-800 ring-amber-200',
-  }[tone];
-  return (
-    <div className="grid grid-cols-[1.6fr_1fr_1fr] items-center gap-3 rounded-lg px-1 py-2 text-sm">
-      <span className="truncate font-medium text-slate-800">{title}</span>
-      <span>
-        <span className={`rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${tones}`}>
-          {status}
-        </span>
-      </span>
-      <span className="text-slate-500">{date}</span>
-    </div>
-  );
-}
-
-function PostCard({
-  network,
-  color,
-  handle,
-  metric,
-}: {
-  network: string;
-  color: string;
-  handle: string;
-  metric: string;
-}) {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-lg shadow-slate-900/5">
-      <div className="flex items-center gap-2.5">
-        <span
-          className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white ${color}`}
-        >
-          {network === 'X' ? 'X' : 'in'}
-        </span>
-        <span className="min-w-0">
-          <span className="block truncate text-sm font-semibold text-slate-900">{handle}</span>
-          <span className="block text-xs text-slate-400">{network} · just now</span>
-        </span>
-      </div>
-      <div className="mt-3 space-y-1.5">
-        <span className="block h-2 w-full rounded bg-slate-100" />
-        <span className="block h-2 w-11/12 rounded bg-slate-100" />
-        <span className="block h-2 w-2/3 rounded bg-slate-100" />
-      </div>
-      <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-emerald-600">
-        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-        {metric}
-      </p>
     </div>
   );
 }

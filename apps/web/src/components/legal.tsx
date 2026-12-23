@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import { Logo } from '@/components/icons';
-import { Notice } from '@/components/ui';
+import { SiteNotice, Wordmark } from '@/components/site';
 
 /** Placeholder wording (Phase 3); mirrors apps/api routes/legal.ts. Replace after legal review. */
 export const PRIVACY = [
@@ -19,18 +18,25 @@ export const TERMS = [
 
 export function LegalPage({ title, paragraphs }: { title: string; paragraphs: string[] }) {
   return (
-    <div className="mx-auto max-w-2xl space-y-5 px-6 py-12">
-      <Link href="/" className="flex items-center gap-2.5">
-        <Logo />
-        <span className="text-lg font-semibold tracking-tight">Postelyo</span>
-      </Link>
-      <h1 className="pt-6 text-3xl font-semibold tracking-tight text-slate-900">{title}</h1>
-      <Notice kind="info">Placeholder text pending legal review.</Notice>
-      {paragraphs.map((p) => (
-        <p key={p} className="text-[15px] leading-7 text-slate-700">
-          {p}
-        </p>
-      ))}
+    <div className="site min-h-screen bg-white">
+      <header className="border-b border-rule">
+        <div className="mx-auto flex h-16 max-w-3xl items-center px-5">
+          <Link href="/" aria-label="Postelyo home">
+            <Wordmark />
+          </Link>
+        </div>
+      </header>
+      <main className="mx-auto max-w-3xl space-y-6 px-5 py-14">
+        <h1 className="text-4xl leading-[1.05] font-extrabold tracking-[-0.025em] sm:text-5xl">
+          {title}
+        </h1>
+        <SiteNotice kind="info">Placeholder text pending legal review.</SiteNotice>
+        {paragraphs.map((p) => (
+          <p key={p} className="max-w-[68ch] text-[17px] leading-8 text-ink-2">
+            {p}
+          </p>
+        ))}
+      </main>
     </div>
   );
 }

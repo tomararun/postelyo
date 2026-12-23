@@ -27,6 +27,86 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-narrow: var(--font-archivo-narrow), var(--font-archivo), ui-sans-serif, sans-serif;
+}
+
+/*
+ * Station board world (docs/visual-design.md, V3). Public site first; the dashboard adopts it in
+ * step B. Yellow is never text on a light ground; red is reserved for Failed / Needs review /
+ * Needs re-authorization / Validation error.
+ */
+@theme {
+  --color-navy: #0d2240;
+  --color-navy-2: #12294b;
+  --color-navy-rule: #27446f;
+  --color-signal: #ffcc00;
+  --color-alarm: #c8291d;
+  --color-go: #1d7a3a;
+  --color-ground: #eef1f5;
+  --color-rule: #d3d9e2;
+  --color-ink-2: #3a4d68;
+  --color-board-muted: #a9bad3;
+  --color-board-go: #8fe3a2;
+}
+
+.site {
+  font-family: var(--font-display);
+  font-feature-settings: normal;
+  color: var(--color-navy);
+}
+.site ::selection {
+  background: var(--color-signal);
+  color: var(--color-navy);
+}
+.site :focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 2px;
+}
+.site .on-navy :focus-visible,
+.site.on-navy :focus-visible {
+  outline-color: var(--color-signal);
+}
+/* The dashboard's inline-link rule (main a.underline, indigo) must not reach public pages. */
+.site main a.underline {
+  color: var(--color-navy);
+  text-decoration-color: currentColor;
+}
+.site main a.underline:hover {
+  text-decoration-color: var(--color-signal);
+}
+.site .tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature moment: a board row's status flips once when it changes. */
+@keyframes board-flip {
+  0% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  45% {
+    transform: rotateX(90deg);
+    opacity: 0.2;
+  }
+  55% {
+    transform: rotateX(-90deg);
+    opacity: 0.2;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+.board-flip {
+  display: inline-block;
+  animation: board-flip 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: 50% 55%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .board-flip {
+    animation: none;
+  }
 }
 
 html {

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { AuthLayout } from '@/components/auth-layout';
+import { AuthLayout, AuthTitle } from '@/components/auth-layout';
 import { EmailForm } from '@/components/email-form';
 import { DevLinkNotice } from '@/components/dev-link';
-import { Notice } from '@/components/ui';
+import { SiteNotice } from '@/components/site';
 import { devMagicLink, getMe } from '@/lib/api';
 
 export const metadata: Metadata = {
@@ -29,49 +29,48 @@ export default async function SignUpPage({
   const devLink = await devMagicLink(sent);
   return (
     <AuthLayout>
-      <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200 ring-inset">
-        Free plan · no card needed
-      </span>
-      <h1 className="mt-4 text-2xl font-semibold tracking-tight text-slate-900">
-        Create your Postelyo account
-      </h1>
-      <p className="mt-1.5 text-sm text-[var(--muted)]">
+      <p className="mb-4 inline-flex bg-signal px-2 py-0.5 text-sm font-bold">
+        Free plan, no card needed
+      </p>
+      <AuthTitle>Create your Postelyo account</AuthTitle>
+      <p className="mt-3 text-base leading-7 text-ink-2">
         No password to remember. We email you a secure link, and your workspace is ready when you
         open it.
       </p>
-      <ol className="mt-6 space-y-2.5">
+      <ol className="mt-6 border-t border-rule">
         {STEPS.map((s, i) => (
-          <li key={s} className="flex items-center gap-3 text-sm text-slate-700">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-xs font-semibold text-[var(--primary)] ring-1 ring-indigo-100">
-              {i + 1}
-            </span>
+          <li
+            key={s}
+            className="flex items-center gap-4 border-b border-rule py-3 text-base font-medium"
+          >
+            <span className="tnum w-6 font-narrow text-lg font-bold text-ink-2">{i + 1}</span>
             {s}
           </li>
         ))}
       </ol>
       <div className="mt-8 space-y-4">
         {sent && (
-          <Notice kind="success">
+          <SiteNotice kind="success">
             Almost there. Open the link we sent to <strong>{sent}</strong> within 15 minutes to
             finish creating your account.
-          </Notice>
+          </SiteNotice>
         )}
         {devLink && <DevLinkNotice href={devLink} />}
-        {error && <Notice kind="error">{error}</Notice>}
+        {error && <SiteNotice kind="error">{error}</SiteNotice>}
         <EmailForm next="/welcome" from="sign-up" sent={sent} label="Create free account" />
-        <p className="pt-2 text-center text-sm text-[var(--muted)]">
+        <p className="pt-2 text-base text-ink-2">
           Already have an account?{' '}
-          <Link href="/sign-in" className="font-medium text-[var(--primary)] hover:underline">
+          <Link href="/sign-in" className="font-semibold text-navy underline underline-offset-4">
             Sign in
           </Link>
         </p>
-        <p className="text-center text-xs text-[var(--subtle)]">
+        <p className="text-sm text-ink-2">
           By creating an account you agree to the{' '}
-          <Link href="/terms" className="underline">
+          <Link href="/terms" className="underline underline-offset-2">
             terms
           </Link>{' '}
           and{' '}
-          <Link href="/privacy" className="underline">
+          <Link href="/privacy" className="underline underline-offset-2">
             privacy policy
           </Link>
           .

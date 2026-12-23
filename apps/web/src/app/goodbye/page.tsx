@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { AuthLayout } from '@/components/auth-layout';
+import { AuthLayout, AuthTitle } from '@/components/auth-layout';
+import { CtaLink } from '@/components/site';
 
 export const metadata: Metadata = { title: 'Account deleted', robots: { index: false } };
 
@@ -8,24 +8,19 @@ export const metadata: Metadata = { title: 'Account deleted', robots: { index: f
 export default function GoodbyePage() {
   return (
     <AuthLayout>
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-        Your account has been deleted
-      </h1>
-      <p className="mt-3 text-sm leading-6 text-slate-600">
+      <AuthTitle>Your account has been deleted</AuthTitle>
+      <p className="mt-4 text-base leading-7 text-ink-2">
         You are signed out everywhere. Workspaces you were the only member of are being purged, and
         social accounts you connected in shared workspaces were disconnected. A confirmation email
         is on its way.
       </p>
-      <p className="mt-3 text-sm leading-6 text-slate-600">
+      <p className="mt-3 text-base leading-7 text-ink-2">
         Your Notion pages are untouched. You can come back any time with a new account.
       </p>
-      <div className="mt-8 flex gap-3">
-        <Link
-          href="/"
-          className="inline-flex h-10 items-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-800 shadow-sm hover:bg-slate-50"
-        >
+      <div className="mt-8">
+        <CtaLink href="/" variant="secondary">
           Back to the homepage
-        </Link>
+        </CtaLink>
       </div>
     </AuthLayout>
   );

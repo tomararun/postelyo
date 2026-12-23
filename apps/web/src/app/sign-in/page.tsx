@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { AuthLayout } from '@/components/auth-layout';
+import { AuthLayout, AuthTitle } from '@/components/auth-layout';
 import { EmailForm } from '@/components/email-form';
 import { DevLinkNotice } from '@/components/dev-link';
-import { Notice } from '@/components/ui';
+import { SiteNotice } from '@/components/site';
 import { devMagicLink, getMe } from '@/lib/api';
 
 export const metadata: Metadata = { title: 'Sign in', robots: { index: false } };
@@ -20,27 +20,27 @@ export default async function SignInPage({
   const devLink = await devMagicLink(sent);
   return (
     <AuthLayout>
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Welcome back</h1>
-      <p className="mt-1.5 text-sm text-[var(--muted)]">
+      <AuthTitle>Welcome back</AuthTitle>
+      <p className="mt-3 text-base leading-7 text-ink-2">
         Sign in with your email. We&apos;ll send you a one-time link, no password needed.
       </p>
       <div className="mt-8 space-y-4">
         {sent && (
-          <Notice kind="success">
+          <SiteNotice kind="success">
             Check your inbox at <strong>{sent}</strong> for a sign-in link. It is valid for 15
             minutes.
-          </Notice>
+          </SiteNotice>
         )}
         {devLink && <DevLinkNotice href={devLink} />}
-        {error && <Notice kind="error">{error}</Notice>}
+        {error && <SiteNotice kind="error">{error}</SiteNotice>}
         <EmailForm next={target} from="sign-in" sent={sent} label="Continue with email" />
-        <p className="pt-2 text-center text-sm text-[var(--muted)]">
+        <p className="pt-2 text-base text-ink-2">
           New to Postelyo?{' '}
-          <Link href="/sign-up" className="font-medium text-[var(--primary)] hover:underline">
+          <Link href="/sign-up" className="font-semibold text-navy underline underline-offset-4">
             Create a free account
           </Link>
         </p>
-        <p className="text-center text-xs text-[var(--subtle)]">
+        <p className="text-sm text-ink-2">
           Teams on single sign-on are sent to their identity provider automatically.
         </p>
       </div>
