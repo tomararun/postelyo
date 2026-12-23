@@ -209,7 +209,15 @@ export default async function ConnectionsPage({
                           </div>
                         </td>
                         <td className="py-2 pr-4">
-                          <Badge tone={a.status === 'active' ? 'success' : 'warning'}>
+                          <Badge
+                            tone={
+                              a.status === 'active'
+                                ? 'success'
+                                : a.status === 'needs_reauth'
+                                  ? 'danger'
+                                  : 'warning'
+                            }
+                          >
                             {a.status}
                           </Badge>
                         </td>

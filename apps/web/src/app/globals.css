@@ -1,41 +1,41 @@
 @import 'tailwindcss';
 
 /*
- * Postelyo dashboard design tokens. Light theme only: the analytics chart palette
- * (#2a78d6 / #eb6834 / #1baf7a / #eda100) was validated against the white card surface.
+ * Station board world (docs/visual-design.md, DESIGN.md). One world for the public site and the
+ * dashboard. Light theme only: the analytics chart palette (#2a78d6 / #eb6834 / #1baf7a / #eda100)
+ * is drawn on white panels.
+ *
+ * The :root names below are the dashboard's original token names, kept so every page that uses
+ * var(--primary) and friends moved over with the token values (step B).
  */
 :root {
-  --background: #f5f6fa;
-  --foreground: #0f172a;
-  --muted: #64748b;
-  --subtle: #94a3b8;
-  --border: #e4e7ef;
-  --border-strong: #cbd2e0;
-  --surface-muted: #f8f9fc;
+  --background: #eef1f5; /* ground */
+  --foreground: #0d2240; /* navy */
+  --muted: #3a4d68; /* secondary ink, 8.7:1 on white */
+  --subtle: #5a6a80; /* placeholder / tertiary, 5.5:1 on white */
+  --border: #d3d9e2; /* hairline */
+  --border-strong: #0d2240;
+  --surface-muted: #f5f7fa;
   --card: #ffffff;
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --primary-soft: #eef0ff;
+  --primary: #0d2240;
+  --primary-hover: #1a3561;
+  --primary-soft: #e3e8f0;
   --primary-foreground: #ffffff;
-  --danger: #dc2626;
-  --success: #15803d;
-  --warning: #b45309;
-  --ring: rgb(79 70 229 / 0.35);
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
-  --shadow-raised: 0 10px 30px -12px rgb(15 23 42 / 0.18);
+  --danger: #c8291d;
+  --success: #1d7a3a;
+  --warning: #8a5a00; /* 5.9:1 on white */
+  --ring: rgb(13 34 64 / 0.35);
+  --shadow-card: none;
+  --shadow-raised: 0 12px 28px -10px rgb(13 34 64 / 0.35);
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-narrow: var(--font-archivo-narrow), var(--font-archivo), ui-sans-serif, sans-serif;
 }
 
-/*
- * Station board world (docs/visual-design.md, V3). Public site first; the dashboard adopts it in
- * step B. Yellow is never text on a light ground; red is reserved for Failed / Needs review /
- * Needs re-authorization / Validation error.
- */
+/* Yellow is never text on a light ground; red is reserved for alarm statuses and errors. */
 @theme {
   --color-navy: #0d2240;
   --color-navy-2: #12294b;
@@ -50,24 +50,49 @@
   --color-board-go: #8fe3a2;
 }
 
-.site {
-  font-family: var(--font-display);
-  font-feature-settings: normal;
-  color: var(--color-navy);
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-.site ::selection {
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  accent-color: var(--color-navy);
+}
+
+::selection {
   background: var(--color-signal);
   color: var(--color-navy);
 }
-.site :focus-visible {
+
+:focus-visible {
   outline: 3px solid var(--color-navy);
   outline-offset: 2px;
 }
-.site .on-navy :focus-visible,
-.site.on-navy :focus-visible {
+.on-navy :focus-visible,
+.on-navy:focus-visible {
   outline-color: var(--color-signal);
 }
-/* The dashboard's inline-link rule (main a.underline, indigo) must not reach public pages. */
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+code {
+  font-size: 0.875em;
+  font-family: var(--font-narrow);
+  font-weight: 600;
+  background: var(--color-ground);
+  padding: 0.05em 0.35em;
+}
+
+/* Public site wrapper. */
+.site {
+  font-family: var(--font-display);
+  color: var(--color-navy);
+}
 .site main a.underline {
   color: var(--color-navy);
   text-decoration-color: currentColor;
@@ -75,8 +100,103 @@
 .site main a.underline:hover {
   text-decoration-color: var(--color-signal);
 }
-.site .tnum {
+
+/*
+ * Dashboard (.app, set by Shell). Pages write plain markup in a few recurring shapes; these rules
+ * give those shapes the board grammar without touching each page.
+ */
+
+/* Links written inline in page copy ("openapi.json", "View on LinkedIn"). */
+.app main a.underline {
+  color: var(--color-navy);
+  font-weight: 600;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.app main a.underline:hover {
+  text-decoration-color: var(--color-signal);
+  text-decoration-thickness: 3px;
+}
+.app main a.font-medium:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Filter strips (Posts states, Analytics ranges): square tabs, the active one a navy plate. */
+.app main nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  font-weight: 600;
+  color: var(--color-ink-2);
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.app main nav a:hover {
+  border-color: var(--color-navy);
+  color: var(--color-navy);
+}
+.app main nav a.underline,
+.app main nav a[aria-current='page'] {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: #fff;
+}
+
+/*
+ * Key-value rows (<dl class="grid ...">): a navy rule over each field. Values carry names, emails
+ * and URLs as often as numbers, so they stay in Archivo (tabular numerals for the figures).
+ */
+.app main dl.grid > div {
+  border-top: 2px solid var(--color-navy);
+  padding: 0.625rem 0 0.25rem;
+  min-width: 0;
+}
+.app main dl.grid dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink-2);
+}
+.app main dl.grid dd {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* Data tables stack into labelled rows on phones (labels come from Table's head). */
+@media (max-width: 639px) {
+  .ui-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ui-table,
+  .ui-table tbody,
+  .ui-table tr,
+  .ui-table td {
+    display: block;
+  }
+  .ui-table tr {
+    padding: 0.75rem 1.25rem;
+  }
+  .ui-table td {
+    padding: 0.125rem 0 !important;
+  }
+  .ui-table td[data-label]:not([data-label=''])::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-ink-2);
+  }
+  .ui-table td[data-label]:not([data-label='']) {
+    padding-top: 0.375rem !important;
+  }
 }
 
 /* Signature moment: a board row's status flips once when it changes. */
@@ -107,80 +227,4 @@
   .board-flip {
     animation: none;
   }
-}
-
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  font-feature-settings: 'cv11', 'ss01';
-}
-
-::selection {
-  background: var(--primary-soft);
-}
-
-/* Links written inline in page copy ("openapi.json", "View on LinkedIn") read as links. */
-main a.underline {
-  color: var(--primary);
-  text-decoration-color: rgb(79 70 229 / 0.35);
-  text-underline-offset: 3px;
-}
-main a.underline:hover {
-  text-decoration-color: var(--primary);
-}
-main a.font-medium:hover {
-  color: var(--primary);
-}
-
-/* Filter strips (Posts states, Analytics ranges): the active entry becomes a pill. */
-main nav a {
-  border-radius: 9999px;
-  padding: 0.25rem 0.625rem;
-  text-decoration: none;
-  transition:
-    background-color 120ms,
-    color 120ms;
-}
-main nav a:hover {
-  background: var(--surface-muted);
-  color: var(--foreground);
-}
-main nav a.underline {
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-weight: 600;
-}
-
-/* Key-figure rows (<dl class="grid ...">) render as stat tiles. */
-main dl.grid > div {
-  border: 1px solid var(--border);
-  background: var(--surface-muted);
-  border-radius: 0.75rem;
-  padding: 0.75rem 1rem;
-}
-main dl.grid dt {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-main dl.grid dd {
-  margin-top: 0.25rem;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-code {
-  font-size: 0.85em;
-}
-
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
 }

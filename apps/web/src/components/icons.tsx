@@ -143,19 +143,19 @@ export function Icon({ name, className }: { name: IconName; className?: string }
   }
 }
 
-/** Brand mark: a send arrow on an indigo-violet tile. */
+/** The station-sign plate: navy square, white narrow "P", yellow bar. Matches Wordmark in site.tsx. */
 export function Logo({ size = 32 }: { size?: number }) {
   return (
     <span
-      className="inline-flex shrink-0 items-center justify-center rounded-[10px] bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 text-white shadow-[0_4px_12px_-4px_rgb(79_70_229/0.6)]"
-      style={{ width: size, height: size }}
+      aria-hidden="true"
+      className="relative inline-flex shrink-0 items-center justify-center bg-navy font-narrow font-bold text-white"
+      style={{ width: size, height: size, fontSize: Math.round(size * 0.6) }}
     >
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" style={{ width: size * 0.55 }}>
-        <path
-          d="M3.5 9.6l12.2-5.3c.6-.26 1.2.34.94.94L11.4 17.4c-.3.68-1.28.62-1.48-.1l-1.1-3.97a1 1 0 0 0-.7-.7L4.15 11.5c-.72-.2-.78-1.18-.1-1.48z"
-          fill="currentColor"
-        />
-      </svg>
+      P
+      <span
+        className="absolute bg-signal"
+        style={{ left: size * 0.19, right: size * 0.19, bottom: size * 0.125, height: 3 }}
+      />
     </span>
   );
 }

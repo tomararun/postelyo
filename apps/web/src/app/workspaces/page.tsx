@@ -6,20 +6,6 @@ import { Shell } from '@/components/shell';
 import { Badge, Button, Card, Input, QueryNotices } from '@/components/ui';
 import { api, getMe } from '@/lib/api';
 
-const TINTS = [
-  'from-indigo-500 to-violet-500',
-  'from-sky-500 to-indigo-500',
-  'from-emerald-500 to-teal-500',
-  'from-amber-500 to-orange-500',
-  'from-rose-500 to-pink-500',
-];
-
-function tint(id: string) {
-  let h = 0;
-  for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return TINTS[h % TINTS.length];
-}
-
 export const metadata = { title: 'Workspaces' };
 
 export default async function WorkspacesPage({
@@ -43,10 +29,10 @@ export default async function WorkspacesPage({
     <Shell email={me.user.email}>
       <QueryNotices notice={q.notice} error={q.error} />
       {needsSetup && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 to-violet-50 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-[1.5px] border-navy bg-white p-5">
           <div>
-            <p className="font-semibold text-slate-900">Finish setting up {owned!.name}</p>
-            <p className="mt-0.5 text-sm text-slate-600">
+            <p className="font-bold">Finish setting up {owned!.name}</p>
+            <p className="mt-1 text-sm text-ink-2">
               Connect your Notion database and a social account to start publishing.
             </p>
           </div>
@@ -54,36 +40,40 @@ export default async function WorkspacesPage({
         </div>
       )}
       <section>
-        <p className="mb-4 text-sm text-[var(--muted)]">
+        <p className="mb-3 text-sm text-ink-2">
           Pick a workspace to open its posts, connections and results.
         </p>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="divide-y divide-rule border border-rule border-t-2 border-t-navy bg-white">
           {me.workspaces.map((w) => (
-            <Link
-              key={w.id}
-              href={`/w/${w.id}/posts`}
-              className="group relative flex flex-col rounded-2xl border border-[var(--border)] bg-white p-5 shadow-[var(--shadow-card)] transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-[var(--shadow-raised)]"
-            >
-              <div className="flex items-start justify-between gap-3">
+            <li key={w.id}>
+              <Link
+                href={`/w/${w.id}/posts`}
+                className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-ground"
+              >
                 <span
-                  className={`flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br text-lg font-semibold text-white uppercase ${tint(w.id)}`}
+                  aria-hidden="true"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center bg-navy font-narrow text-lg font-bold text-white uppercase"
                 >
                   {w.name.slice(0, 1)}
                 </span>
-                <Badge tone={w.role === 'owner' ? 'success' : 'neutral'}>{w.role}</Badge>
-              </div>
-              <span className="mt-4 block truncate font-semibold text-slate-900">{w.name}</span>
-              <span className="block truncate text-xs text-[var(--muted)]">{w.slug}</span>
-              <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-[var(--primary)]">
-                Open workspace
-                <Icon
-                  name="arrow"
-                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                />
-              </span>
-            </Link>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-base font-bold">{w.name}</span>
+                  <span className="block truncate text-sm text-ink-2">{w.slug}</span>
+                </span>
+                <Badge>
+                  <span className="capitalize">{w.role}</span>
+                </Badge>
+                <span className="hidden items-center gap-1 text-sm font-semibold sm:inline-flex">
+                  Open
+                  <Icon
+                    name="arrow"
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
       <Card
         title="Create a workspace"

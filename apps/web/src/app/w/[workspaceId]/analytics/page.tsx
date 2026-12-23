@@ -114,28 +114,24 @@ export default async function AnalyticsPage({
       email={me.user.email}
       workspace={{ id: workspaceId, name: membership.name, role: membership.role }}
     >
-      <div className="flex flex-wrap items-center gap-3 text-xs">
-        <span className="text-[var(--muted)]">Range</span>
-        {[4, 8, 12, 26].map((w) => (
-          <a
-            key={w}
-            href={link(w, metric)}
-            className={w === weeks ? 'font-semibold underline' : 'text-[var(--muted)]'}
-          >
-            {w} weeks
-          </a>
-        ))}
-        <span className="ml-4 text-[var(--muted)]">Metric</span>
-        {(['impressions', 'engagement', 'clicks'] as const).map((m) => (
-          <a
-            key={m}
-            href={link(weeks, m)}
-            className={m === metric ? 'font-semibold underline' : 'text-[var(--muted)]'}
-          >
-            {m}
-          </a>
-        ))}
-        <span className="ml-auto text-[var(--muted)]">Updated {fmt(s.generatedAt)}</span>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+        <nav aria-label="Range" className="flex flex-wrap items-center gap-1">
+          <span className="mr-1 font-semibold text-ink-2">Range</span>
+          {[4, 8, 12, 26].map((w) => (
+            <a key={w} href={link(w, metric)} aria-current={w === weeks ? 'page' : undefined}>
+              {w} weeks
+            </a>
+          ))}
+        </nav>
+        <nav aria-label="Metric" className="flex flex-wrap items-center gap-1">
+          <span className="mr-1 font-semibold text-ink-2">Metric</span>
+          {(['impressions', 'engagement', 'clicks'] as const).map((m) => (
+            <a key={m} href={link(weeks, m)} aria-current={m === metric ? 'page' : undefined}>
+              {m.charAt(0).toUpperCase() + m.slice(1)}
+            </a>
+          ))}
+        </nav>
+        <span className="text-ink-2 sm:ml-auto">Updated {fmt(s.generatedAt)}</span>
       </div>
 
       {totalPosts === 0 ? (

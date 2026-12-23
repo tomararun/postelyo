@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { resolvePublication, retryPublication } from '@/app/actions';
 import { Shell } from '@/components/shell';
+import { StateLabel, humanize, providerLabel } from '@/components/status';
 import { Badge, Button, Card, Input, Notice, QueryNotices, Table } from '@/components/ui';
 import { ApiError, api, fmt } from '@/lib/api';
 import { loadWorkspace } from '@/lib/workspace';
@@ -79,28 +80,21 @@ export default async function PublicationPage({
       workspace={{ id: workspaceId, name: membership.name, role: membership.role }}
     >
       <QueryNotices notice={q.notice} error={q.error} />
-      <Card title={`Publication · ${pub.provider}`}>
-        <dl className="grid gap-3 text-sm sm:grid-cols-2">
+      <Card title={`On ${providerLabel(pub.provider)}`}>
+        <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
           <div>
             <dt className="text-[var(--muted)]">State</dt>
             <dd>
-              <Badge
-                tone={
-                  pub.state === 'published'
-                    ? 'success'
-                    : pub.state === 'failed' || pub.state === 'ambiguous'
-                      ? 'danger'
-                      : 'neutral'
-                }
-              >
-                {pub.state}
-              </Badge>
+              <StateLabel state={pub.state} of="publication" className="text-base" />
             </dd>
           </div>
           <div>
             <dt className="text-[var(--muted)]">Scheduled</dt>
             <dd>
-              {pub.scheduledLocal} {pub.scheduledTz} ({fmt(pub.scheduledAt)})
+              {pub.scheduledLocal.replace('T', ' ')} {pub.scheduledTz}
+              {pub.scheduledTz !== 'UTC' && (
+                <span className="font-normal text-ink-2"> ({fmt(pub.scheduledAt)})</span>
+              )}
             </dd>
           </div>
           <div>
@@ -114,7 +108,7 @@ export default async function PublicationPage({
             <dt className="text-[var(--muted)]">Provider post</dt>
             <dd>
               {pub.providerPostUrl ? (
-                <a href={pub.providerPostUrl} rel="noopener" className="underline">
+                <a href={pub.providerPostUrl} rel="noopener" className="font-normal underline">
                   {pub.providerPostUrl}
                 </a>
               ) : (
@@ -123,14 +117,14 @@ export default async function PublicationPage({
             </dd>
           </div>
           <div>
-            <dt className="text-[var(--muted)]">Cycle / attempts</dt>
+            <dt className="text-[var(--muted)]">Progress</dt>
             <dd>
-              {pub.cycleNo} / {pub.attemptNo} of {pub.maxAttempts}
+              Cycle {pub.cycleNo} · attempt {pub.attemptNo} of {pub.maxAttempts}
             </dd>
           </div>
           <div>
             <dt className="text-[var(--muted)]">Notion writeback</dt>
-            <dd>{pub.writebackState}</dd>
+            <dd>{humanize(pub.writebackState)}</dd>
           </div>
           {pub.firstCommentState && (
             <div>
@@ -145,7 +139,7 @@ export default async function PublicationPage({
                         : 'warning'
                   }
                 >
-                  {pub.firstCommentState}
+                  {humanize(pub.firstCommentState)}
                 </Badge>{' '}
                 {pub.firstCommentError && (
                   <span className="text-[var(--danger)]">{pub.firstCommentError}</span>
@@ -255,21 +249,35 @@ export default async function PublicationPage({
         {pub.attempts.length === 0 ? (
           <p className="text-sm text-[var(--muted)]">No attempts yet.</p>
         ) : (
-          <Table head={['Cycle', '#', 'Started', 'Finished', 'Outcome', 'Error', 'Worker']}>
+          // A timeline of attempts on one line, like the stops of a route.
+          <ol className="relative ml-3 border-l-[3px] border-navy">
             {pub.attempts.map((a, i) => (
-              <tr key={i}>
-                <td className="py-2 pr-4">{a.cycleNo}</td>
-                <td className="py-2 pr-4">{a.attemptNo}</td>
-                <td className="py-2 pr-4">{fmt(a.startedAt)}</td>
-                <td className="py-2 pr-4">{fmt(a.finishedAt)}</td>
-                <td className="py-2 pr-4">{a.outcome ?? 'in flight'}</td>
-                <td className="py-2 pr-4">
-                  {a.errorCode ? `${a.errorCode} ${a.errorMessage ?? ''}` : ''}
-                </td>
-                <td className="py-2 text-xs">{a.workerId}</td>
-              </tr>
+              <li key={i} className="relative pb-5 pl-6 last:pb-0">
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-1 -left-[11px] h-[19px] w-[19px] border-[3px] border-navy ${
+                    a.outcome === null ? 'bg-signal' : a.errorCode ? 'bg-white' : 'bg-navy'
+                  }`}
+                />
+                <p className="text-sm font-bold">
+                  Cycle {a.cycleNo} · attempt {a.attemptNo}
+                  <span className="ml-3 font-semibold text-ink-2">
+                    {a.outcome === null ? 'In flight' : humanize(a.outcome)}
+                  </span>
+                </p>
+                <p className="tnum mt-0.5 text-sm text-ink-2">
+                  {fmt(a.startedAt)}
+                  {a.finishedAt && ` → ${fmt(a.finishedAt)}`}
+                  <span className="ml-3 text-xs">worker {a.workerId}</span>
+                </p>
+                {a.errorCode && (
+                  <p className="mt-1 text-sm text-alarm">
+                    <code>{a.errorCode}</code> {a.errorMessage}
+                  </p>
+                )}
+              </li>
             ))}
-          </Table>
+          </ol>
         )}
       </Card>
     </Shell>

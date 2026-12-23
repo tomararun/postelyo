@@ -142,7 +142,7 @@ export function WeeklyChart({ series, unit }: { series: Series[]; unit: string }
           {series.map((s) => (
             <span key={s.id} className="inline-flex items-center gap-1">
               <span
-                className="inline-block h-2 w-2 rounded-full"
+                className="inline-block h-2.5 w-2.5"
                 style={{ background: SLOT_COLOR[s.slot] }}
               />
               {s.label}

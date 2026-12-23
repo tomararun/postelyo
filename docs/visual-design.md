@@ -1,6 +1,6 @@
 # Postelyo – Visual redesign plan
 
-Status: **Step A approved 2026-12-23, built 2026-12-24** · step B awaits approval
+Status: **Step A approved 2026-12-23, built 2026-12-24** · **Step B approved and built 2026-12-24**
 Created: 2026-12-23
 Related: [PRODUCT.md](../PRODUCT.md), surface brief `apps/web/.impeccable/surfaces/src-app-page-tsx.md`, decision sketch `.impeccable/mocks/decision/model-pick.html`
 

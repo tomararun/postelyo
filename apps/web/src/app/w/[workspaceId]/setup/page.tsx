@@ -47,7 +47,6 @@ export default async function SetupPage({
       email={me.user.email}
       workspace={{ id: workspaceId, name: membership.name, role: membership.role }}
     >
-      <h1 className="text-xl font-semibold">Set up Notion</h1>
       {error && <Notice kind="error">{error}</Notice>}
       {loadError && <Notice kind="error">{loadError}</Notice>}
       {options?.suggested && (

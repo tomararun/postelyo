@@ -1,5 +1,6 @@
 import { updateAiSettings } from '@/app/actions';
 import { Shell } from '@/components/shell';
+import { MarkedLabel } from '@/components/status';
 import { Badge, Button, Card, Input, Notice, QueryNotices, Table } from '@/components/ui';
 import { api, fmt } from '@/lib/api';
 import { loadWorkspace } from '@/lib/workspace';
@@ -78,9 +79,10 @@ export default async function AiPage({
           <div>
             <dt className="text-[var(--muted)]">Status</dt>
             <dd>
-              <Badge tone={u.enabled && u.entitled ? 'success' : 'neutral'}>
-                {u.enabled && u.entitled ? 'on' : 'off'}
-              </Badge>
+              <MarkedLabel
+                label={u.enabled && u.entitled ? 'On' : 'Off'}
+                kind={u.enabled && u.entitled ? 'done' : 'off'}
+              />
             </dd>
           </div>
           <div>
@@ -127,7 +129,7 @@ export default async function AiPage({
                 rows={5}
                 defaultValue={ai.voice ?? ''}
                 placeholder="Who we are, how we sound, what we never say."
-                className="w-full rounded-md border border-[var(--border)] bg-white px-3 py-1.5 text-sm"
+                className="w-full border-[1.5px] border-navy bg-white px-3 py-2 text-sm text-navy placeholder:text-[#5a6a80] focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-navy"
               />
             </label>
             <Input

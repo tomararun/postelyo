@@ -59,20 +59,20 @@ export default async function AccountPage({
       </Card>
 
       <Card title="Delete your account">
-        <p className="text-sm text-slate-700">
+        <p className="text-sm text-ink-2">
           Deleting your account signs you out everywhere and removes your sign-in, profile and
           memberships. It cannot be undone.
         </p>
         {preview.deleted.length > 0 && (
           <div>
-            <p className="text-sm font-medium text-slate-900">Deleted with your account</p>
+            <p className="text-sm font-semibold text-navy">Deleted with your account</p>
             <p className="mb-2 text-xs text-[var(--muted)]">
               You are the only member, so their posts, connections and tokens are purged too.
             </p>
             <ul className="flex flex-wrap gap-2">
               {preview.deleted.map((w) => (
                 <li key={w.id}>
-                  <Badge tone="danger">{w.name}</Badge>
+                  <Badge>{w.name}</Badge>
                 </li>
               ))}
             </ul>
@@ -80,7 +80,7 @@ export default async function AccountPage({
         )}
         {preview.left.length > 0 && (
           <div>
-            <p className="text-sm font-medium text-slate-900">You will leave</p>
+            <p className="text-sm font-semibold text-navy">You will leave</p>
             <p className="mb-2 text-xs text-[var(--muted)]">
               These workspaces stay with their team. Social accounts you connected there are
               disconnected, so nobody can keep posting with your profile.
@@ -117,10 +117,10 @@ export default async function AccountPage({
         ) : (
           <form
             action={deleteAccount}
-            className="space-y-3 rounded-xl border border-red-200 bg-red-50/50 p-4"
+            className="space-y-3 border-[1.5px] border-alarm bg-[#fdf0ee] p-4"
           >
             <label className="block text-sm">
-              <span className="mb-1.5 block font-medium text-slate-700">
+              <span className="mb-1.5 block font-semibold text-ink-2">
                 Type <strong>{me.user.email}</strong> to confirm
               </span>
               <input
@@ -129,10 +129,10 @@ export default async function AccountPage({
                 required
                 autoComplete="off"
                 placeholder={me.user.email}
-                className="w-full rounded-lg border border-red-200 bg-white px-3 py-2 text-sm shadow-sm focus:border-red-400 focus:ring-4 focus:ring-red-100 focus:outline-none"
+                className="h-10 w-full border-[1.5px] border-alarm bg-white px-3 text-sm text-navy focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-alarm"
               />
             </label>
-            <Button variant="danger">Delete my account permanently</Button>
+            <Button variant="destructive">Delete my account permanently</Button>
           </form>
         )}
       </Card>

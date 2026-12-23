@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
-import { Archivo, Archivo_Narrow, Inter } from 'next/font/google';
+import { Archivo, Archivo_Narrow } from 'next/font/google';
 import type { ReactNode } from 'react';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
-// Station board world (public site; the dashboard moves over in step B).
+// Station board world: Archivo for UI and headlines, Archivo Narrow for board rows and figures.
 const archivo = Archivo({ subsets: ['latin'], display: 'swap', variable: '--font-archivo' });
 const archivoNarrow = Archivo_Narrow({
   subsets: ['latin'],
@@ -49,7 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     // attribute differences on these two elements only; mismatches inside the page still report.
     <html
       lang="en"
-      className={`${inter.variable} ${archivo.variable} ${archivoNarrow.variable}`}
+      className={`${archivo.variable} ${archivoNarrow.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen antialiased" suppressHydrationWarning>

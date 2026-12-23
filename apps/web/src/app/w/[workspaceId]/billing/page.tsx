@@ -103,10 +103,10 @@ export default async function BillingPage({
       <Card title="Plans">
         <div className="grid gap-4 md:grid-cols-3">
           {usage.availablePlans.map((p) => (
-            <div key={p.id} className="rounded-md border border-[var(--border)] p-4">
+            <div key={p.id} className="border border-rule border-t-2 border-t-navy p-4">
               <div className="flex items-baseline justify-between">
                 <h3 className="font-semibold">{p.name}</h3>
-                <span className="text-sm">${p.priceUsd}/mo</span>
+                <span className="tnum font-narrow text-lg font-bold">${p.priceUsd}/mo</span>
               </div>
               <ul className="my-3 space-y-1 text-sm text-[var(--muted)]">
                 <li>{p.limits.accounts} connected accounts</li>
@@ -121,7 +121,7 @@ export default async function BillingPage({
                   <Button>{usage.subscription ? 'Switch' : 'Upgrade'}</Button>
                 </form>
               )}
-              {usage.plan === p.id && <Badge tone="success">current</Badge>}
+              {usage.plan === p.id && <Badge tone="success">Current plan</Badge>}
             </div>
           ))}
           {usage.availablePlans.length === 0 && (

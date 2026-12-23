@@ -29,7 +29,7 @@ export const STATUS_LABEL: Record<BoardStatus, string> = {
   cancelled: 'Cancelled',
 };
 
-type Kind = 'wait' | 'active' | 'done' | 'alarm' | 'off';
+export type Kind = 'wait' | 'active' | 'done' | 'alarm' | 'off';
 
 const KIND: Record<BoardStatus, Kind> = {
   awaiting_schedule: 'wait',
@@ -45,7 +45,7 @@ const KIND: Record<BoardStatus, Kind> = {
 };
 
 /** 12px marker drawn per kind: ring, half disc, disc with tick, diamond with bar, struck ring. */
-function Marker({ kind }: { kind: Kind }) {
+export function Marker({ kind }: { kind: Kind }) {
   return (
     <svg viewBox="0 0 12 12" className="h-3 w-3 shrink-0" aria-hidden="true">
       {kind === 'wait' && (
@@ -108,6 +108,29 @@ const ON_LIGHT: Record<Kind, string> = {
   off: 'text-ink-2',
 };
 
+/** A word with its marker; every status display goes through this. */
+export function MarkedLabel({
+  label,
+  kind,
+  surface = 'light',
+  className = '',
+}: {
+  label: string;
+  kind: Kind;
+  surface?: 'board' | 'light';
+  className?: string;
+}) {
+  const tone = (surface === 'board' ? ON_BOARD : ON_LIGHT)[kind];
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 font-semibold whitespace-nowrap ${tone} ${className}`}
+    >
+      <Marker kind={kind} />
+      {label}
+    </span>
+  );
+}
+
 export function StatusLabel({
   status,
   surface = 'light',
@@ -117,14 +140,82 @@ export function StatusLabel({
   surface?: 'board' | 'light';
   className?: string;
 }) {
-  const kind = KIND[status];
-  const tone = (surface === 'board' ? ON_BOARD : ON_LIGHT)[kind];
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 font-semibold whitespace-nowrap ${tone} ${className}`}
-    >
-      <Marker kind={kind} />
-      {STATUS_LABEL[status]}
-    </span>
+    <MarkedLabel
+      label={STATUS_LABEL[status]}
+      kind={KIND[status]}
+      surface={surface}
+      className={className}
+    />
   );
+}
+
+/*
+ * Internal states from the api (docs/domain-model.md §3), worded for people. Publication `blocked`
+ * is the Notion `Needs re-authorization`; `ambiguous` is `Needs review`.
+ */
+const POST_STATE: Record<string, [string, Kind]> = {
+  draft: ['Draft', 'off'],
+  in_review: ['In review', 'wait'],
+  changes_requested: ['Changes requested', 'wait'],
+  ready: ['Ready', 'wait'],
+  scheduled: ['Scheduled', 'wait'],
+  publishing: ['Publishing', 'active'],
+  published: ['Published', 'done'],
+  partially_failed: ['Partially failed', 'alarm'],
+  failed: ['Failed', 'alarm'],
+  cancelled: ['Cancelled', 'off'],
+};
+
+const PUBLICATION_STATE: Record<string, [string, Kind]> = {
+  pending: ['Pending', 'wait'],
+  scheduled: ['Scheduled', 'wait'],
+  blocked: ['Needs re-authorization', 'alarm'],
+  queued: ['Queued', 'active'],
+  publishing: ['Publishing', 'active'],
+  retry_wait: ['Retrying', 'active'],
+  published: ['Published', 'done'],
+  failed: ['Failed', 'alarm'],
+  ambiguous: ['Needs review', 'alarm'],
+  cancelled: ['Cancelled', 'off'],
+};
+
+/** Words for any other machine state ("partially_failed" → "Partially failed"). */
+export function humanize(state: string): string {
+  const s = state.replace(/_/g, ' ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+export function StateLabel({
+  state,
+  of,
+  surface = 'light',
+  className = '',
+}: {
+  state: string;
+  of: 'post' | 'publication';
+  surface?: 'board' | 'light';
+  className?: string;
+}) {
+  const fallback: [string, Kind] = [humanize(state), 'wait'];
+  const [label, kind] = (of === 'post' ? POST_STATE : PUBLICATION_STATE)[state] ?? fallback;
+  return <MarkedLabel label={label} kind={kind} surface={surface} className={className} />;
+}
+
+/** True for states a person has to act on. */
+export function needsAction(state: string, of: 'post' | 'publication'): boolean {
+  const entry = (of === 'post' ? POST_STATE : PUBLICATION_STATE)[state];
+  return entry?.[1] === 'alarm';
+}
+
+const PROVIDER: Record<string, string> = {
+  linkedin: 'LinkedIn',
+  x: 'X',
+  facebook: 'Facebook',
+  instagram: 'Instagram',
+  fake: 'Test platform',
+};
+
+export function providerLabel(id: string): string {
+  return PROVIDER[id] ?? humanize(id);
 }

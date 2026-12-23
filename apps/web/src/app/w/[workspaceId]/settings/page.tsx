@@ -168,7 +168,7 @@ export default async function SettingsPage({
                   <select
                     name={`slot_${i}_weekday`}
                     defaultValue={slots[i] ? String(slots[i].weekday) : ''}
-                    className="rounded-md border border-[var(--border)] bg-white px-2 py-1.5 text-sm"
+                    className="h-10 border-[1.5px] border-navy bg-white px-2 text-sm text-navy focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-navy"
                   >
                     <option value="">—</option>
                     {WEEKDAYS.map((d, idx) => (
@@ -243,7 +243,7 @@ export default async function SettingsPage({
           </p>
           <form action={deleteWorkspace.bind(null, workspaceId)} className="flex items-end gap-3">
             <Input name="confirm" label="Confirmation" placeholder="DELETE" required />
-            <Button variant="danger">Delete workspace</Button>
+            <Button variant="destructive">Delete workspace</Button>
           </form>
         </Card>
       )}
