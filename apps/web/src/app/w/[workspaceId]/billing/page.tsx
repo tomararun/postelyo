@@ -103,10 +103,10 @@ export default async function BillingPage({
       <Card title="Plans">
         <div className="grid gap-4 md:grid-cols-3">
           {usage.availablePlans.map((p) => (
-            <div key={p.id} className="border border-rule border-t-2 border-t-navy p-4">
+            <div key={p.id} className="rounded-xl bg-paper p-4 ring-1 ring-line">
               <div className="flex items-baseline justify-between">
                 <h3 className="font-semibold">{p.name}</h3>
-                <span className="tnum font-narrow text-lg font-bold">${p.priceUsd}/mo</span>
+                <span className="text-lg font-semibold tabular-nums">${p.priceUsd}/mo</span>
               </div>
               <ul className="my-3 space-y-1 text-sm text-[var(--muted)]">
                 <li>{p.limits.accounts} connected accounts</li>
@@ -125,8 +125,8 @@ export default async function BillingPage({
             </div>
           ))}
           {usage.availablePlans.length === 0 && (
-            <p className="text-sm text-[var(--muted)]">
-              No paid plans are configured (STRIPE_PRICE_* env vars).
+            <p className="text-sm text-[var(--muted)] md:col-span-3">
+              Paid plans are not available yet. Your workspace stays on its current plan.
             </p>
           )}
         </div>

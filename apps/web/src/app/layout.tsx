@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
-import { Archivo, Archivo_Narrow } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 import './globals.css';
 
-// Station board world: Archivo for UI and headlines, Archivo Narrow for board rows and figures.
-const archivo = Archivo({ subsets: ['latin'], display: 'swap', variable: '--font-archivo' });
-const archivoNarrow = Archivo_Narrow({
+// Site and dashboard (revision 2, DESIGN.md): Geist for UI and headings, Geist Mono for figures.
+const geist = Geist({ subsets: ['latin'], display: 'swap', variable: '--font-geist' });
+const geistMono = Geist_Mono({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-archivo-narrow',
+  variable: '--font-geist-mono',
 });
 
 const siteUrl = process.env['APP_BASE_URL'] ?? 'http://localhost:3001';
@@ -46,11 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     // Browser extensions (scroll lockers, translators, password managers) add attributes such as
     // style="overflow…" to <html>/<body> before React hydrates. suppressHydrationWarning ignores
     // attribute differences on these two elements only; mismatches inside the page still report.
-    <html
-      lang="en"
-      className={`${archivo.variable} ${archivoNarrow.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body className="min-h-screen antialiased" suppressHydrationWarning>
         {children}
       </body>

@@ -24,8 +24,8 @@ function NavList({ groups, pathname }: { groups: NavGroup[]; pathname: string })
     <div className="space-y-6">
       {groups.map((g) => (
         <div key={g.label}>
-          <p className="mb-1.5 px-3 text-xs font-semibold text-ink-2">{g.label}</p>
-          <ul className="space-y-px">
+          <p className="mb-1.5 px-3 text-xs font-medium text-ink-faint">{g.label}</p>
+          <ul className="space-y-0.5">
             {g.items.map((item) => {
               const active = isActive(pathname, item.href);
               return (
@@ -33,11 +33,13 @@ function NavList({ groups, pathname }: { groups: NavGroup[]; pathname: string })
                   <Link
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`flex min-h-10 items-center gap-2.5 px-3 py-2 text-[15px] font-semibold transition-colors ${
-                      active ? 'bg-navy text-white' : 'text-navy hover:bg-ground'
+                    className={`flex min-h-9 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                      active
+                        ? 'bg-brand-soft text-brand-deep'
+                        : 'text-ink-soft hover:bg-paper hover:text-ink'
                     }`}
                   >
-                    <span className={active ? 'text-signal' : 'text-ink-2'}>
+                    <span className={active ? 'text-brand' : 'text-ink-faint'}>
                       <Icon name={item.icon} />
                     </span>
                     {item.label}
@@ -52,7 +54,7 @@ function NavList({ groups, pathname }: { groups: NavGroup[]; pathname: string })
   );
 }
 
-/** Sidebar navigation (desktop); the current section is a navy plate. */
+/** Sidebar navigation (desktop); the current section is a soft indigo pill. */
 export function SideNav({ groups }: { groups: NavGroup[] }) {
   const pathname = usePathname();
   return (
@@ -86,7 +88,7 @@ export function MobileNav({
         aria-expanded={open}
         aria-controls="mobile-nav"
         onClick={() => setOpen((o) => !o)}
-        className="flex h-10 items-center gap-2 border-[1.5px] border-navy px-3 text-sm font-semibold text-navy"
+        className="flex h-9 items-center gap-2 rounded-full bg-white px-3.5 text-sm font-medium text-ink shadow-soft ring-1 ring-line"
       >
         <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
           {open ? (
@@ -105,11 +107,11 @@ export function MobileNav({
           onClick={(e) => {
             if ((e.target as HTMLElement).closest('a')) setOpen(false);
           }}
-          className="absolute inset-x-0 top-full z-20 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b-2 border-navy bg-white px-3 py-4 shadow-[var(--shadow-raised)]"
+          className="absolute inset-x-3 top-[calc(100%+6px)] z-20 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl bg-white px-3 py-4 shadow-lift ring-1 ring-line"
         >
           {header && <div className="mb-5">{header}</div>}
           <NavList groups={groups} pathname={pathname} />
-          {footer && <div className="mt-6 border-t border-rule px-3 pt-4">{footer}</div>}
+          {footer && <div className="mt-6 border-t border-line px-3 pt-4">{footer}</div>}
         </nav>
       )}
     </>
@@ -131,7 +133,7 @@ export function PageTitle({ groups, fallback }: { groups: NavGroup[]; fallback: 
         ? 'Your account'
         : null;
   return (
-    <h1 className="text-[28px] leading-tight font-extrabold tracking-[-0.025em] sm:text-[34px]">
+    <h1 className="text-2xl leading-tight font-semibold tracking-[-0.03em] sm:text-[30px]">
       {sub ?? match?.label ?? fallback}
     </h1>
   );

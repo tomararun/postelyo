@@ -24,7 +24,7 @@ export default async function InvitationPage({
   return (
     <AuthLayout>
       <div className="space-y-4">
-        <h1 className="text-[34px] leading-[1.05] font-extrabold tracking-[-0.025em]">
+        <h1 className="text-[32px] leading-[1.1] font-semibold tracking-[-0.03em] sm:text-4xl">
           Workspace invitation
         </h1>
         {error && <Notice kind="error">{error}</Notice>}

@@ -59,13 +59,13 @@ export default async function AccountPage({
       </Card>
 
       <Card title="Delete your account">
-        <p className="text-sm text-ink-2">
+        <p className="text-sm text-ink-soft">
           Deleting your account signs you out everywhere and removes your sign-in, profile and
           memberships. It cannot be undone.
         </p>
         {preview.deleted.length > 0 && (
           <div>
-            <p className="text-sm font-semibold text-navy">Deleted with your account</p>
+            <p className="text-sm font-semibold text-ink">Deleted with your account</p>
             <p className="mb-2 text-xs text-[var(--muted)]">
               You are the only member, so their posts, connections and tokens are purged too.
             </p>
@@ -80,7 +80,7 @@ export default async function AccountPage({
         )}
         {preview.left.length > 0 && (
           <div>
-            <p className="text-sm font-semibold text-navy">You will leave</p>
+            <p className="text-sm font-semibold text-ink">You will leave</p>
             <p className="mb-2 text-xs text-[var(--muted)]">
               These workspaces stay with their team. Social accounts you connected there are
               disconnected, so nobody can keep posting with your profile.
@@ -117,10 +117,10 @@ export default async function AccountPage({
         ) : (
           <form
             action={deleteAccount}
-            className="space-y-3 border-[1.5px] border-alarm bg-[#fdf0ee] p-4"
+            className="space-y-3 rounded-xl bg-bad-soft p-4 ring-1 ring-[#f6d3cf] ring-inset"
           >
             <label className="block text-sm">
-              <span className="mb-1.5 block font-semibold text-ink-2">
+              <span className="mb-1.5 block font-semibold text-ink-soft">
                 Type <strong>{me.user.email}</strong> to confirm
               </span>
               <input
@@ -129,7 +129,7 @@ export default async function AccountPage({
                 required
                 autoComplete="off"
                 placeholder={me.user.email}
-                className="h-10 w-full border-[1.5px] border-alarm bg-white px-3 text-sm text-navy focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-alarm"
+                className="h-10 w-full rounded-lg bg-white px-3 text-sm text-ink ring-1 ring-[#f6d3cf] focus:ring-2 focus:ring-bad focus:outline-none"
               />
             </label>
             <Button variant="destructive">Delete my account permanently</Button>

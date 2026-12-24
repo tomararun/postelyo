@@ -29,21 +29,20 @@ export default async function SignUpPage({
   const devLink = await devMagicLink(sent);
   return (
     <AuthLayout>
-      <p className="mb-4 inline-flex bg-signal px-2 py-0.5 text-sm font-bold">
-        Free plan, no card needed
-      </p>
       <AuthTitle>Create your Postelyo account</AuthTitle>
-      <p className="mt-3 text-base leading-7 text-ink-2">
+      <p className="mt-3 text-base leading-7 text-ink-soft">
         No password to remember. We email you a secure link, and your workspace is ready when you
         open it.
       </p>
-      <ol className="mt-6 border-t border-rule">
+      <ol className="mt-7 space-y-2">
         {STEPS.map((s, i) => (
           <li
             key={s}
-            className="flex items-center gap-4 border-b border-rule py-3 text-base font-medium"
+            className="flex items-center gap-3 rounded-xl bg-paper px-3 py-2.5 text-[15px] font-medium ring-1 ring-line"
           >
-            <span className="tnum w-6 font-narrow text-lg font-bold text-ink-2">{i + 1}</span>
+            <span className="brand-gradient flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white">
+              {i + 1}
+            </span>
             {s}
           </li>
         ))}
@@ -58,13 +57,14 @@ export default async function SignUpPage({
         {devLink && <DevLinkNotice href={devLink} />}
         {error && <SiteNotice kind="error">{error}</SiteNotice>}
         <EmailForm next="/welcome" from="sign-up" sent={sent} label="Create free account" />
-        <p className="pt-2 text-base text-ink-2">
+        <p className="-mt-1 text-[13px] text-ink-faint">Free plan, no card needed.</p>
+        <p className="pt-2 text-[15px] text-ink-soft">
           Already have an account?{' '}
-          <Link href="/sign-in" className="font-semibold text-navy underline underline-offset-4">
+          <Link href="/sign-in" className="font-semibold text-brand hover:underline">
             Sign in
           </Link>
         </p>
-        <p className="text-sm text-ink-2">
+        <p className="text-sm text-ink-faint">
           By creating an account you agree to the{' '}
           <Link href="/terms" className="underline underline-offset-2">
             terms

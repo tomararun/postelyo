@@ -93,7 +93,7 @@ export default async function PublicationPage({
             <dd>
               {pub.scheduledLocal.replace('T', ' ')} {pub.scheduledTz}
               {pub.scheduledTz !== 'UTC' && (
-                <span className="font-normal text-ink-2"> ({fmt(pub.scheduledAt)})</span>
+                <span className="font-normal text-ink-soft"> ({fmt(pub.scheduledAt)})</span>
               )}
             </dd>
           </div>
@@ -250,28 +250,28 @@ export default async function PublicationPage({
           <p className="text-sm text-[var(--muted)]">No attempts yet.</p>
         ) : (
           // A timeline of attempts on one line, like the stops of a route.
-          <ol className="relative ml-3 border-l-[3px] border-navy">
+          <ol className="relative ml-3 border-l-2 border-line">
             {pub.attempts.map((a, i) => (
               <li key={i} className="relative pb-5 pl-6 last:pb-0">
                 <span
                   aria-hidden="true"
-                  className={`absolute top-1 -left-[11px] h-[19px] w-[19px] border-[3px] border-navy ${
-                    a.outcome === null ? 'bg-signal' : a.errorCode ? 'bg-white' : 'bg-navy'
+                  className={`absolute top-1 -left-[9px] h-4 w-4 rounded-full ring-4 ring-white ${
+                    a.outcome === null ? 'bg-violet' : a.errorCode ? 'bg-bad' : 'bg-ok'
                   }`}
                 />
-                <p className="text-sm font-bold">
+                <p className="text-sm font-semibold">
                   Cycle {a.cycleNo} · attempt {a.attemptNo}
-                  <span className="ml-3 font-semibold text-ink-2">
+                  <span className="ml-3 font-semibold text-ink-soft">
                     {a.outcome === null ? 'In flight' : humanize(a.outcome)}
                   </span>
                 </p>
-                <p className="tnum mt-0.5 text-sm text-ink-2">
+                <p className="tnum mt-0.5 text-sm text-ink-soft">
                   {fmt(a.startedAt)}
                   {a.finishedAt && ` → ${fmt(a.finishedAt)}`}
                   <span className="ml-3 text-xs">worker {a.workerId}</span>
                 </p>
                 {a.errorCode && (
-                  <p className="mt-1 text-sm text-alarm">
+                  <p className="mt-1 text-sm text-bad">
                     <code>{a.errorCode}</code> {a.errorMessage}
                   </p>
                 )}

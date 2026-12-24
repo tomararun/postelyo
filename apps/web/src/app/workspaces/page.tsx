@@ -29,10 +29,10 @@ export default async function WorkspacesPage({
     <Shell email={me.user.email}>
       <QueryNotices notice={q.notice} error={q.error} />
       {needsSetup && (
-        <div className="flex flex-wrap items-center justify-between gap-4 border-[1.5px] border-navy bg-white p-5">
+        <div className="gradient-ring flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 shadow-soft">
           <div>
-            <p className="font-bold">Finish setting up {owned!.name}</p>
-            <p className="mt-1 text-sm text-ink-2">
+            <p className="font-semibold">Finish setting up {owned!.name}</p>
+            <p className="mt-1 text-sm text-ink-soft">
               Connect your Notion database and a social account to start publishing.
             </p>
           </div>
@@ -40,25 +40,25 @@ export default async function WorkspacesPage({
         </div>
       )}
       <section>
-        <p className="mb-3 text-sm text-ink-2">
+        <p className="mb-3 text-sm text-ink-soft">
           Pick a workspace to open its posts, connections and results.
         </p>
-        <ul className="divide-y divide-rule border border-rule border-t-2 border-t-navy bg-white">
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-line">
           {me.workspaces.map((w) => (
             <li key={w.id}>
               <Link
                 href={`/w/${w.id}/posts`}
-                className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-ground"
+                className="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-paper"
               >
                 <span
                   aria-hidden="true"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center bg-navy font-narrow text-lg font-bold text-white uppercase"
+                  className="brand-gradient flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-base font-semibold text-white uppercase"
                 >
                   {w.name.slice(0, 1)}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-base font-bold">{w.name}</span>
-                  <span className="block truncate text-sm text-ink-2">{w.slug}</span>
+                  <span className="block truncate text-[15px] font-semibold">{w.name}</span>
+                  <span className="block truncate text-sm text-ink-soft">{w.slug}</span>
                 </span>
                 <Badge>
                   <span className="capitalize">{w.role}</span>

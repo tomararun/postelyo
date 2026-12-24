@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-24T20:22:10.569Z",
+        "reason": "Revision 2 is the user-chosen modern SaaS canon (Stripe/Linear references); the hero and auth headline Publish everywhere. use brand gradient text deliberately"
+      }
+    ]
+  }
+}

@@ -48,6 +48,7 @@ The content hub that lives in Notion. Postelyo does not offer a second editor. T
 - Name: Postelyo. Tagline in use: "Plan in Notion, publish everywhere."
 - Voice observed in shipped copy (to keep unless changed): plain, concrete and mechanism-first; says what happens and what doesn't ("an outage delays a post, it never doubles it"; "Nothing is scheduled without you"). No hype.
 - AI is always framed as drafting for humans to approve; nothing is published by AI on its own.
+- Visual preference (confirmed 2026-12-25): the familiar modern SaaS look, as attractive as popular SaaS sites, at the craft level of Buffer / Later, Linear / Vercel and Stripe. Preferred over a distinctive but plain visual world.
 
 ## Evidence on Hand
 

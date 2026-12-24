@@ -168,7 +168,7 @@ export default async function SettingsPage({
                   <select
                     name={`slot_${i}_weekday`}
                     defaultValue={slots[i] ? String(slots[i].weekday) : ''}
-                    className="h-10 border-[1.5px] border-navy bg-white px-2 text-sm text-navy focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                    className="h-10 ring-1 ring-line bg-white px-2 text-sm text-ink focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand"
                   >
                     <option value="">—</option>
                     {WEEKDAYS.map((d, idx) => (

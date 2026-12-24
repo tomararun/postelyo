@@ -1,404 +1,298 @@
 ---
 name: Postelyo
-description: Plan in Notion, publish everywhere. A station-board world where every post has a time, a platform and a status, and leaves exactly once.
+description: Plan in Notion, publish everywhere. Modern SaaS look, revision 2.
 colors:
-  navy: "#0d2240"
-  navy-2: "#12294b"
-  navy-rule: "#27446f"
-  navy-hover: "#1a3561"
-  signal: "#ffcc00"
-  signal-hover: "#ffd633"
-  alarm: "#c8291d"
-  alarm-hover: "#a8221a"
-  alarm-tint: "#fdf0ee"
-  alarm-ink: "#7d1a12"
-  go: "#1d7a3a"
-  go-tint: "#edf7f0"
-  go-ink: "#14552a"
-  ground: "#eef1f5"
-  panel: "#ffffff"
-  row-hover: "#f5f7fa"
-  rule: "#d3d9e2"
-  ink-2: "#3a4d68"
-  placeholder: "#5a6a80"
-  board-muted: "#a9bad3"
-  board-text: "#d6e0ee"
-  board-go: "#8fe3a2"
+  ink: "#0b1020"
+  ink-soft: "#4b5470"
+  ink-faint: "#6a7290"
+  mist: "#c9cfe3"
+  paper: "#f7f8fc"
+  surface-muted: "#f3f4fa"
+  card: "#ffffff"
+  line: "#e6e8f0"
+  line-strong: "#cfd3e3"
+  brand: "#4f46e5"
+  brand-deep: "#4338ca"
+  brand-soft: "#eef0ff"
+  violet: "#8b5cf6"
+  coral: "#ff7a59"
+  coral-glow: "#ff8a6a"
+  sun: "#ffc83d"
+  ok: "#15803d"
+  ok-soft: "#e8f6ee"
+  warn: "#a16207"
+  warn-soft: "#fdf4e3"
+  bad: "#c2261c"
+  bad-soft: "#fdeeec"
 typography:
   display:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
     fontSize: "76px"
-    fontWeight: 800
-    lineHeight: 0.98
-    letterSpacing: "-0.03em"
-  headline:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "60px"
-    fontWeight: 800
+    fontWeight: 600
     lineHeight: 1.02
-    letterSpacing: "-0.025em"
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "48px"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.03em"
   page-title:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "34px"
-    fontWeight: 800
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "30px"
+    fontWeight: 600
     lineHeight: 1.25
-    letterSpacing: "-0.025em"
-  title:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "24px"
-    fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.03em"
   card-title:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "18px"
-    fontWeight: 700
-    lineHeight: "28px"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 600
+    lineHeight: 1.5
     letterSpacing: "-0.01em"
-  body-lead:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+  lead:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
     fontSize: "18px"
     fontWeight: 400
-    lineHeight: "28px"
+    lineHeight: 1.78
   body:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "16px"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "15px"
     fontWeight: 400
-    lineHeight: "28px"
+    lineHeight: 1.6
   body-sm:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 400
-    lineHeight: "24px"
-  value:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "16px"
-    fontWeight: 600
-    lineHeight: "24px"
-    fontFeature: "tnum"
-  board-title:
-    fontFamily: "Archivo Narrow, Archivo, ui-sans-serif, sans-serif"
-    fontSize: "32px"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "0.04em"
-  board-time:
-    fontFamily: "Archivo Narrow, Archivo, ui-sans-serif, sans-serif"
-    fontSize: "24px"
-    fontWeight: 600
-    lineHeight: "28px"
-    fontFeature: "tnum"
-  board-row:
-    fontFamily: "Archivo Narrow, Archivo, ui-sans-serif, sans-serif"
-    fontSize: "22px"
-    fontWeight: 600
-    lineHeight: "28px"
-  figure:
-    fontFamily: "Archivo Narrow, Archivo, ui-sans-serif, sans-serif"
-    fontSize: "48px"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.01em"
-    fontFeature: "tnum"
-  row-time:
-    fontFamily: "Archivo Narrow, Archivo, ui-sans-serif, sans-serif"
-    fontSize: "24px"
-    fontWeight: 700
-    lineHeight: 1
-    fontFeature: "tnum"
+    lineHeight: 1.43
   label:
-    fontFamily: "Archivo Narrow, Archivo, ui-sans-serif, sans-serif"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
     fontSize: "12px"
-    fontWeight: 700
+    fontWeight: 500
     lineHeight: 1.33
-    letterSpacing: "0.12em"
+  figure:
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "44px"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.03em"
+  mono-time:
+    fontFamily: "Geist Mono, ui-monospace, 'Cascadia Code', monospace"
+    fontSize: "20px"
+    fontWeight: 600
+    lineHeight: 1
+    fontFeature: "\"tnum\""
 rounded:
-  none: "0px"
+  sm: "6px"
+  md: "8px"
+  lg: "12px"
+  xl: "16px"
+  2xl: "24px"
+  3xl: "32px"
+  full: "9999px"
 spacing:
-  gutter-sm: "16px"
-  gutter-md: "24px"
-  gutter-lg: "48px"
-  row-y: "14px"
-  card-pad: "20px"
-  card-pad-sm: "24px"
-  section-y: "80px"
-  section-y-lg: "112px"
+  card-x: "20px"
+  card-x-sm: "24px"
+  row-y: "12px"
+  section-gap: "24px"
 components:
   button-primary:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.panel}"
-    rounded: "{rounded.none}"
-    padding: "0 16px"
-    height: "40px"
+    backgroundColor: "{colors.brand}"
+    textColor: "{colors.card}"
+    rounded: "{rounded.md}"
+    height: "36px"
+    padding: "0 14px"
   button-primary-hover:
-    backgroundColor: "{colors.navy-hover}"
-  button-primary-lg:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.panel}"
-    rounded: "{rounded.none}"
-    padding: "0 24px"
-    height: "52px"
+    backgroundColor: "{colors.brand-deep}"
   button-secondary:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.none}"
-    padding: "0 16px"
-    height: "40px"
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    height: "36px"
+    padding: "0 14px"
   button-secondary-hover:
-    backgroundColor: "{colors.ground}"
+    backgroundColor: "{colors.paper}"
   button-destructive:
-    backgroundColor: "{colors.alarm}"
-    textColor: "{colors.panel}"
-    rounded: "{rounded.none}"
-    padding: "0 16px"
+    backgroundColor: "{colors.bad}"
+    textColor: "{colors.card}"
+    rounded: "{rounded.md}"
+    height: "36px"
+    padding: "0 14px"
+  cta-site:
+    backgroundColor: "{colors.brand}"
+    textColor: "{colors.card}"
+    rounded: "{rounded.full}"
     height: "40px"
-  button-destructive-hover:
-    backgroundColor: "{colors.alarm-hover}"
-  button-signal:
-    backgroundColor: "{colors.signal}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.none}"
-    padding: "0 24px"
-    height: "52px"
-  button-signal-hover:
-    backgroundColor: "{colors.signal-hover}"
-  input-email:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.none}"
-    padding: "0 16px"
-    height: "52px"
-  input-field:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.none}"
+    padding: "0 18px"
+  input:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    height: "40px"
     padding: "0 12px"
-    height: "40px"
-  departures-board:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.panel}"
-    typography: "{typography.board-row}"
-    rounded: "{rounded.none}"
-  plan-card:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.none}"
+  card:
+    backgroundColor: "{colors.card}"
+    rounded: "{rounded.xl}"
     padding: "24px"
-  plan-card-featured:
-    backgroundColor: "{colors.ground}"
-  dashboard-card:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.navy}"
-    typography: "{typography.card-title}"
-    rounded: "{rounded.none}"
-    padding: "20px"
-  nav-item:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.none}"
-    padding: "8px 12px"
-    height: "40px"
-  nav-item-active:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.panel}"
-  filter-tab:
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.none}"
-    padding: "4px 10px"
-    height: "32px"
-  filter-tab-active:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.panel}"
-  badge-neutral:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.none}"
-    padding: "2px 6px"
-  band:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.ink-2}"
+  status-pill:
     typography: "{typography.label}"
-    padding: "8px 20px"
-  band-alarm:
-    backgroundColor: "{colors.alarm-tint}"
-    textColor: "{colors.alarm-ink}"
-  notice-info:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.none}"
-    padding: "12px 16px"
-  notice-error:
-    backgroundColor: "{colors.alarm-tint}"
-    textColor: "{colors.alarm-ink}"
-  notice-success:
-    backgroundColor: "{colors.go-tint}"
-    textColor: "{colors.go-ink}"
-  signal-plate:
-    backgroundColor: "{colors.signal}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.none}"
-    padding: "4px 10px"
+    rounded: "{rounded.full}"
+    padding: "2px 10px"
+  nav-item-active:
+    backgroundColor: "{colors.brand-soft}"
+    textColor: "{colors.brand-deep}"
+    rounded: "{rounded.md}"
+  filter-tab-active:
+    backgroundColor: "{colors.brand-soft}"
+    textColor: "{colors.brand-deep}"
+    rounded: "{rounded.full}"
+    height: "32px"
+    padding: "4px 12px"
+  next-departure-chip:
+    backgroundColor: "{colors.brand-soft}"
+    textColor: "{colors.brand-deep}"
+    typography: "{typography.mono-time}"
+    rounded: "{rounded.sm}"
+    padding: "0 6px"
 ---
 
 # Design System: Postelyo
 
 ## Overview
-**Creative North Star: "The Departures Board"**
 
-Postelyo is drawn as station signage: the content calendar is a departures board, and every post has a time, a platform and a status, and leaves exactly once. Deep board navy carries the board and the dark chrome; signal yellow marks times and the one highlight; everything else sits on a light cool ground with white enamel panels. The world refuses the category default of a gradient hero with a floating dashboard screenshot and icon-tile feature cards: features are timetable rows under a heavy rule, platforms are plain words in a board table, and proof is product mechanics shown as labelled demo rows.
+**Creative North Star: "The Bright Control Room"**
 
-The material is flat enamel and printed rules. Corners are square, rows are separated by hairlines, panels are outlined rather than lifted, and the one bit of motion is a single status flip on the board, the way a split-flap sign changes a line. Status is never a colour on its own: every Postelyo status is the exact word plus a drawn shape marker.
+Postelyo wears the familiar modern SaaS look, executed at the finish level of Buffer and Later (friendly post previews), Linear and Vercel (crisp product UI, restrained motion) and Stripe (rich layered gradients). The public site opens on a deep ink hero lit by slow indigo and violet glow, with a large product mockup built in code that shows the actual mechanism: a Notion content database, Postelyo in the middle, and post previews on LinkedIn, X, Facebook and Instagram, one of which flips from Publishing to Published. Below the hero the site turns light: paper ground, white rounded cards, hairline rings, soft layered shadows, and one indigo for every action.
 
-One world covers the public site (inside `.site`) and the dashboard (inside `.app`, set by `Shell`). The dashboard is the same board in a light and calm register: white panels on the cool ground, navy actions, time-first rows, and the navy board itself kept for the public site. The dashboard's `:root` names (`--primary`, `--muted`, `--border` and friends in `globals.css`) are kept as aliases and now carry Station board values; Archivo is the only sans.
+The dashboard is the same world in a light and calm register: a white sidebar with a soft indigo active pill, white rounded cards on the paper ground, flat label-over-value fields separated by space, and states drawn as soft pills with an icon and a word. Differentiation comes from the Notion-to-platform mechanism and the exactly-once story, not from novel styling. Truth is part of the look: no invented customers, logos, testimonials or metrics; every mockup is labelled "Demo content" or "Example values"; platform icons appear only to name integrations.
+
+Public pages sit inside `.site` (Geist, indigo focus ring, inline-link styling); dashboard pages sit inside `Shell`, which sets `.app` and gives filter strips, key-value rows and tables their shape. The dashboard's `:root` names (`--primary`, `--muted`, `--border`, `--card` and friends) carry the same values as the `@theme` colour tokens. Light theme only.
 
 **Key Characteristics:**
-- Navy board, yellow times, white enamel panels on a cool ground.
-- Archivo for headlines and UI; Archivo Narrow for board rows, times, labels and figures, with tabular numbers.
-- Square corners everywhere; outlines and hairline rules instead of shadows.
-- Status is always word plus shape marker, via one component.
-- One motion moment: the board flip.
+- Ink hero with slow indigo/violet glow and a built, labelled product mockup; light paper body with white rounded cards.
+- One indigo (#4f46e5) for actions and links; the signature gradient (indigo → violet → coral → sun) for brand moments only.
+- Geist for everything; Geist Mono for times, figures and code, with tabular numerals.
+- Rounded shapes, hairline rings, soft layered shadows; a gradient ring marks the featured item.
+- Status is always a soft pill with an icon and a word, never colour alone.
+- Motion is slow and singular: glow drift, one beam and one Publishing → Published flip, small hover lifts.
 
 ## Colors
-A two-ground signage palette: navy board and light cool ground, with yellow as the only accent and red held back for alarms.
+
+Cool ink and paper neutrals, one electric indigo for action, and a warm-ending signature gradient reserved for brand moments.
 
 ### Primary
-- **Board Navy** (#0d2240): the departures board, dark sections (platforms, close, footer, enterprise strip), primary buttons, outlines, the active nav item and filter tab, the 2px header rule on dashboard panels, body text on light grounds, and the native `accent-color` for radios and checkboxes. Hover for navy buttons is **Navy Lift** (#1a3561).
-- **Board Stripe** (#12294b): the alternating (odd) row fill on navy tables.
-- **Board Rule** (#27446f): hairlines between rows on navy.
+- **Electric Indigo** (#4f46e5): primary buttons, site CTAs, links, focus rings, active icon in the sidebar, chart accents. Hover and pressed text sit on **Indigo Deep** (#4338ca).
+- **Indigo Wash** (#eef0ff): active nav pill, active filter tab, next-departure chip, info notice, inline `code` background, scheduled pill.
 
-### Secondary
-- **Signal Yellow** (#ffcc00): board times, the header-plate underline (2px), footer column heads, the "on time" headline plate, Notion property plates, the final stop marker, the yellow CTA on navy (hover #ffd633), the icon of the active dashboard nav item, the next-departure time plate and the in-flight attempt marker in the dashboard, link-underline hover in the dashboard, selection highlight, and the focus ring on navy.
-
-### Tertiary (status)
-- **Alarm Red** (#c8291d): alarm states and errors (Failed, Partially failed, Needs review, Needs re-authorization, Validation error, revoked, error messages) and the error notice border. On the board an alarm is a red plate with white text. Error notices and the "Needs action" band use a pale tint (#fdf0ee) with deep red ink (#7d1a12). The one fill outside alarms is the `destructive` button (hover #a8221a).
-- **Departed Green** (#1d7a3a): done states (Published, Published late, posted) on light grounds and the success notice border; success notices use #edf7f0 with #14552a ink. On navy the done colour is **Board Green** (#8fe3a2).
+### Secondary (gradient stops)
+- **Violet** (#8b5cf6): second gradient stop; hero and CTA-band glow; the Publishing pill's tone family (#f3efff / #5b3fc4); AI labels.
+- **Coral** (#ff7a59): third gradient stop. Its glow variant **Coral Glow** (#ff8a6a) appears once, low behind the hero mockup.
+- **Sun** (#ffc83d): final gradient stop only; never used alone.
 
 ### Neutral
-- **Cool Ground** (#eef1f5): the page ground on public pages and the dashboard, featured plan card, notion-card key column, even rows in the pricing comparison, hover on menus, nav items and secondary buttons, the neutral Badge, the "Everything else" band, inline `code`.
-- **Enamel White** (#ffffff): panels, cards, sections, inputs, the header bar and the dashboard side rail.
-- **Row Hover** (#f5f7fa): hover fill on dashboard table rows only.
-- **Hairline** (#d3d9e2): rules between rows and sections on light grounds, the 1px outline of dashboard panels and the rail, the gap colour in the plan grid.
-- **Secondary Ink** (#3a4d68): supporting copy, labels, table heads, nav group labels and links at rest on light grounds.
-- **Placeholder** (#5a6a80): input placeholders only.
-- **Board Muted** (#a9bad3): column heads, secondary copy and the Demo tag on navy; Cancelled status on the board.
-- **Board Text** (#d6e0ee): platform and Notion-status cells on navy.
+- **Ink** (#0b1020): all primary text, the hero band, footer, enterprise panel and CTA band.
+- **Ink Soft** (#4b5470): supporting copy and inactive tab text (7.6:1 on white).
+- **Ink Faint** (#6a7290): labels, table heads, captions, placeholders (4.8:1 on white).
+- **Mist** (#c9cfe3): body text on ink (12:1).
+- **Paper** (#f7f8fc): page ground, band backgrounds, row hover. **Surface Muted** (#f3f4fa): tab hover.
+- **Card** (#ffffff): every card, input and the sidebar.
+- **Line** (#e6e8f0): hairline rings, dividers, card header rules. **Line Strong** (#cfd3e3): ring on hover.
 
-Note: the direction contract named red as #e2382b; the build ships #c8291d, which holds about 5.5:1 against white both as text and as a plate under white text. The build is the record.
+### Status
+- **OK** (#15803d on #e8f6ee), **Warn** (#a16207 on #fdf4e3), **Bad** (#c2261c on #fdeeec). Each pill also carries a 1px inset ring one step darker than its tint.
 
 ### Named Rules
-**The Plate Rule.** Signal yellow is never text on a light ground. On white or ground it appears only as a plate behind navy text, a bar, an underline, an icon on a navy plate, or a marker fill; as text it lives on navy only.
+**The Signature Gradient Rule.** The gradient (100deg: indigo 0%, violet 38%, coral 72%, sun 100%) is for brand moments only: the brand mark, the "Publish everywhere." headline text (a lightened variant #a5b4fc → #c4b5fd → #ffb199 → #ffe08a for the ink ground), step badges, the featured plan ring, chart bars, workspace avatars, welcome progress and the footer hairline. Actions are never gradient; they are solid indigo.
 
-**The Reserved Red Rule.** Red text and fills mark alarm states and errors only, plus the error notice and band that explain them. The single exception is the `destructive` button (red fill, white text), used only for typed-confirmation deletes (delete account, delete workspace). Reversible removals (`danger`: disconnect, revoke, leave) render as navy secondary buttons. Nothing decorative is red.
+**The Cool Glow Rule.** Glows are indigo or violet. Coral glows only once, low behind the hero mockup, at 30% opacity with `mix-blend-mode: screen`, so it adds light rather than tint and nothing reads rust-brown.
+
+**The Reserved Red Rule.** Bad red marks failure states, errors and the error notice. The only red fill is the `destructive` button, used solely for typed-confirmation deletes.
 
 ## Typography
-**Display Font:** Archivo (fallback ui-sans-serif, system-ui, sans-serif), loaded through `next/font/google` as `--font-archivo` and mapped to Tailwind's `font-sans` and `font-display`. A sturdy grotesque that reads like signage at heavy weights; it is the body face on both the site and the dashboard.
-**Board Font:** Archivo Narrow (fallback Archivo, ui-sans-serif, sans-serif), `--font-archivo-narrow`, Tailwind `font-narrow`. The condensed face for board rows, times, table heads, band labels, prices, counts and caps labels; numbers use tabular figures (`.tnum`).
+
+**Sans:** Geist (`--font-geist`, fallback ui-sans-serif, system-ui). Large, tight, semibold headings; comfortable body.
+**Mono:** Geist Mono (`--font-geist-mono`, fallback ui-monospace, Cascadia Code). Times, counts, figures and `code`, always with tabular numerals.
 
 ### Hierarchy
-- **Display** (800, 44px mobile to 76px at xl, line-height 0.98, -0.03em): public page h1s only. The homepage h1 carries a yellow plate on "on time".
-- **Headline** (800, 36px to 60px, line-height 1.02, -0.025em): public section h2s; often paired with a 18px lead at max-w-2xl.
-- **Page title** (800, 28px mobile to 34px from 640px, line-height 1.25, -0.025em): the dashboard h1, named after the active nav entry.
-- **Title** (700, 20 to 24px, -0.01em): stop titles, feature terms, FAQ questions (18px, 600) on the site.
-- **Card title** (700, 18px, -0.01em): dashboard panel and section headings.
-- **Body** (400, 16px/28px; lead 18px/28px; legal 17px/32px; max 68ch for prose): supporting copy in Secondary Ink. The dashboard runs 16px for post titles and empty states and 14px (24px line) for table cells, descriptions, notices and form text.
-- **Value** (Archivo 600, 16px, tabular): values in dashboard key-value rows; they hold names, emails and URLs as often as numbers, so they stay in Archivo, not Narrow.
-- **Board title** (Narrow 700, 28 to 32px, 0.04em, caps): "DEPARTURES".
-- **Board time / row** (Narrow 600, 24px and 22px on desktop, 22px and 18px on mobile, line-height 28px): time in yellow, post title in white.
-- **Row time** (Narrow 700, 24px, line-height 1, tabular): the lead time of each dashboard post row and the inline counts of the Posts summary line; publication times under it are Narrow 700 16px.
-- **Figure** (Narrow 700, 48px, -0.01em, tabular): plan prices; timeline times at 20px bold.
-- **Label** (Narrow 600 to 700, 12px, 0.12em to 0.14em, uppercase): table column heads, band labels, footer column heads, notice words (Note / Problem / Done), the Demo tag. Plain 12px 600 Archivo in Secondary Ink is used for key-value terms, nav group labels and stacked-table cell labels.
-
-The dashboard uses exactly these steps: 34/28, 18, 16, 14 and 12px.
+- **Display** (600, 44px → 60px at sm → 76px at lg, 1.02, -0.04em): the homepage h1 only.
+- **Headline** (600, 36px → 48px at sm, 1.08, -0.03em, balanced): section h2s on public pages.
+- **Page Title** (600, 24px → 30px at sm, -0.03em): dashboard h1, named after the active nav entry.
+- **Card Title** (600, 15px, -0.01em): dashboard card headings; homepage card titles step up to 16–18px.
+- **Lead** (400, 18px, 32px line): hero and section intro paragraphs, Mist on ink, Ink Soft on paper.
+- **Body** (400, 15px, 24–28px line, prose max 65ch): supporting copy.
+- **Body Small** (14px): dashboard cells, descriptions, notices, form text, buttons.
+- **Label** (500, 12px; 11px inside mockups): table heads, key-value labels, nav group labels, status pills, captions. Sentence case, no tracking, no caps.
+- **Figure** (600, 44px, -0.03em): plan prices.
+- **Mono Time** (Geist Mono 600, 20px for a post row's lead time, 24px for the Posts summary counts, 14px for platform-line times): tabular.
 
 ## Layout
-Public content sits in a 1280px container (`max-w-7xl`) with 16px gutters on mobile, 24px from 640px and 48px from 1024px. Sections stack full-bleed in alternating grounds (cool ground, white, navy) separated by a 1px Hairline, with 80px vertical padding rising to 112px at 1024px. Two-column compositions use asymmetric grids (`1fr` plus a 440 to 520px column, or `1fr 2fr` for FAQ) aligned to the bottom edge. Breakpoints are Tailwind defaults (640, 768, 1024, 1280). Board rows have 14px vertical padding and 28px side insets on desktop; below 768px the board collapses each row into a two-column grid with column heads moved to screen-reader only, so there is no horizontal scroll at 390px. The auth pages split the screen (navy board aside at 1.05fr, form at 1fr, form max 448px) and drop the aside below 1024px.
 
-The dashboard frame is a 256px white side rail (wordmark, workspace switcher, grouped nav, account links under a Hairline) beside a 1152px content column (`max-w-6xl`) with 16px, 24px and 40px gutters and 24px gaps between panels. Panels pad 20px, 24px from 640px. Below 1024px the rail becomes a 56px sticky top bar holding the wordmark and a Menu button labelled with the current page's name; it opens a drawer under the bar with the workspace switcher, the nav and the account links. Below 640px tables stack: the head moves to screen-reader only and each cell shows its column name as a 12px label above its value.
+Content width is `max-w-6xl` (1152px) with 16px gutters on phones and 24px from 640px; the dashboard main column adds 40px side padding and 40px top padding at 1024px. Breakpoints are Tailwind defaults (640, 768, 1024, 1280). Public sections alternate the ink hero, paper bands and white cards; the homepage body uses a bento grid of feature cards with mini visuals and a three-step how-it-works row.
 
-**The Time First Rule.** A dashboard row about a post starts with when it departs: an 88px time column (Narrow tabular time over the day) before the title, and a 56px time column before each platform line. Rows that need a person come first under a "Needs action" band.
+The dashboard frame is a 256px white sidebar from 1024px; below that a translucent sticky top bar holds the wordmark and a pill Menu button that opens a rounded drawer with the workspace switcher at the top. Cards stack with 24px gaps; card bodies pad 20px (24px from 640px). A table that is the first child of a card body sits flush under the card header (negative top margin matching the body padding); tables elsewhere keep normal spacing. Under 640px tables stack into labelled, left-aligned rows (labels drawn from the table head).
+
+### Named Rules
+**The Needs Action First Rule.** The Posts board opens with a one-line summary (Geist Mono counts: needs action, scheduled, published today), then a "Needs action" band (Bad Soft) above everything else. Each post row leads with its time (88px column, Geist Mono over the day), lists platform lines with icons, marks the next departure as an indigo chip, and shows the error reason directly under the status.
+
+**The Flat Rows Rule.** Inside a card, details are flat label-over-value fields separated by space only (4px vertical padding, no border): a 12px label in Ink Faint over a 15px semibold tabular value, so the first row lines up under the card header at any column count. Never tiles, nested cards or per-field rules.
 
 ## Elevation & Depth
-Flat. Depth comes from the two grounds (navy against cool ground and white) and from outlines and rules. Public panels, cards, inputs and the pricing table carry a 1.5px navy border. Dashboard panels are the calm variant, adopted for the "light and calm" steer: a 1px Hairline outline with a 2px navy rule under the panel header (the workspace list carries the same 2px navy rule on top). Inputs, the workspace switcher, the Menu button and the setup prompt keep the 1.5px navy border in the dashboard too.
+
+Layered and soft: white surfaces lift off paper with a hairline ring plus a low two-part shadow; overlays and showcase panels lift further; the hero mockup floats on an indigo glow.
 
 **Shadow Vocabulary**
-- `0 12px 28px -10px rgb(13 34 64 / 0.35)` (`--shadow-raised`): menus that overlay the page only, the public mobile dropdown and the dashboard mobile drawer.
+- **soft** (`0 1px 2px rgb(11 16 32 / 0.05), 0 4px 16px -4px rgb(11 16 32 / 0.08)`): cards, inputs, secondary buttons, the Posts summary, plan cards.
+- **lift** (`0 2px 4px rgb(11 16 32 / 0.06), 0 24px 48px -16px rgb(11 16 32 / 0.22)`): menus, mobile drawer, mockup panels, bento hover.
+- **glow** (`0 30px 80px -20px rgb(79 70 229 / 0.55)`): the hero mockup frame only.
+- **Indigo button shadow** (`0 6px 16px -8px rgb(79 70 229 / 0.8)`; site CTA `0 8px 20px -8px rgb(79 70 229 / 0.7)`): under primary buttons. The featured plan carries `0 24px 60px -24px rgb(79 70 229 / 0.45)`.
 
-**The Hairline Rule.** Rows are separated by 1px rules (Hairline on light, Board Rule on navy), never by gaps, cards or shadows. Heavier rules are deliberate: 2px yellow under a board header, 2px navy under a dashboard panel header and over each key-value field, 1px navy under table heads, 2px navy over the FAQ list, 3px navy over each feature term, a 3px navy line through the attempt timeline.
+Translucency is limited to chrome over content: the sticky site header and dashboard top bar (`backdrop-blur-xl`), the hero mockup frame and auth preview panel on ink.
 
 ## Shapes
-**The Square Corner Rule.** Every corner is square (0px): buttons, inputs, plates, cards, notices, badges, filter tabs, nav items, the board, the wordmark plate and the stop markers (25px squares with a 3px navy border on the site, 19px in the attempt timeline; filled yellow for the current or final stop). No pills, no rounding.
 
-Recurring forms: the plate (a solid rectangle behind text: yellow behind navy, navy behind white, red behind white on the board), the outlined panel, the timetable row, and the line-with-stops (a 3px navy track: the site journey, and the dashboard attempt timeline where in flight is yellow, success navy and error white). Icons are drawn inline as SVG strokes with square caps.
+Everything is rounded. Inline `code` and the next-departure chip use 6px; buttons, inputs, nav items use 8px; notices, workspace switcher and small inner panels use 12px; dashboard cards and drawers use 16px; public cards, plan cards and bento tiles use 24px; the CTA band uses 32px and the hero mockup frame 28px outside / 22px inside. Pills (status, filter tabs, site CTAs, header links, the signup field from 640px) are fully round. The brand mark is a 28% squircle. Borders are 1px hairline rings (`ring-1 ring-line`), inset on pills and notices.
+
+**The Gradient Ring Rule.** A featured or invitational item (the Team plan, the "create workspace" panel) gets a 1px gradient border (`.gradient-ring`: indigo → violet → coral at 120deg over a white padding box) instead of a grey ring. One per view.
 
 ## Components
 
-### Status Label (signature)
-The status word and its shape marker, always together. `MarkedLabel` renders a word in 600 weight after a 12px SVG marker with a 6px gap, sentence case, unboxed. Five marker kinds: wait (ring), active (half disc), done (disc with tick), alarm (diamond with bar), off (struck ring). On light grounds: navy, navy, Departed Green, Alarm Red, Secondary Ink. On the board: white, Signal Yellow, Board Green, a red plate with white text and 8px side padding, Board Muted. Cut-outs inside markers use `--status-cut` set to the ground beneath.
-- `StatusLabel` draws the exact Notion status words (Awaiting schedule, Scheduled, Publishing, Published, Published late, Failed, Needs review, Needs re-authorization, Validation error, Cancelled).
-- `StateLabel` maps internal post and publication states to words for people: `blocked` is Needs re-authorization, `ambiguous` is Needs review, `retry_wait` is Retrying, `partially_failed` is Partially failed; unknown states are humanized with a wait marker.
-- `Badge` has two jobs kept apart: `neutral` is a plain tag for things that are not states (a role, "AI assisted", a click count), 12px 600 Secondary Ink on Cool Ground with 6px by 2px padding; `success` / `warning` / `danger` are states and render exactly like a Status Label (done, active, alarm markers; 14px).
-
-**The Word and Shape Rule.** A state is shown as its word plus a shape marker, never as colour alone and never as a coloured box; one marker component draws every state, and a boxed tag only ever means "not a state".
-
-### Departures Board (signature, public site)
-Navy panel. A header plate (DEPARTURES in board-title type, the Notion database name in Board Muted, an outlined Demo tag, a yellow tabular clock) sits over a 2px yellow rule. Columns: Time, Post, Platform, Notion status (from 1024px), Postelyo status. Rows alternate navy and Board Stripe with Board Rule hairlines; optional notes under a post title in 14px Archivo, Board Muted. Demo content is labelled Demo and captioned for screen readers. A smaller version (three rows, no header plate) fills the auth aside.
-
-### Posts Board (signature, dashboard)
-The departures board in its calm light form. A summary line in a Hairline-outlined white strip gives counts as inline Narrow 24px figures followed by words ("2 need action", "5 scheduled", "12 published"); the need-action figure turns Alarm Red only when above zero. The Posts panel carries filter tabs in its header and lists posts in bands: a "Needs action" band (Label type on alarm tint, alarm ink) first, then "Everything else" (Label type on Cool Ground) when both exist. Each row: a Row-time time with the day under it, the post title (16px bold), "In Notion: <status>" and an optional neutral badge, the post's StateLabel at right, validation errors in red, then one line per platform (time, platform and account, StateLabel, the error reason under it, Details and View post links). The earliest waiting departure's time sits on a yellow plate, announced as "(next departure)" for screen readers.
-
 ### Buttons
-Square, 600 weight, no border radius, `active` nudges down 1px, colour transitions on hover, 50% opacity when disabled.
-- **Primary** navy with white text, 40px tall at 16px padding (14px text in the dashboard, 15px on the site), or 52px tall at 24px padding (16px text); hover Navy Lift.
-- **Secondary** white with a 1.5px navy border and navy text; hover Cool Ground. The `danger` variant (reversible removals) renders identically.
-- **Destructive** Alarm Red fill with white text, hover #a8221a; only for typed-confirmation deletes.
-- **Link** navy text with a 1.5px underline at 4px offset; on hover the underline turns yellow and 3px thick.
-- **Signal** yellow with navy text, used only on navy grounds; hover #ffd633.
-Focus: a 3px navy outline at 2px offset (yellow on navy).
+Solid, compact and quiet. Dashboard `Button`: 36px high, 14px horizontal padding, 8px radius, 14px semibold. **Primary** is indigo with the indigo shadow, Indigo Deep on hover. **Secondary** is white with a Line ring and soft shadow; hover turns the ring Line Strong and the fill Paper. **danger** (reversible removals: disconnect, revoke, leave) renders exactly as secondary. **destructive** (red fill, #a51f17 hover) is only for typed-confirmation deletes. All press down 1px on `:active`; disabled is 50% opacity. Public `CtaLink` is the pill version (40px, 48px at lg size) and lifts 1px on hover; a `light` variant (white on ink) and `ghost-dark` (white ring on ink) serve dark grounds.
 
 ### Inputs
-The site's email field: 52px tall, white, 1.5px navy border (white border on navy), 16px navy text, 16px side padding, placeholder #5a6a80; a 14px 600 Secondary Ink label above and a 14px hint below; on wide screens the field and its submit button join edge to edge. Dashboard fields (`Input`, `Select`): 40px tall, 1.5px navy border, 12px side padding, 14px navy text, 14px 600 Secondary Ink label 6px above. Radios and checkboxes are native, tinted navy through `accent-color`. Focus shows a 3px outline (navy, or yellow on navy) at 2px offset.
+40px white fields with an 8px radius, Line ring and soft shadow; hover ring Line Strong; focus a 2px indigo ring. Labels sit above in 14px medium Ink. The public signup is one white (or translucent on ink) container holding the field and an indigo Start free button, stacked on phones and a single pill from 640px.
+
+### Status Pills
+The site `StatusPill` and dashboard `MarkedLabel` share one look: a full-round pill, 12px medium text, 2px × 10px padding, a 1px inset ring, and a 12px icon before the exact word. Tones: scheduled/waiting (indigo wash, clock), publishing/active (violet wash, live dot), published (ok, tick), failed and needs review (bad, exclamation), draft/cancelled (grey, dot), in review (warn, dashes on site). A dark variant tints each tone on ink. Neutral `Badge` tags (role, "you", "AI assisted") are grey pills without an icon, meaning "not a state".
+
+### Cards
+White, 16px radius, Line ring, soft shadow. Optional header with a 15px title, 14px description and actions, separated by a hairline. Notices are 12px-radius tinted boxes with an icon and a leading word ("Note:", "Problem:", "Done:").
 
 ### Navigation
-Public: a sticky white header, 64px tall, with a 1px Hairline beneath: wordmark at left, plain 15px links in Secondary Ink that turn navy and underline (6px offset) on hover, Sign in as a text link and Start free as a primary button at right. Below 768px the links move into a 40px square outlined menu button that opens a 224px navy-outlined dropdown with 48px rows. The wordmark is a 32px navy plate with a white narrow "P" and a 3px yellow bar near its base (colours swap on navy), followed by "Postelyo" in 800 weight. The footer is navy with yellow caps column heads and white links.
+Dashboard sidebar: white, groups under 12px Ink Faint labels, items 36px with an icon and 14px medium text; the active item is an Indigo Wash pill with Indigo Deep text and an indigo icon. Workspace switcher: a Paper box with a ring showing name and role. Filter strips: pill tabs, the active one Indigo Wash and semibold. Site header: sticky, translucent (white on paper pages, ink on the hero), pill nav links, Sign in and a Start free pill.
 
-Dashboard: the side rail lists nav items in groups (Content, Workspace, Platform; Account outside a workspace) under 12px 600 Secondary Ink group labels. Items are 40px min, 15px 600 navy with a Secondary Ink icon; hover Cool Ground; the current item is a navy plate with white text and a yellow icon. The workspace switcher above is a 1.5px navy outlined block with the workspace name (14px bold) and role (12px), linking to the workspace list. On phones the Menu button (40px, 1.5px navy border) names the current page and becomes Close when open; the drawer has a 2px navy bottom rule and the raised shadow, and closes when a link is followed.
+### Signature: Hero Mockup
+A 28px-radius translucent frame on the glow shadow containing a gradient-dark inner panel: a Notion-style content table, a connector with a single travelling beam, and platform post previews with platform icons. One post flips Publishing → Published once. Captioned "Demo content".
 
-Filter strips (Posts states, Analytics ranges): square tabs, 32px min, 14px 600 Secondary Ink with a transparent 1px border; hover draws a navy border; the active tab is a navy plate with white text.
-
-### Cards and panels
-Outlined, never lifted. Public plan cards sit in a 1px-gap grid on Hairline inside a 1.5px navy border (1, 2 then 4 columns); each has 24px padding, the plan name in 24px Narrow bold, the price in figure type, a Hairline over the feature list, and a square-capped navy check per line. The featured plan (Team) uses Cool Ground and a primary button. Enterprise sits beneath as a navy strip with the Signal button. Notion property cards are definition lists in a 1.5px navy border: key column in Cool Ground and Narrow type, values in white.
-
-Dashboard `Card`: white with a 1px Hairline outline; an optional header (card title, 14px Secondary Ink description, actions at right) over a 2px navy rule; body padded 20px (24px from 640px) with 16px between blocks.
-
-### Tables and key-value rows
-`Table` heads use the Label type in Secondary Ink over a 1px navy rule; rows are 14px text divided by Hairlines, padded 12px by 20px (24px from 640px), with Row Hover on hover. Below 640px each row stacks into labelled lines (see Layout). Key-value rows (`dl.grid` inside `.app`) put a 2px navy rule over each field, a 12px 600 Secondary Ink term, and the value in Value type, wrapping long URLs anywhere.
-
-### Notices
-1.5px border, 12px by 16px padding, 14px text, square, with a small leading icon. Each begins with a caps Label word (Note, Problem, Done) so the meaning is in words first. Info: Hairline border on Cool Ground (`role="status"`); error: Alarm Red border on #fdf0ee with #7d1a12 ink (`role="alert"`); success: Departed Green border on #edf7f0 with #14552a ink. The local-development link notice is a yellow plate with a navy border and a navy button.
-
-### Motion: the board flip
-The one authored motion. After 2.2s the board clock turns 08:29 to 08:30 and the Publishing row's status flips to Published once: `board-flip`, 520ms, `cubic-bezier(0.16, 1, 0.3, 1)`, a rotateX half turn through 90deg with opacity dipping to 0.2, origin 50% 55%. Under `prefers-reduced-motion: reduce` the end state is rendered immediately and the animation is removed. The change is announced once through a polite live region. Small affordances are not authored moments: colour transitions on links, buttons and nav items, the 1px press, the 2px nudge of the workspace-list arrow on hover, and the FAQ plus rotating 45deg when open.
-
-**The One Flip Rule.** Only the row whose status changes moves, once; reduced motion shows the end state.
+### Signature: Posts Board
+See The Needs Action First Rule: summary line, Needs action band, time-first rows in Geist Mono, platform icons, the indigo next-departure chip, error reason under the status.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** wrap every public page in `.site` and every dashboard page in `Shell` (`.app`), so each gets Archivo, navy text and the navy focus ring.
-- **Do** draw every state with the shared marker (`StatusLabel`, `StateLabel`, or a toned `Badge`): the word in sentence case plus its shape.
-- **Do** keep every corner square (0px) and separate rows with 1px rules (#d3d9e2 on light, #27446f on navy).
-- **Do** put yellow (#ffcc00) on navy as text, or behind navy text as a plate on light grounds.
-- **Do** set times, prices and counts in Archivo Narrow with tabular numbers, and lead dashboard post rows with the time.
-- **Do** outline public panels with a 1.5px navy (#0d2240) border, and dashboard panels with a 1px Hairline plus a 2px navy header rule, instead of lifting them.
-- **Do** set table heads and band labels in the Label type (Archivo Narrow, 12px, 0.12em, caps), and start every notice with its caps word (Note, Problem, Done).
-- **Do** build dashboard pages from the `ui.tsx` primitives so tables stack on phones and panels keep one shape.
-- **Do** label demo content as Demo or "example".
+- **Do** wrap public pages in `.site` and dashboard pages in `Shell` (`.app`), and build dashboard pages from the `ui.tsx` primitives so tables stack on phones and cards keep one shape.
+- **Do** draw every state as a pill with an icon and its word through `StatusPill`, `MarkedLabel`, `StateLabel` or a toned `Badge`.
+- **Do** use solid indigo (#4f46e5) for every action and link, and reserve the signature gradient for brand moments.
+- **Do** keep glows indigo or violet; coral glow (#ff8a6a) only low behind the hero mockup with `mix-blend-mode: screen`.
+- **Do** set times, counts and figures in Geist Mono or with tabular numerals.
+- **Do** show details as flat label-over-value fields separated by space, and lead post rows with the time, needs-action rows first.
+- **Do** label every mockup "Demo content" or "Example values", and show platform icons only to name integrations.
+- **Do** wrap every animation in `prefers-reduced-motion: reduce` handling that shows the end state.
 
 ### Don't:
-- **Don't** show a state as colour alone or as a coloured box, or invent a status name the Notion contract does not have.
-- **Don't** use alarm red (#c8291d) for anything other than alarm states, errors and their notices, except the `destructive` button on typed-confirmation deletes.
-- **Don't** set yellow (#ffcc00) text on white or Cool Ground (#eef1f5).
-- **Don't** round corners, add gradients, glows or glassy blur, or add shadows beyond menus that overlay the page.
-- **Don't** build a gradient hero with a floating dashboard screenshot, or icon-tile feature cards; features are timetable rows.
-- **Don't** animate anything except the row whose status changes; never loop the flip.
-- **Don't** add dashboard type sizes outside 34/28, 18, 16, 14 and 12px.
+- **Don't** show a state as colour alone, or invent a status name outside the Notion contract.
+- **Don't** fill a button red unless it confirms a typed delete; reversible removals use `danger` (secondary look).
+- **Don't** invent customers, logos, testimonials, metrics or "early access" claims.
+- **Don't** put tiles or nested cards inside a card.
+- **Don't** hide content behind scroll-triggered reveals; everything is visible without scrolling into view.
+- **Don't** loop or repeat the hero beam and flip; glow drift is the only continuous motion.
+- **Don't** make actions gradient, or use sun or coral as text or a solid fill on their own.

@@ -129,7 +129,7 @@ export default async function AiPage({
                 rows={5}
                 defaultValue={ai.voice ?? ''}
                 placeholder="Who we are, how we sound, what we never say."
-                className="w-full border-[1.5px] border-navy bg-white px-3 py-2 text-sm text-navy placeholder:text-[#5a6a80] focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className="w-full ring-1 ring-line bg-white px-3 py-2 text-sm text-ink placeholder:text-[#5a6a80] focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand"
               />
             </label>
             <Input

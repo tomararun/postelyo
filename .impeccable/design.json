@@ -1,324 +1,296 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T19:40:06.362Z",
+  "generatedAt": "2026-12-24T20:52:31.663Z",
   "title": "Design System: Postelyo",
   "extensions": {
     "colorMeta": {
-      "navy": {
-        "role": "primary",
-        "displayName": "Board Navy",
-        "canonical": "#0d2240",
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0b1020",
         "tonalRamp": [
-          "#040b18",
-          "#1a273a",
-          "#344660",
-          "#506788",
-          "#748bac",
-          "#9cafcc",
-          "#c2d2eb",
-          "#e2f0ff"
+          "#0b1020",
+          "#1c2236",
+          "#343b55",
+          "#4f5775",
+          "#6e7694",
+          "#949bb5",
+          "#bfc4d6",
+          "#e7e9f1"
         ]
       },
-      "navy-2": {
-        "role": "primary",
-        "displayName": "Board Stripe",
-        "canonical": "#12294b",
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#4b5470"
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Ink Faint",
+        "canonical": "#6a7290"
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#c9cfe3"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f7f8fc",
         "tonalRamp": [
-          "#030b19",
-          "#18273c",
-          "#324663",
-          "#4f678c",
-          "#728baf",
-          "#9aafcf",
-          "#c0d2ed",
-          "#e1f0ff"
+          "#1d1f26",
+          "#363943",
+          "#535764",
+          "#737887",
+          "#969aa8",
+          "#babdc9",
+          "#dcdee6",
+          "#f7f8fc"
         ]
       },
-      "navy-rule": {
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "Surface Muted",
+        "canonical": "#f3f4fa"
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "canonical": "#ffffff"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#e6e8f0"
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "#cfd3e3"
+      },
+      "brand": {
         "role": "primary",
-        "displayName": "Board Rule",
-        "canonical": "#27446f",
+        "displayName": "Electric Indigo",
+        "canonical": "#4f46e5",
         "tonalRamp": [
-          "#020b1c",
-          "#162740",
-          "#2f4668",
-          "#4a6792",
-          "#6e8bb6",
-          "#96b0d5",
-          "#bdd3f2",
-          "#def0ff"
+          "#1a1650",
+          "#2a2483",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#818cf8",
+          "#c7cbff",
+          "#eef0ff"
         ]
       },
-      "navy-hover": {
+      "brand-deep": {
         "role": "primary",
-        "displayName": "Navy Lift",
-        "canonical": "#1a3561"
+        "displayName": "Indigo Deep",
+        "canonical": "#4338ca"
       },
-      "signal": {
+      "brand-soft": {
+        "role": "primary",
+        "displayName": "Indigo Wash",
+        "canonical": "#eef0ff"
+      },
+      "violet": {
         "role": "secondary",
-        "displayName": "Signal Yellow",
-        "canonical": "#ffcc00",
+        "displayName": "Violet",
+        "canonical": "#8b5cf6",
         "tonalRamp": [
-          "#190600",
-          "#3b2000",
-          "#623d00",
-          "#8b5d00",
-          "#ae8200",
-          "#ceaa3b",
-          "#ecce7c",
-          "#ffedab"
+          "#2a1660",
+          "#3f2392",
+          "#5b3fc4",
+          "#7c4ee8",
+          "#8b5cf6",
+          "#a78bfa",
+          "#ddd0ff",
+          "#f3efff"
         ]
       },
-      "signal-hover": {
+      "coral": {
         "role": "secondary",
-        "displayName": "Signal Lift",
-        "canonical": "#ffd633"
-      },
-      "alarm": {
-        "role": "tertiary",
-        "displayName": "Alarm Red",
-        "canonical": "#c8291d",
+        "displayName": "Coral",
+        "canonical": "#ff7a59",
         "tonalRamp": [
-          "#280000",
-          "#540000",
-          "#850602",
-          "#b92419",
-          "#df5545",
-          "#fd8776",
-          "#ffb3a3",
-          "#ffd7c9"
+          "#3d1509",
+          "#6b2613",
+          "#9c3a1f",
+          "#d0532f",
+          "#ff7a59",
+          "#ff9f86",
+          "#ffc6b6",
+          "#ffece6"
         ]
       },
-      "alarm-tint": {
-        "role": "tertiary",
-        "displayName": "Alarm Tint",
-        "canonical": "#fdf0ee"
+      "coral-glow": {
+        "role": "secondary",
+        "displayName": "Coral Glow",
+        "canonical": "#ff8a6a"
       },
-      "alarm-ink": {
-        "role": "tertiary",
-        "displayName": "Alarm Ink",
-        "canonical": "#7d1a12"
-      },
-      "go": {
-        "role": "tertiary",
-        "displayName": "Departed Green",
-        "canonical": "#1d7a3a",
+      "sun": {
+        "role": "secondary",
+        "displayName": "Sun",
+        "canonical": "#ffc83d",
         "tonalRamp": [
-          "#001200",
-          "#00310c",
-          "#0b5324",
-          "#24793c",
-          "#519c61",
-          "#82bf8d",
-          "#ade0b5",
-          "#d2fbd8"
+          "#3a2a03",
+          "#664a07",
+          "#946c0d",
+          "#c49017",
+          "#ffc83d",
+          "#ffd76f",
+          "#ffe7a6",
+          "#fff6dc"
         ]
       },
-      "go-tint": {
+      "ok": {
         "role": "tertiary",
-        "displayName": "Departed Tint",
-        "canonical": "#edf7f0"
+        "displayName": "OK",
+        "canonical": "#15803d"
       },
-      "go-ink": {
+      "ok-soft": {
         "role": "tertiary",
-        "displayName": "Departed Ink",
-        "canonical": "#14552a"
+        "displayName": "OK Soft",
+        "canonical": "#e8f6ee"
       },
-      "ground": {
-        "role": "neutral",
-        "displayName": "Cool Ground",
-        "canonical": "#eef1f5",
-        "tonalRamp": [
-          "#0a0b0c",
-          "#252728",
-          "#434548",
-          "#646669",
-          "#87898d",
-          "#acaeb1",
-          "#cfd1d3",
-          "#edeef0"
-        ]
-      },
-      "panel": {
-        "role": "neutral",
-        "displayName": "Enamel White",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#262626",
-          "#454545",
-          "#666666",
-          "#898989",
-          "#aeaeae",
-          "#d1d1d1",
-          "#eeeeee"
-        ]
-      },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "#d3d9e2",
-        "tonalRamp": [
-          "#090b0e",
-          "#24272b",
-          "#41454b",
-          "#61666e",
-          "#858991",
-          "#aaaeb5",
-          "#ced1d7",
-          "#eceff3"
-        ]
-      },
-      "ink-2": {
-        "role": "neutral",
-        "displayName": "Secondary Ink",
-        "canonical": "#3a4d68",
-        "tonalRamp": [
-          "#050b16",
-          "#1c2737",
-          "#37465b",
-          "#546782",
-          "#788ba5",
-          "#9fafc7",
-          "#c4d2e6",
-          "#e4f0ff"
-        ]
-      },
-      "placeholder": {
-        "role": "neutral",
-        "displayName": "Placeholder",
-        "canonical": "#5a6a80"
-      },
-      "board-muted": {
-        "role": "neutral",
-        "displayName": "Board Muted",
-        "canonical": "#a9bad3",
-        "tonalRamp": [
-          "#060b13",
-          "#1f2733",
-          "#3a4656",
-          "#59677c",
-          "#7c8a9f",
-          "#a2afc1",
-          "#c7d2e1",
-          "#e6effc"
-        ]
-      },
-      "board-text": {
-        "role": "neutral",
-        "displayName": "Board Text",
-        "canonical": "#d6e0ee"
-      },
-      "board-go": {
+      "warn": {
         "role": "tertiary",
-        "displayName": "Board Green",
-        "canonical": "#8fe3a2",
-        "tonalRamp": [
-          "#001100",
-          "#003010",
-          "#0f5327",
-          "#287841",
-          "#539c65",
-          "#83bf90",
-          "#afdfb8",
-          "#d3fbda"
-        ]
+        "displayName": "Warn",
+        "canonical": "#a16207"
       },
-      "alarm-hover": {
+      "warn-soft": {
         "role": "tertiary",
-        "displayName": "Alarm Press",
-        "canonical": "#a8221a"
+        "displayName": "Warn Soft",
+        "canonical": "#fdf4e3"
       },
-      "row-hover": {
-        "role": "neutral",
-        "displayName": "Row Hover",
-        "canonical": "#f5f7fa"
+      "bad": {
+        "role": "tertiary",
+        "displayName": "Bad",
+        "canonical": "#c2261c"
+      },
+      "bad-soft": {
+        "role": "tertiary",
+        "displayName": "Bad Soft",
+        "canonical": "#fdeeec"
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Page h1s only; 44px mobile to 76px at xl."
+        "purpose": "Homepage h1 only; 44px, 60px at sm, 76px at lg."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section h2s; 36px to 60px."
+        "purpose": "Public section h2s; 36px to 48px."
       },
       "page-title": {
         "displayName": "Page Title",
-        "purpose": "Dashboard h1, 28px mobile to 34px from 640px, named after the active nav entry."
-      },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Stop titles, feature terms, FAQ questions on the public site."
+        "purpose": "Dashboard h1; 24px to 30px, named after the active nav entry."
       },
       "card-title": {
         "displayName": "Card Title",
-        "purpose": "Dashboard panel and section headings."
+        "purpose": "Dashboard card headings."
       },
-      "body-lead": {
+      "lead": {
         "displayName": "Lead",
-        "purpose": "Intro paragraph under a headline."
+        "purpose": "Hero and section intro paragraphs."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Supporting copy in Secondary Ink, max 68ch for prose."
+        "purpose": "Supporting copy, prose max 65ch."
       },
       "body-sm": {
         "displayName": "Body Small",
-        "purpose": "Dashboard table cells, descriptions, notices and form text."
-      },
-      "value": {
-        "displayName": "Value",
-        "purpose": "Values in dashboard key-value rows; Archivo, tabular numerals."
-      },
-      "board-title": {
-        "displayName": "Board Title",
-        "purpose": "DEPARTURES header and the board clock."
-      },
-      "board-time": {
-        "displayName": "Board Time",
-        "purpose": "Departure times in Signal Yellow, tabular."
-      },
-      "board-row": {
-        "displayName": "Board Row",
-        "purpose": "Post titles on the board and board-style lists."
-      },
-      "figure": {
-        "displayName": "Figure",
-        "purpose": "Plan prices and key numbers, tabular."
-      },
-      "row-time": {
-        "displayName": "Row Time",
-        "purpose": "Lead time of a dashboard post row and the inline counts of the Posts summary line."
+        "purpose": "Dashboard cells, descriptions, notices, form text, buttons."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Caps table column heads, band labels, footer heads, notice words, Demo tag."
+        "purpose": "Table heads, key-value labels, nav group labels, status pills, captions; sentence case."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Plan prices."
+      },
+      "mono-time": {
+        "displayName": "Mono Time",
+        "purpose": "Post-row lead time (20px), Posts summary counts (24px), platform-line times (14px); tabular."
       }
     },
     "shadows": [
       {
-        "name": "shadow-raised",
-        "value": "0 12px 28px -10px rgb(13 34 64 / 0.35)",
-        "purpose": "Menus that overlay the page only: public mobile dropdown and dashboard mobile drawer."
+        "name": "soft",
+        "value": "0 1px 2px rgb(11 16 32 / 0.05), 0 4px 16px -4px rgb(11 16 32 / 0.08)",
+        "purpose": "Cards, inputs, secondary buttons, Posts summary, plan cards (also --shadow-card)."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 4px rgb(11 16 32 / 0.06), 0 24px 48px -16px rgb(11 16 32 / 0.22)",
+        "purpose": "Menus, mobile drawer, mockup panels, bento hover (also --shadow-raised)."
+      },
+      {
+        "name": "glow",
+        "value": "0 30px 80px -20px rgb(79 70 229 / 0.55)",
+        "purpose": "Hero mockup frame only."
+      },
+      {
+        "name": "button-indigo",
+        "value": "0 6px 16px -8px rgb(79 70 229 / 0.8)",
+        "purpose": "Dashboard primary button; site CTA uses 0 8px 20px -8px rgb(79 70 229 / 0.7)."
+      },
+      {
+        "name": "featured-plan",
+        "value": "0 24px 60px -24px rgb(79 70 229 / 0.45)",
+        "purpose": "Featured (Team) plan card with the gradient ring."
+      }
+    ],
+    "gradients": [
+      {
+        "name": "brand-gradient",
+        "value": "linear-gradient(100deg, #4f46e5 0%, #8b5cf6 38%, #ff7a59 72%, #ffc83d 100%)",
+        "purpose": "Brand mark, step badges, chart bars, workspace avatars, welcome progress, footer hairline."
+      },
+      {
+        "name": "brand-gradient-text",
+        "value": "linear-gradient(100deg, #a5b4fc 0%, #c4b5fd 35%, #ffb199 70%, #ffe08a 100%) clipped to text",
+        "purpose": "\"Publish everywhere.\" on the ink hero."
+      },
+      {
+        "name": "gradient-ring",
+        "value": "1px transparent border; linear-gradient(#fff,#fff) padding-box, linear-gradient(120deg, #4f46e5, #8b5cf6, #ff7a59) border-box",
+        "purpose": "Featured plan, create-workspace panel."
       }
     ],
     "motion": [
       {
-        "name": "board-flip",
-        "value": "board-flip 520ms cubic-bezier(0.16, 1, 0.3, 1); rotateX 0 -> 90deg -> -90deg -> 0, opacity dips to 0.2, transform-origin 50% 55%",
-        "purpose": "The one authored moment: the changing board row's status (and the clock) flips once. prefers-reduced-motion: animation none, end state shown immediately."
+        "name": "glow-drift",
+        "value": "glow-drift 18s / 22s / 26s ease-in-out infinite; translate3d(4%,-3%) scale(1.08) at 50%; blur(80px), opacity 0.55",
+        "purpose": "Hero and CTA-band glow fields; the only continuous motion."
       },
       {
-        "name": "ease-flip",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Easing for the board flip."
+        "name": "beam-run",
+        "value": "beam-travel 900ms cubic-bezier(0.4, 0, 0.2, 1) 1.4s, once",
+        "purpose": "A single dot travels from Postelyo to the post just before the flip (lg and up)."
+      },
+      {
+        "name": "pill-in",
+        "value": "pill-in 420ms cubic-bezier(0.16, 1, 0.3, 1); from opacity 0, translateY(4px) scale(0.96)",
+        "purpose": "The one Publishing -> Published flip in the hero mockup, at 2400ms, once."
+      },
+      {
+        "name": "hover-lift",
+        "value": "translateY(-1px) on hover (site CTA); shadow-soft -> shadow-lift on bento cards",
+        "purpose": "Hover affordance."
       },
       {
         "name": "press",
         "value": "translateY(1px) on :active",
-        "purpose": "Button press affordance."
+        "purpose": "Button press."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce -> animation none; mockup shows Published immediately",
+        "purpose": "Disables all motion."
       }
     ],
     "breakpoints": [
@@ -342,29 +314,37 @@
     "focus": [
       {
         "name": "focus-light",
-        "value": "outline: 3px solid #0d2240; outline-offset: 2px",
-        "purpose": "Focus ring on light grounds (global :focus-visible)."
+        "value": "outline: 2px solid #4f46e5; outline-offset: 2px (3px in .site); border-radius: 6px",
+        "purpose": "Global :focus-visible."
       },
       {
-        "name": "focus-navy",
-        "value": "outline: 3px solid #ffcc00; outline-offset: 2px",
-        "purpose": "Focus ring inside .on-navy regions."
+        "name": "focus-dark",
+        "value": "outline-color: #fff",
+        "purpose": "Inside .on-dark regions."
+      },
+      {
+        "name": "focus-field",
+        "value": "box-shadow ring 2px #4f46e5",
+        "purpose": "Dashboard inputs and selects."
       }
     ],
     "tokenAliases": {
-      "note": "Dashboard :root names kept as aliases carrying Station board values (globals.css).",
-      "--background": "#eef1f5",
-      "--foreground": "#0d2240",
-      "--muted": "#3a4d68",
-      "--subtle": "#5a6a80",
-      "--border": "#d3d9e2",
-      "--border-strong": "#0d2240",
+      "note": "Dashboard :root names in globals.css carrying revision 2 values.",
+      "--background": "#f7f8fc",
+      "--foreground": "#0b1020",
+      "--muted": "#4b5470",
+      "--subtle": "#6a7290",
+      "--border": "#e6e8f0",
+      "--border-strong": "#cfd3e3",
+      "--surface-muted": "#f3f4fa",
       "--card": "#ffffff",
-      "--primary": "#0d2240",
-      "--primary-hover": "#1a3561",
-      "--danger": "#c8291d",
-      "--success": "#1d7a3a",
-      "--shadow-raised": "0 12px 28px -10px rgb(13 34 64 / 0.35)"
+      "--primary": "#4f46e5",
+      "--primary-hover": "#4338ca",
+      "--primary-soft": "#eef0ff",
+      "--danger": "#c2261c",
+      "--success": "#15803d",
+      "--warning": "#a16207",
+      "--ring": "rgb(79 70 229 / 0.35)"
     }
   },
   "components": [
@@ -372,178 +352,149 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Navy square button for the main action on light grounds.",
-      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Start free</a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 600; white-space: nowrap; text-decoration: none; border-radius: 0; transition: background-color 150ms; } .ds-btn-primary { background: #0d2240; color: #ffffff; } .ds-btn-primary:hover { background: #1a3561; } .ds-btn-primary:focus-visible { outline: 3px solid #0d2240; outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
+      "description": "Solid indigo dashboard button for the main action.",
+      "html": "<button class=\"ds-btn ds-btn-primary\" type=\"button\">Save changes</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 8px; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: all 150ms; } .ds-btn-primary { background: #4f46e5; color: #fff; box-shadow: 0 6px 16px -8px rgb(79 70 229 / 0.8); } .ds-btn-primary:hover { background: #4338ca; } .ds-btn-primary:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "White outlined square button for non-featured plans and secondary actions.",
-      "html": "<a class=\"ds-btn2\" href=\"#\">Start with Pro</a>",
-      "css": ".ds-btn2 { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 600; text-decoration: none; background: #ffffff; color: #0d2240; border: 1.5px solid #0d2240; border-radius: 0; transition: background-color 150ms; } .ds-btn2:hover { background: #eef1f5; } .ds-btn2:focus-visible { outline: 3px solid #0d2240; outline-offset: 2px; } .ds-btn2:active { transform: translateY(1px); }"
-    },
-    {
-      "name": "Signal Button",
-      "kind": "button",
-      "refersTo": "button-signal",
-      "description": "Yellow button with navy text, used only on navy grounds.",
-      "html": "<div class=\"ds-navy\"><a class=\"ds-btn3\" href=\"#\">Open dashboard</a></div>",
-      "css": ".ds-navy { background: #0d2240; padding: 24px; } .ds-btn3 { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 600; text-decoration: none; background: #ffcc00; color: #0d2240; border-radius: 0; transition: background-color 150ms; } .ds-btn3:hover { background: #ffd633; } .ds-btn3:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; } .ds-btn3:active { transform: translateY(1px); }"
+      "description": "White ringed button; also the look of `danger` (reversible removals).",
+      "html": "<button class=\"ds-btn2\" type=\"button\">Disconnect</button>",
+      "css": ".ds-btn2 { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: #fff; color: #0b1020; box-shadow: 0 0 0 1px #e6e8f0, 0 1px 2px rgb(11 16 32 / 0.05), 0 4px 16px -4px rgb(11 16 32 / 0.08); font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 150ms; } .ds-btn2:hover { background: #f7f8fc; box-shadow: 0 0 0 1px #cfd3e3, 0 1px 2px rgb(11 16 32 / 0.05), 0 4px 16px -4px rgb(11 16 32 / 0.08); } .ds-btn2:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; } .ds-btn2:active { transform: translateY(1px); }"
     },
     {
       "name": "Destructive Button",
       "kind": "button",
       "refersTo": "button-destructive",
-      "description": "Red fill, used only for typed-confirmation deletes (delete account, delete workspace).",
+      "description": "Red fill, only for typed-confirmation deletes.",
       "html": "<button class=\"ds-btnd\" type=\"button\">Delete workspace</button>",
-      "css": ".ds-btnd { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; background: #c8291d; color: #ffffff; border: 0; border-radius: 0; cursor: pointer; transition: background-color 150ms; } .ds-btnd:hover { background: #a8221a; } .ds-btnd:focus-visible { outline: 3px solid #0d2240; outline-offset: 2px; } .ds-btnd:active { transform: translateY(1px); }"
+      "css": ".ds-btnd { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: #c2261c; color: #fff; box-shadow: 0 6px 16px -8px rgb(194 38 28 / 0.7); font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; } .ds-btnd:hover { background: #a51f17; } .ds-btnd:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; } .ds-btnd:active { transform: translateY(1px); }"
     },
     {
-      "name": "Email Signup",
+      "name": "Site CTA",
+      "kind": "button",
+      "refersTo": "cta-site",
+      "description": "Public pill CTA that lifts 1px on hover.",
+      "html": "<a class=\"ds-cta\" href=\"#\">Start free</a>",
+      "css": ".ds-cta { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 9999px; background: #4f46e5; color: #fff; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 8px 20px -8px rgb(79 70 229 / 0.7); transition: all 150ms; } .ds-cta:hover { background: #4338ca; transform: translateY(-1px); } .ds-cta:active { transform: none; } .ds-cta:focus-visible { outline: 2px solid #4f46e5; outline-offset: 3px; }"
+    },
+    {
+      "name": "Signup Field",
       "kind": "input",
-      "refersTo": "input-email",
-      "description": "Email field joined to Start free; posts to the magic-link sign-up.",
-      "html": "<form class=\"ds-form\"><label class=\"ds-label\" for=\"ds-email\">Work email</label><div class=\"ds-row\"><input id=\"ds-email\" class=\"ds-input\" type=\"email\" placeholder=\"you@company.com\"><button class=\"ds-submit\" type=\"button\">Start free</button></div><p class=\"ds-hint\">Free plan, no card needed. We email you a one-time sign-in link.</p></form>",
-      "css": ".ds-form { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; max-width: 576px; } .ds-label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #3a4d68; } .ds-row { display: flex; } .ds-input { flex: 1; min-width: 0; height: 52px; padding: 0 16px; font: inherit; font-size: 16px; color: #0d2240; background: #ffffff; border: 1.5px solid #0d2240; border-radius: 0; } .ds-input::placeholder { color: #5a6a80; } .ds-input:focus { outline: none; } .ds-input:focus-visible { outline: 3px solid #0d2240; outline-offset: 2px; } .ds-submit { height: 52px; padding: 0 24px; font: inherit; font-size: 16px; font-weight: 600; color: #ffffff; background: #0d2240; border: 0; border-radius: 0; cursor: pointer; } .ds-submit:hover { background: #1a3561; } .ds-submit:focus-visible { outline: 3px solid #0d2240; outline-offset: 2px; } .ds-submit:active { transform: translateY(1px); } .ds-hint { margin-top: 10px; font-size: 14px; color: #3a4d68; }"
+      "refersTo": "input",
+      "description": "Email field and Start free in one pill container, posting to the magic-link sign-up.",
+      "html": "<form class=\"ds-signup\"><label class=\"ds-sr\" for=\"ds-email\">Work email</label><div class=\"ds-wrap\"><input id=\"ds-email\" type=\"email\" placeholder=\"Work email\"><button type=\"button\">Start free</button></div><p class=\"ds-hint\">Free plan, no card needed. We email you a one-time sign-in link.</p></form>",
+      "css": ".ds-signup { max-width: 448px; font-family: Geist, ui-sans-serif, system-ui, sans-serif; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ds-wrap { display: flex; gap: 4px; padding: 6px; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 1px #e6e8f0, 0 1px 2px rgb(11 16 32 / 0.05), 0 4px 16px -4px rgb(11 16 32 / 0.08); } .ds-wrap input { flex: 1; min-width: 0; height: 44px; padding: 0 16px; border: 0; border-radius: 9999px; background: transparent; font: inherit; font-size: 15px; color: #0b1020; } .ds-wrap input::placeholder { color: #6a7290; } .ds-wrap input:focus { outline: none; } .ds-wrap input:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; } .ds-wrap button { height: 44px; padding: 0 20px; border: 0; border-radius: 9999px; background: #4f46e5; color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 8px 20px -8px rgb(79 70 229 / 0.8); } .ds-wrap button:hover { background: #4338ca; } .ds-wrap button:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; } .ds-hint { margin-top: 12px; font-size: 13px; color: #6a7290; }"
     },
     {
-      "name": "Status Label",
+      "name": "Status Pill",
       "kind": "chip",
-      "refersTo": "status-label",
-      "description": "Exact Postelyo status word plus a 12px shape marker; never colour alone.",
-      "html": "<div class=\"ds-statuses\"><span class=\"ds-st ds-st-wait\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg>Scheduled</span><span class=\"ds-st ds-st-done\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"5.4\" fill=\"currentColor\"/><path d=\"M3.6 6.2l1.7 1.7 3.2-3.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Published</span><span class=\"ds-st ds-st-alarm\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 .6L11.4 6 6 11.4.6 6z\" fill=\"currentColor\"/><path d=\"M6 3.3v3.2\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"6\" cy=\"8.5\" r=\".85\" fill=\"#fff\"/></svg>Needs review</span></div>",
-      "css": ".ds-statuses { display: flex; gap: 20px; flex-wrap: wrap; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 16px; } .ds-st { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; } .ds-st svg { width: 12px; height: 12px; flex-shrink: 0; } .ds-st-wait { color: #0d2240; } .ds-st-done { color: #1d7a3a; } .ds-st-alarm { color: #c8291d; }"
-    },
-    {
-      "name": "Departures Board",
-      "kind": "custom",
-      "refersTo": "departures-board",
-      "description": "Navy board with header plate, yellow times and status labels; demo rows labelled Demo.",
-      "html": "<div class=\"ds-board\"><div class=\"ds-board-head\"><span class=\"ds-board-title\">DEPARTURES</span><span class=\"ds-board-demo\">Demo</span><span class=\"ds-board-clock\">08:30</span></div><div class=\"ds-board-row\"><span class=\"ds-time\">08:00</span><span class=\"ds-post\">How we write in our brand voice</span><span class=\"ds-plat\">LinkedIn</span><span class=\"ds-bst ds-bst-done\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"5.4\" fill=\"currentColor\"/><path d=\"M3.6 6.2l1.7 1.7 3.2-3.4\" fill=\"none\" stroke=\"#0d2240\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Published</span></div><div class=\"ds-board-row ds-odd\"><span class=\"ds-time\">13:00</span><span class=\"ds-post\">Holiday opening hours</span><span class=\"ds-plat\">Facebook Page</span><span class=\"ds-bst ds-bst-alarm\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 .6L11.4 6 6 11.4.6 6z\" fill=\"currentColor\"/><path d=\"M6 3.3v3.2\" stroke=\"#c8291d\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"6\" cy=\"8.5\" r=\".85\" fill=\"#c8291d\"/></svg>Needs review</span></div></div>",
-      "css": ".ds-board { background: #0d2240; color: #ffffff; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-board-head { display: flex; align-items: center; gap: 16px; padding: 16px 28px; border-bottom: 2px solid #ffcc00; } .ds-board-title { font-family: 'Archivo Narrow', Archivo, sans-serif; font-size: 32px; line-height: 1; font-weight: 700; letter-spacing: 0.04em; margin-right: auto; } .ds-board-demo { border: 1px solid #a9bad3; padding: 2px 8px; font-family: 'Archivo Narrow', Archivo, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #a9bad3; } .ds-board-clock { font-family: 'Archivo Narrow', Archivo, sans-serif; font-size: 32px; line-height: 1; font-weight: 700; color: #ffcc00; font-variant-numeric: tabular-nums; } .ds-board-row { display: grid; grid-template-columns: 82px 1fr 150px 180px; align-items: baseline; padding: 14px 28px; border-top: 1px solid #27446f; } .ds-odd { background: #12294b; } .ds-time { font-family: 'Archivo Narrow', Archivo, sans-serif; font-size: 24px; line-height: 28px; font-weight: 600; color: #ffcc00; font-variant-numeric: tabular-nums; } .ds-post { font-family: 'Archivo Narrow', Archivo, sans-serif; font-size: 22px; line-height: 28px; font-weight: 600; } .ds-plat { font-size: 17px; color: #d6e0ee; } .ds-bst { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; width: fit-content; } .ds-bst svg { width: 12px; height: 12px; } .ds-bst-done { color: #8fe3a2; } .ds-bst-alarm { background: #c8291d; color: #ffffff; padding: 2px 8px; }"
-    },
-    {
-      "name": "Site Header",
-      "kind": "nav",
-      "refersTo": "site-header",
-      "description": "Sticky white header with wordmark plate, plain links and Start free.",
-      "html": "<header class=\"ds-head\"><span class=\"ds-mark\"><span class=\"ds-plate\">P<span class=\"ds-bar\"></span></span><span class=\"ds-name\">Postelyo</span></span><nav class=\"ds-nav\"><a href=\"#\">How it works</a><a href=\"#\">Pricing</a><a href=\"#\">FAQ</a></nav><a class=\"ds-cta\" href=\"#\">Start free</a></header>",
-      "css": ".ds-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; padding: 0 24px; background: #ffffff; border-bottom: 1px solid #d3d9e2; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-mark { display: inline-flex; align-items: center; gap: 10px; } .ds-plate { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: #0d2240; color: #ffffff; font-family: 'Archivo Narrow', Archivo, sans-serif; font-size: 19px; font-weight: 700; } .ds-bar { position: absolute; left: 6px; right: 6px; bottom: 4px; height: 3px; background: #ffcc00; } .ds-name { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; color: #0d2240; } .ds-nav { display: flex; gap: 32px; font-size: 15px; font-weight: 500; } .ds-nav a { color: #3a4d68; text-decoration: none; text-underline-offset: 6px; } .ds-nav a:hover { color: #0d2240; text-decoration: underline; } .ds-nav a:focus-visible, .ds-cta:focus-visible { outline: 3px solid #0d2240; outline-offset: 2px; } .ds-cta { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; background: #0d2240; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; } .ds-cta:hover { background: #1a3561; } .ds-cta:active { transform: translateY(1px); }"
-    },
-    {
-      "name": "Plan Card",
-      "kind": "card",
-      "refersTo": "plan-card",
-      "description": "Outlined square plan panel in a hairline grid; featured plan on Cool Ground.",
-      "html": "<div class=\"ds-plans\"><div class=\"ds-plan\"><p class=\"ds-plan-name\">Free</p><p class=\"ds-price\"><span>$0</span> / month</p><ul class=\"ds-feat\"><li>1 social account</li><li>10 posts a month</li></ul></div><div class=\"ds-plan ds-plan-feat\"><p class=\"ds-plan-name\">Team</p><p class=\"ds-price\"><span>$49</span> / month</p><ul class=\"ds-feat\"><li>Approvals</li><li>API and webhooks</li></ul></div></div>",
-      "css": ".ds-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #d3d9e2; border: 1.5px solid #0d2240; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; color: #0d2240; } .ds-plan { background: #ffffff; padding: 24px; } .ds-plan-feat { background: #eef1f5; } .ds-plan-name { margin: 0; font-family: 'Archivo Narrow', Archivo, sans-serif; font-size: 24px; font-weight: 700; } .ds-price { margin: 20px 0 0; font-size: 14px; color: #3a4d68; } .ds-price span { font-family: 'Archivo Narrow', Archivo, sans-serif; font-size: 48px; font-weight: 700; letter-spacing: -0.01em; color: #0d2240; font-variant-numeric: tabular-nums; } .ds-feat { margin: 24px 0 0; padding: 20px 0 0; list-style: none; border-top: 1px solid #d3d9e2; font-size: 14px; line-height: 24px; color: #3a4d68; }"
-    },
-    {
-      "name": "Notice",
-      "kind": "custom",
-      "refersTo": "notice-info",
-      "description": "Square bordered message that leads with a caps word (Note / Problem / Done).",
-      "html": "<div class=\"ds-notice ds-notice-error\" role=\"alert\"><span class=\"ds-notice-word\">Problem</span>That link has expired. Request a new one.</div>",
-      "css": ".ds-notice { border: 1.5px solid #d3d9e2; background: #eef1f5; color: #0d2240; padding: 12px 16px; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 24px; } .ds-notice-error { border-color: #c8291d; background: #fdf0ee; color: #7d1a12; } .ds-notice-word { margin-right: 8px; font-family: 'Archivo Narrow', Archivo, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }"
+      "refersTo": "status-pill",
+      "description": "Soft pill with a 12px icon and the exact status word; shared by StatusPill and MarkedLabel.",
+      "html": "<div class=\"ds-pills\"><span class=\"ds-pill ds-wait\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M6 3.6V6l1.6 1.1\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" fill=\"none\"/></svg>Scheduled</span><span class=\"ds-pill ds-live\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"2.4\" fill=\"currentColor\"/><circle cx=\"6\" cy=\"6\" r=\"4.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.5\"/></svg>Publishing</span><span class=\"ds-pill ds-ok\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M2.5 6.3l2.2 2.2 4.8-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Published</span><span class=\"ds-pill ds-bad\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 2.4v4.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"6\" cy=\"9.2\" r=\"1\" fill=\"currentColor\"/></svg>Needs review</span></div>",
+      "css": ".ds-pills { display: flex; flex-wrap: wrap; gap: 8px; font-family: Geist, ui-sans-serif, system-ui, sans-serif; } .ds-pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 9999px; font-size: 12px; font-weight: 500; white-space: nowrap; } .ds-pill svg { width: 12px; height: 12px; flex-shrink: 0; } .ds-wait { background: #eef0ff; color: #4338ca; box-shadow: inset 0 0 0 1px #dcdfff; } .ds-live { background: #f3efff; color: #5b3fc4; box-shadow: inset 0 0 0 1px #e4dcff; } .ds-ok { background: #e8f6ee; color: #15803d; box-shadow: inset 0 0 0 1px #cdebd9; } .ds-bad { background: #fdeeec; color: #c2261c; box-shadow: inset 0 0 0 1px #f6d3cf; }"
     },
     {
       "name": "Dashboard Card",
       "kind": "card",
-      "refersTo": "dashboard-card",
-      "description": "Calm panel: 1px hairline outline, 2px navy header rule, key-value rows with navy rules.",
+      "refersTo": "card",
+      "description": "White 16px card with a hairline header and flat label-over-value fields separated by space.",
       "html": "<section class=\"ds-card\"><div class=\"ds-card-head\"><h2>Publication · LinkedIn</h2></div><dl class=\"ds-kv\"><div><dt>Scheduled</dt><dd>2026-01-14 09:00 Europe/Berlin</dd></div><div><dt>Progress</dt><dd>Cycle 1 · attempt 2 of 5</dd></div></dl></section>",
-      "css": ".ds-card { background: #ffffff; border: 1px solid #d3d9e2; color: #0d2240; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-card-head { padding: 16px 24px; border-bottom: 2px solid #0d2240; } .ds-card-head h2 { margin: 0; font-size: 18px; line-height: 28px; font-weight: 700; letter-spacing: -0.01em; } .ds-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin: 0; padding: 24px; } .ds-kv > div { border-top: 2px solid #0d2240; padding: 10px 0 4px; } .ds-kv dt { font-size: 12px; font-weight: 600; color: #3a4d68; } .ds-kv dd { margin: 4px 0 0; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }"
+      "css": ".ds-card { background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px #e6e8f0, 0 1px 2px rgb(11 16 32 / 0.05), 0 4px 16px -4px rgb(11 16 32 / 0.08); color: #0b1020; font-family: Geist, ui-sans-serif, system-ui, sans-serif; } .ds-card-head { padding: 16px 24px; border-bottom: 1px solid #e6e8f0; } .ds-card-head h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; } .ds-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin: 0; padding: 24px; } .ds-kv > div { padding: 4px 0; min-width: 0; } .ds-kv dt { font-size: 12px; font-weight: 500; color: #6a7290; } .ds-kv dd { margin: 4px 0 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }"
     },
     {
-      "name": "Posts Board",
-      "kind": "custom",
-      "refersTo": "band",
-      "description": "Time-first post rows under Label-type bands; next departure time on a yellow plate.",
-      "html": "<div class=\"ds-pb\"><p class=\"ds-band ds-band-alarm\">Needs action</p><div class=\"ds-prow\"><div><p class=\"ds-rt\">13:00</p><p class=\"ds-day\">Wed 15 Jan</p></div><div><p class=\"ds-ptitle\">Holiday opening hours</p><p class=\"ds-pline\"><span class=\"ds-pt\">13:00</span><span><b>Facebook</b> · Acme</span><span class=\"ds-st ds-alarm\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 .6L11.4 6 6 11.4.6 6z\" fill=\"currentColor\"/><path d=\"M6 3.3v3.2\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><circle cx=\"6\" cy=\"8.5\" r=\".85\" fill=\"#fff\"/></svg>Needs re-authorization</span></p></div></div><p class=\"ds-band\">Everything else</p><div class=\"ds-prow\"><div><p class=\"ds-rt\">09:00</p><p class=\"ds-day\">Thu 16 Jan</p></div><div><p class=\"ds-ptitle\">How we write in our brand voice</p><p class=\"ds-pline\"><span class=\"ds-pt ds-next\">09:00</span><span><b>LinkedIn</b> · Acme</span><span class=\"ds-st\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg>Scheduled</span></p></div></div></div>",
-      "css": ".ds-pb { background: #ffffff; border: 1px solid #d3d9e2; color: #0d2240; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-pb p { margin: 0; } .ds-band { padding: 8px 24px; border-bottom: 1px solid #d3d9e2; background: #eef1f5; color: #3a4d68; font-family: 'Archivo Narrow', Archivo, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; } .ds-band-alarm { background: #fdf0ee; color: #7d1a12; } .ds-prow { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 0 24px; padding: 16px 24px; border-bottom: 1px solid #d3d9e2; } .ds-rt { font-family: 'Archivo Narrow', Archivo, sans-serif; font-size: 24px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-pb .ds-day { margin-top: 4px; font-size: 12px; font-weight: 600; color: #3a4d68; } .ds-ptitle { font-size: 16px; font-weight: 700; } .ds-pb .ds-pline { display: grid; grid-template-columns: 56px minmax(0,1.2fr) auto; gap: 16px; align-items: baseline; margin-top: 12px; padding-top: 10px; border-top: 1px solid #d3d9e2; font-size: 14px; } .ds-pt { justify-self: start; font-family: 'Archivo Narrow', Archivo, sans-serif; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-next { background: #ffcc00; padding: 0 4px; } .ds-st { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; } .ds-st svg { width: 12px; height: 12px; } .ds-alarm { color: #c8291d; }"
+      "name": "Plan Card (featured)",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "24px plan card; the featured plan gets the gradient ring and an indigo shadow.",
+      "html": "<div class=\"ds-plan\"><p class=\"ds-plan-name\">Team</p><p class=\"ds-price\"><span>$49</span> / month</p><ul><li>Approvals</li><li>API and webhooks</li></ul></div>",
+      "css": ".ds-plan { max-width: 280px; padding: 24px; border-radius: 24px; border: 1px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #4f46e5, #8b5cf6, #ff7a59) border-box; box-shadow: 0 24px 60px -24px rgb(79 70 229 / 0.45); color: #0b1020; font-family: Geist, ui-sans-serif, system-ui, sans-serif; } .ds-plan-name { margin: 0; font-size: 18px; font-weight: 600; } .ds-price { margin: 20px 0 0; font-size: 14px; color: #6a7290; } .ds-price span { font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: #0b1020; } .ds-plan ul { margin: 24px 0 0; padding: 20px 0 0; list-style: none; border-top: 1px solid #e6e8f0; font-size: 14px; line-height: 24px; color: #4b5470; }"
     },
     {
-      "name": "Dashboard Nav and Filter Tabs",
+      "name": "Sidebar Nav and Filter Tabs",
       "kind": "nav",
       "refersTo": "nav-item-active",
-      "description": "Rail items with the current page as a navy plate (yellow icon); filter tabs with the active one a navy plate.",
-      "html": "<div class=\"ds-dn\"><a class=\"ds-ni ds-ni-on\" href=\"#\" aria-current=\"page\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4 5h12M4 10h12M4 15h8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"square\"/></svg>Posts</a><a class=\"ds-ni\" href=\"#\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4 16V9M10 16V4M16 16v-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"square\"/></svg>Analytics</a><nav class=\"ds-tabs\" aria-label=\"Filter\"><a href=\"#\" aria-current=\"page\">All</a><a href=\"#\">Scheduled</a><a href=\"#\">Failed</a></nav></div>",
-      "css": ".ds-dn { width: 232px; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-ni { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 12px; font-size: 15px; font-weight: 600; color: #0d2240; text-decoration: none; transition: background-color 150ms; } .ds-ni svg { width: 18px; height: 18px; color: #3a4d68; } .ds-ni:hover { background: #eef1f5; } .ds-ni-on, .ds-ni-on:hover { background: #0d2240; color: #ffffff; } .ds-ni-on svg { color: #ffcc00; } .ds-ni:focus-visible, .ds-tabs a:focus-visible { outline: 3px solid #0d2240; outline-offset: 2px; } .ds-tabs { display: flex; gap: 4px; margin-top: 20px; font-size: 14px; } .ds-tabs a { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; font-weight: 600; color: #3a4d68; text-decoration: none; border: 1px solid transparent; } .ds-tabs a:hover { border-color: #0d2240; color: #0d2240; } .ds-tabs a[aria-current=page] { background: #0d2240; border-color: #0d2240; color: #ffffff; }"
+      "description": "Sidebar items with a soft indigo active pill; pill filter tabs.",
+      "html": "<div class=\"ds-dn\"><a class=\"ds-ni ds-on\" href=\"#\" aria-current=\"page\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4 5h12M4 10h12M4 15h8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>Posts</a><a class=\"ds-ni\" href=\"#\"><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M4 16V9M10 16V4M16 16v-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>Analytics</a><nav class=\"ds-tabs\" aria-label=\"Filter\"><a href=\"#\" aria-current=\"page\">All</a><a href=\"#\">Scheduled</a><a href=\"#\">Failed</a></nav></div>",
+      "css": ".ds-dn { width: 232px; font-family: Geist, ui-sans-serif, system-ui, sans-serif; } .ds-ni { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: #4b5470; text-decoration: none; transition: background-color 120ms, color 120ms; } .ds-ni svg { width: 18px; height: 18px; color: #6a7290; } .ds-ni:hover { background: #f7f8fc; color: #0b1020; } .ds-on, .ds-on:hover { background: #eef0ff; color: #4338ca; } .ds-on svg { color: #4f46e5; } .ds-ni:focus-visible, .ds-tabs a:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; } .ds-tabs { display: flex; gap: 4px; margin-top: 20px; font-size: 14px; } .ds-tabs a { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border-radius: 9999px; font-weight: 500; color: #4b5470; text-decoration: none; } .ds-tabs a:hover { background: #f3f4fa; color: #0b1020; } .ds-tabs a[aria-current=page] { background: #eef0ff; color: #4338ca; font-weight: 600; }"
+    },
+    {
+      "name": "Posts Board Row",
+      "kind": "custom",
+      "refersTo": "next-departure-chip",
+      "description": "Needs-action band, time-first row in Geist Mono, platform line with the next departure as an indigo chip and the reason under the status.",
+      "html": "<div class=\"ds-pb\"><p class=\"ds-band\">Needs action</p><div class=\"ds-row\"><div><p class=\"ds-rt\">13:00</p><p class=\"ds-day\">Wed 15 Jan</p></div><div><p class=\"ds-title\">Holiday opening hours</p><div class=\"ds-line\"><span class=\"ds-chip\">13:00</span><span><b>Facebook</b> · Acme</span><span class=\"ds-pill\"><svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M6 2.4v4.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"6\" cy=\"9.2\" r=\"1\" fill=\"currentColor\"/></svg>Needs re-authorization</span><span class=\"ds-reason\">The Facebook connection expired. Reconnect it.</span></div></div></div></div>",
+      "css": ".ds-pb { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px #e6e8f0, 0 1px 2px rgb(11 16 32 / 0.05), 0 4px 16px -4px rgb(11 16 32 / 0.08); color: #0b1020; font-family: Geist, ui-sans-serif, system-ui, sans-serif; } .ds-pb p { margin: 0; } .ds-band { padding: 8px 24px; border-bottom: 1px solid #e6e8f0; background: #fdeeec; color: #7f1d16; font-size: 12px; font-weight: 600; } .ds-row { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 0 24px; padding: 16px 24px; } .ds-rt { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 20px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-day { margin-top: 4px !important; font-size: 12px; font-weight: 600; color: #4b5470; } .ds-title { font-size: 15px; font-weight: 600; } .ds-line { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 4px 16px; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid #e6e8f0; font-size: 14px; } .ds-chip { padding: 0 6px; border-radius: 6px; background: #eef0ff; color: #4338ca; box-shadow: inset 0 0 0 1px #dcdfff; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 9999px; background: #fdeeec; color: #c2261c; box-shadow: inset 0 0 0 1px #f6d3cf; font-size: 12px; font-weight: 500; white-space: nowrap; } .ds-pill svg { width: 12px; height: 12px; } .ds-reason { grid-column: 2 / 4; color: #c2261c; }"
     }
   ],
   "narrative": {
-    "northStar": "The Departures Board",
-    "overview": "Postelyo is drawn as station signage: the content calendar is a departures board, and every post has a time, a platform and a status, and leaves exactly once. Deep board navy carries the board and the dark chrome; signal yellow marks times and the one highlight; everything else sits on a light cool ground with white enamel panels. The world refuses the category default of a gradient hero with a floating dashboard screenshot and icon-tile feature cards: features are timetable rows under a heavy rule, platforms are plain words in a board table, and proof is product mechanics shown as labelled demo rows.\n\nThe material is flat enamel and printed rules. Corners are square, rows are separated by hairlines, panels are outlined rather than lifted, and the one bit of motion is a single status flip on the board, the way a split-flap sign changes a line. Status is never a colour on its own: every Postelyo status is the exact word plus a drawn shape marker.\n\nOne world covers the public site (inside `.site`) and the dashboard (inside `.app`, set by `Shell`). The dashboard is the same board in a light and calm register: white panels on the cool ground, navy actions, time-first rows, and the navy board itself kept for the public site. The dashboard's `:root` names (`--primary`, `--muted`, `--border` and friends in `globals.css`) are kept as aliases and now carry Station board values; Archivo is the only sans.",
+    "northStar": "The Bright Control Room",
+    "overview": "Postelyo wears the familiar modern SaaS look, executed at the finish level of Buffer and Later (friendly post previews), Linear and Vercel (crisp product UI, restrained motion) and Stripe (rich layered gradients). The public site opens on a deep ink hero lit by slow indigo and violet glow, with a large product mockup built in code that shows the actual mechanism: a Notion content database, Postelyo in the middle, and post previews on LinkedIn, X, Facebook and Instagram, one of which flips from Publishing to Published. Below the hero the site turns light: paper ground, white rounded cards, hairline rings, soft layered shadows, and one indigo for every action.\n\nThe dashboard is the same world in a light and calm register: a white sidebar with a soft indigo active pill, white rounded cards on the paper ground, flat label-over-value fields separated by space, and states drawn as soft pills with an icon and a word. Differentiation comes from the Notion-to-platform mechanism and the exactly-once story, not from novel styling. Truth is part of the look: no invented customers, logos, testimonials or metrics; every mockup is labelled \"Demo content\" or \"Example values\"; platform icons appear only to name integrations.\n\nPublic pages sit inside `.site` (Geist, indigo focus ring, inline-link styling); dashboard pages sit inside `Shell`, which sets `.app` and gives filter strips, key-value rows and tables their shape. The dashboard's `:root` names (`--primary`, `--muted`, `--border`, `--card` and friends) carry the same values as the `@theme` colour tokens. Light theme only.",
     "keyCharacteristics": [
-      "Navy board, yellow times, white enamel panels on a cool ground.",
-      "Archivo for headlines and UI; Archivo Narrow for board rows, times, labels and figures, with tabular numbers.",
-      "Square corners everywhere; outlines and hairline rules instead of shadows.",
-      "Status is always word plus shape marker, via one component.",
-      "One motion moment: the board flip."
+      "Ink hero with slow indigo/violet glow and a built, labelled product mockup; light paper body with white rounded cards.",
+      "One indigo (#4f46e5) for actions and links; the signature gradient (indigo → violet → coral → sun) for brand moments only.",
+      "Geist for everything; Geist Mono for times, figures and code, with tabular numerals.",
+      "Rounded shapes, hairline rings, soft layered shadows; a gradient ring marks the featured item.",
+      "Status is always a soft pill with an icon and a word, never colour alone.",
+      "Motion is slow and singular: glow drift, one beam and one Publishing → Published flip, small hover lifts."
     ],
     "rules": [
       {
-        "name": "The Plate Rule",
-        "body": "Signal yellow is never text on a light ground. On white or ground it appears only as a plate behind navy text, a bar, an underline, an icon on a navy plate, or a marker fill; as text it lives on navy only.",
+        "name": "The Signature Gradient Rule",
+        "body": "The gradient (100deg: indigo 0%, violet 38%, coral 72%, sun 100%) is for brand moments only: the brand mark, the \"Publish everywhere.\" headline text (a lightened variant #a5b4fc → #c4b5fd → #ffb199 → #ffe08a for the ink ground), step badges, the featured plan ring, chart bars, workspace avatars, welcome progress and the footer hairline. Actions are never gradient; they are solid indigo.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cool Glow Rule",
+        "body": "Glows are indigo or violet. Coral glows only once, low behind the hero mockup, at 30% opacity with `mix-blend-mode: screen`, so it adds light rather than tint and nothing reads rust-brown.",
         "section": "colors"
       },
       {
         "name": "The Reserved Red Rule",
-        "body": "Red text and fills mark alarm states and errors only, plus the error notice and band that explain them. The single exception is the `destructive` button (red fill, white text), used only for typed-confirmation deletes (delete account, delete workspace). Reversible removals (`danger`: disconnect, revoke, leave) render as navy secondary buttons. Nothing decorative is red.",
+        "body": "Bad red marks failure states, errors and the error notice. The only red fill is the `destructive` button, used solely for typed-confirmation deletes.",
         "section": "colors"
       },
       {
-        "name": "The Time First Rule",
-        "body": "A dashboard row about a post starts with when it departs: an 88px time column (Narrow tabular time over the day) before the title, and a 56px time column before each platform line. Rows that need a person come first under a \"Needs action\" band.",
+        "name": "The Needs Action First Rule",
+        "body": "The Posts board opens with a one-line summary (Geist Mono counts: needs action, scheduled, published today), then a \"Needs action\" band (Bad Soft) above everything else. Each post row leads with its time (88px column, Geist Mono over the day), lists platform lines with icons, marks the next departure as an indigo chip, and shows the error reason directly under the status.",
         "section": "layout"
       },
       {
-        "name": "The Hairline Rule",
-        "body": "Rows are separated by 1px rules (Hairline on light, Board Rule on navy), never by gaps, cards or shadows. Heavier rules are deliberate: 2px yellow under a board header, 2px navy under a dashboard panel header and over each key-value field, 1px navy under table heads, 2px navy over the FAQ list, 3px navy over each feature term, a 3px navy line through the attempt timeline.",
-        "section": "elevation"
+        "name": "The Flat Rows Rule",
+        "body": "Inside a card, details are flat label-over-value fields separated by space only (4px vertical padding, no border): a 12px label in Ink Faint over a 15px semibold tabular value, so the first row lines up under the card header at any column count. Never tiles, nested cards or per-field rules.",
+        "section": "layout"
       },
       {
-        "name": "The Square Corner Rule",
-        "body": "Every corner is square (0px): buttons, inputs, plates, cards, notices, badges, filter tabs, nav items, the board, the wordmark plate and the stop markers (25px squares with a 3px navy border on the site, 19px in the attempt timeline; filled yellow for the current or final stop). No pills, no rounding.",
+        "name": "The Gradient Ring Rule",
+        "body": "A featured or invitational item (the Team plan, the \"create workspace\" panel) gets a 1px gradient border (`.gradient-ring`: indigo → violet → coral at 120deg over a white padding box) instead of a grey ring. One per view.",
         "section": "shapes"
-      },
-      {
-        "name": "The Word and Shape Rule",
-        "body": "A state is shown as its word plus a shape marker, never as colour alone and never as a coloured box; one marker component draws every state, and a boxed tag only ever means \"not a state\".",
-        "section": "components"
-      },
-      {
-        "name": "The One Flip Rule",
-        "body": "Only the row whose status changes moves, once; reduced motion shows the end state.",
-        "section": "components"
       }
     ],
     "dos": [
-      "Do wrap every public page in `.site` and every dashboard page in `Shell` (`.app`), so each gets Archivo, navy text and the navy focus ring.",
-      "Do draw every state with the shared marker (`StatusLabel`, `StateLabel`, or a toned `Badge`): the word in sentence case plus its shape.",
-      "Do keep every corner square (0px) and separate rows with 1px rules (#d3d9e2 on light, #27446f on navy).",
-      "Do put yellow (#ffcc00) on navy as text, or behind navy text as a plate on light grounds.",
-      "Do set times, prices and counts in Archivo Narrow with tabular numbers, and lead dashboard post rows with the time.",
-      "Do outline public panels with a 1.5px navy (#0d2240) border, and dashboard panels with a 1px Hairline plus a 2px navy header rule, instead of lifting them.",
-      "Do set table heads and band labels in the Label type (Archivo Narrow, 12px, 0.12em, caps), and start every notice with its caps word (Note, Problem, Done).",
-      "Do build dashboard pages from the `ui.tsx` primitives so tables stack on phones and panels keep one shape.",
-      "Do label demo content as Demo or \"example\"."
+      "**Do** wrap public pages in `.site` and dashboard pages in `Shell` (`.app`), and build dashboard pages from the `ui.tsx` primitives so tables stack on phones and cards keep one shape.",
+      "**Do** draw every state as a pill with an icon and its word through `StatusPill`, `MarkedLabel`, `StateLabel` or a toned `Badge`.",
+      "**Do** use solid indigo (#4f46e5) for every action and link, and reserve the signature gradient for brand moments.",
+      "**Do** keep glows indigo or violet; coral glow (#ff8a6a) only low behind the hero mockup with `mix-blend-mode: screen`.",
+      "**Do** set times, counts and figures in Geist Mono or with tabular numerals.",
+      "**Do** show details as flat label-over-value fields separated by space, and lead post rows with the time, needs-action rows first.",
+      "**Do** label every mockup \"Demo content\" or \"Example values\", and show platform icons only to name integrations.",
+      "**Do** wrap every animation in `prefers-reduced-motion: reduce` handling that shows the end state."
     ],
     "donts": [
-      "Don't show a state as colour alone or as a coloured box, or invent a status name the Notion contract does not have.",
-      "Don't use alarm red (#c8291d) for anything other than alarm states, errors and their notices, except the `destructive` button on typed-confirmation deletes.",
-      "Don't set yellow (#ffcc00) text on white or Cool Ground (#eef1f5).",
-      "Don't round corners, add gradients, glows or glassy blur, or add shadows beyond menus that overlay the page.",
-      "Don't build a gradient hero with a floating dashboard screenshot, or icon-tile feature cards; features are timetable rows.",
-      "Don't animate anything except the row whose status changes; never loop the flip.",
-      "Don't add dashboard type sizes outside 34/28, 18, 16, 14 and 12px."
+      "**Don't** show a state as colour alone, or invent a status name outside the Notion contract.",
+      "**Don't** fill a button red unless it confirms a typed delete; reversible removals use `danger` (secondary look).",
+      "**Don't** invent customers, logos, testimonials, metrics or \"early access\" claims.",
+      "**Don't** put tiles or nested cards inside a card.",
+      "**Don't** hide content behind scroll-triggered reveals; everything is visible without scrolling into view.",
+      "**Don't** loop or repeat the hero beam and flip; glow drift is the only continuous motion.",
+      "**Don't** make actions gradient, or use sun or coral as text or a solid fill on their own."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "c1d2e32405f70f39150b4f69d2e64585c987cdd4c44570516d38d6d9b10139c7"
+    "digest": "b6e149ebb9341189013800431516ea4bee2d6941c7a22fd6be120464d6677139"
   }
 }

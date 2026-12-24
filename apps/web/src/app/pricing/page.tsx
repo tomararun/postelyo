@@ -7,7 +7,7 @@ import { fmtNumber, loadPlans, type PublicPlan } from '@/lib/plans';
 export const metadata: Metadata = {
   title: 'Pricing',
   description:
-    'Postelyo plans: start free with one social account, then grow to teams and agencies. Early access pricing, no card needed to start.',
+    'Postelyo plans: start free with one social account, then grow to teams and agencies. No card needed to start.',
   alternates: { canonical: '/pricing' },
 };
 
@@ -37,100 +37,112 @@ export default async function PricingPage() {
   const [me, plans] = await Promise.all([getMe(), loadPlans()]);
   const signedIn = me !== null;
   return (
-    <div className="site bg-ground">
+    <div className="site bg-paper">
       <SiteHeader signedIn={signedIn} />
       <main>
-        <section className="mx-auto max-w-7xl px-4 pt-14 pb-12 sm:px-6 lg:px-12 lg:pt-20">
-          <h1 className="max-w-4xl text-[44px] leading-[0.98] font-extrabold tracking-[-0.03em] sm:text-6xl lg:text-[76px]">
-            Plans that grow with your content.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-7 text-ink-2">
-            Start free with one account. Every plan publishes from Notion, never twice, and reports
-            results back to the page.
-          </p>
+        <section className="relative overflow-hidden border-b border-line bg-white">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 -top-40 h-[30rem] bg-[radial-gradient(55%_60%_at_50%_0%,rgb(139_92_246/0.18),transparent),radial-gradient(40%_50%_at_80%_10%,rgb(255_122_89/0.12),transparent)]"
+          />
+          <div className="relative mx-auto max-w-6xl px-4 pt-20 pb-16 text-center sm:px-6 lg:pt-28">
+            <h1 className="mx-auto max-w-3xl text-[44px] leading-[1.04] font-semibold tracking-[-0.04em] sm:text-6xl">
+              Plans that grow with <span className="text-brand">your content</span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-ink-soft">
+              Start free with one account. Every plan publishes from Notion, never twice, and
+              reports results back to the page.
+            </p>
+          </div>
         </section>
-        <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-12">
+        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <PlanCards plans={plans} signedIn={signedIn} />
         </section>
 
         {plans.length > 0 && (
-          <section className="border-t border-rule bg-white">
-            <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-12">
-              <h2 className="text-4xl leading-[1.02] font-extrabold tracking-[-0.025em] sm:text-5xl">
-                Compare plans
-              </h2>
-              <div className="mt-10 overflow-x-auto border-[1.5px] border-navy">
-                <table className="w-full min-w-[760px] border-collapse text-[15px]">
-                  <caption className="sr-only">Plan comparison</caption>
-                  <thead>
-                    <tr className="bg-navy text-left text-white">
-                      <th scope="col" className="px-5 py-4 font-semibold">
-                        Feature
+          <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+            <h2 className="text-center text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
+              Compare plans
+            </h2>
+            <div className="mt-10 overflow-x-auto rounded-3xl bg-white shadow-soft ring-1 ring-line">
+              <table className="w-full min-w-[760px] border-collapse text-[15px]">
+                <caption className="sr-only">Plan comparison</caption>
+                <thead>
+                  <tr className="border-b border-line text-left">
+                    <th scope="col" className="px-6 py-5 text-sm font-medium text-ink-faint">
+                      Feature
+                    </th>
+                    {plans.map((p) => (
+                      <th scope="col" key={p.id} className="px-5 py-5 text-center">
+                        <span
+                          className={`block font-semibold ${p.id === 'team' ? 'text-brand' : ''}`}
+                        >
+                          {p.name}
+                        </span>
+                        <span className="block text-sm font-normal text-ink-faint">
+                          {p.custom ? 'Custom' : `$${p.priceUsd}/mo`}
+                        </span>
                       </th>
-                      {plans.map((p) => (
-                        <th scope="col" key={p.id} className="px-5 py-4 text-center">
-                          <span className="block font-narrow text-xl font-bold">{p.name}</span>
-                          <span className="tnum block text-sm font-normal text-board-muted">
-                            {p.custom ? 'Custom' : `$${p.priceUsd}/mo`}
-                          </span>
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {ROWS.map((row) => (
-                      <tr key={row.label} className="border-t border-rule even:bg-ground">
-                        <th scope="row" className="px-5 py-3.5 text-left font-medium">
-                          {row.label}
-                        </th>
-                        {plans.map((p) => {
-                          const v = row.value(p);
-                          return (
-                            <td key={p.id} className="px-5 py-3.5 text-center">
-                              {v === true ? (
-                                <span className="inline-flex justify-center">
-                                  <Check />
-                                  <span className="sr-only">Included</span>
-                                </span>
-                              ) : v === false ? (
-                                <span className="text-ink-2">
-                                  <span aria-hidden="true">–</span>
-                                  <span className="sr-only">Not included</span>
-                                </span>
-                              ) : (
-                                <span className="tnum font-semibold">{v}</span>
-                              )}
-                            </td>
-                          );
-                        })}
-                      </tr>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="mt-4 text-sm text-ink-2">
-                Early access pricing in USD, billed monthly. Limits are per workspace; posts count
-                each platform a post is published to.
-              </p>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ROWS.map((row) => (
+                    <tr key={row.label} className="border-t border-line/70 hover:bg-paper/60">
+                      <th scope="row" className="px-6 py-3.5 text-left font-normal text-ink-soft">
+                        {row.label}
+                      </th>
+                      {plans.map((p) => {
+                        const v = row.value(p);
+                        return (
+                          <td key={p.id} className="px-5 py-3.5 text-center">
+                            {v === true ? (
+                              <span className="inline-flex justify-center">
+                                <Check />
+                                <span className="sr-only">Included</span>
+                              </span>
+                            ) : v === false ? (
+                              <span className="text-ink-faint">
+                                <span aria-hidden="true">–</span>
+                                <span className="sr-only">Not included</span>
+                              </span>
+                            ) : (
+                              <span className="font-medium tabular-nums">{v}</span>
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
+            <p className="mt-4 text-center text-sm text-ink-faint">
+              Prices in USD, billed monthly. Limits are per workspace; posts count each platform a
+              post is published to.
+            </p>
           </section>
         )}
 
-        <section className="on-navy bg-navy text-white">
-          <div className="mx-auto grid max-w-7xl gap-8 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_auto] lg:items-end lg:px-12">
-            <div>
-              <h2 className="text-4xl leading-[1.02] font-extrabold tracking-[-0.025em] sm:text-5xl">
+        <section className="px-4 pb-24 sm:px-6">
+          <div className="on-dark relative mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-ink px-6 py-14 text-center text-white sm:px-16">
+            <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0">
+              <span className="-top-24 -left-16 h-72 w-72 bg-[#4f46e5]" />
+              <span className="-right-10 -bottom-24 h-72 w-72 bg-[#8b5cf6] opacity-40" />
+            </div>
+            <div className="relative">
+              <h2 className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
                 Not sure which plan fits?
               </h2>
-              <p className="mt-4 max-w-xl text-lg leading-7 text-board-muted">
+              <p className="mx-auto mt-4 max-w-xl text-lg text-mist">
                 Start on Free and connect your Notion. Upgrade from the Billing page at any time;
                 nothing you set up is lost.
               </p>
-            </div>
-            <div>
-              <CtaLink href={signedIn ? '/workspaces' : '/sign-up'} size="lg" variant="light">
-                {signedIn ? 'Open dashboard' : 'Start free'}
-              </CtaLink>
+              <div className="mt-8">
+                <CtaLink href={signedIn ? '/workspaces' : '/sign-up'} size="lg" variant="light">
+                  {signedIn ? 'Open dashboard' : 'Start free'}
+                </CtaLink>
+              </div>
             </div>
           </div>
         </section>

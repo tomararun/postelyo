@@ -52,7 +52,7 @@ function AccountLinks({ email }: { email: string }) {
         <Link
           href="/account"
           title="Your account"
-          className="min-w-0 flex-1 truncate text-sm font-semibold text-navy underline-offset-4 hover:underline"
+          className="min-w-0 flex-1 truncate text-sm font-medium text-ink hover:text-brand"
         >
           {email}
         </Link>
@@ -61,17 +61,17 @@ function AccountLinks({ email }: { email: string }) {
             type="submit"
             aria-label="Sign out"
             title="Sign out"
-            className="flex h-9 w-9 items-center justify-center text-ink-2 hover:bg-ground hover:text-navy"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-faint hover:bg-paper hover:text-ink"
           >
             <Icon name="logout" />
           </button>
         </form>
       </div>
-      <div className="flex gap-4 text-xs text-ink-2">
-        <Link href="/privacy" className="underline-offset-4 hover:text-navy hover:underline">
+      <div className="flex gap-4 text-xs text-ink-faint">
+        <Link href="/privacy" className="hover:text-ink">
           Privacy
         </Link>
-        <Link href="/terms" className="underline-offset-4 hover:text-navy hover:underline">
+        <Link href="/terms" className="hover:text-ink">
           Terms
         </Link>
       </div>
@@ -84,16 +84,16 @@ function WorkspaceSwitcher({ workspace }: { workspace: { name: string; role: str
   return (
     <Link
       href="/workspaces"
-      className="flex items-center justify-between gap-2 border-[1.5px] border-navy px-3 py-2.5 transition-colors hover:bg-ground"
+      className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2.5 ring-1 ring-line transition-colors hover:ring-[#cfd3e3]"
       title="Switch workspace"
     >
       <span className="min-w-0">
-        <span className="block truncate text-sm font-bold">{workspace.name}</span>
-        <span className="block text-xs text-ink-2 capitalize">{workspace.role}</span>
+        <span className="block truncate text-sm font-semibold">{workspace.name}</span>
+        <span className="block text-xs text-ink-faint capitalize">{workspace.role}</span>
       </span>
       <svg
         viewBox="0 0 20 20"
-        className="h-4 w-4 shrink-0 text-navy"
+        className="h-4 w-4 shrink-0 text-ink-faint"
         fill="none"
         stroke="currentColor"
         strokeWidth={1.8}
@@ -118,7 +118,7 @@ export function Shell({
   const groups = workspace ? navFor(workspace.id) : HOME;
   return (
     <div className="app min-h-screen lg:flex">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-rule bg-white lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-white lg:flex">
         <div className="flex h-16 items-center px-5">
           <Link href="/workspaces" aria-label="Postelyo workspaces">
             <Wordmark />
@@ -132,13 +132,13 @@ export function Shell({
         <div className="flex-1 overflow-y-auto px-3 py-4">
           <SideNav groups={groups} />
         </div>
-        <div className="border-t border-rule p-4">
+        <div className="border-t border-line p-4">
           <AccountLinks email={email} />
         </div>
       </aside>
 
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-20 border-b border-rule bg-white lg:hidden">
+        <header className="sticky top-0 z-20 border-b border-line bg-white/85 backdrop-blur-xl lg:hidden">
           <div className="relative flex h-14 items-center justify-between gap-3 px-4">
             <Link href="/workspaces" aria-label="Postelyo workspaces">
               <Wordmark />

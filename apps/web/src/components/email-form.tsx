@@ -15,7 +15,7 @@ export function EmailForm({
   return (
     <form action={requestMagicLink} className="space-y-4">
       <label className="block">
-        <span className="mb-2 block text-sm font-semibold text-ink-2">Work email</span>
+        <span className="mb-2 block text-sm font-medium text-ink">Work email</span>
         <input
           name="email"
           type="email"
@@ -23,14 +23,14 @@ export function EmailForm({
           autoComplete="email"
           placeholder="you@company.com"
           defaultValue={sent ?? undefined}
-          className="h-13 w-full border-[1.5px] border-navy bg-white px-4 text-base text-navy placeholder:text-[#5a6a80] focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-navy"
+          className="h-12 w-full rounded-xl bg-white px-4 text-[15px] text-ink shadow-soft ring-1 ring-line transition-shadow placeholder:text-ink-faint focus:ring-2 focus:ring-brand focus:outline-none"
         />
       </label>
       <input type="hidden" name="next" value={next} />
       <input type="hidden" name="from" value={from} />
       <button
         type="submit"
-        className="inline-flex h-13 w-full items-center justify-center gap-2 bg-navy text-base font-semibold text-white transition-colors hover:bg-[#1a3561] active:translate-y-px"
+        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand text-[15px] font-semibold text-white shadow-[0_10px_24px_-10px_rgb(79_70_229/0.8)] transition-all hover:-translate-y-px hover:bg-brand-deep active:translate-y-0"
       >
         {sent ? 'Send another link' : label}
         <svg
@@ -41,7 +41,7 @@ export function EmailForm({
           strokeWidth={2}
           aria-hidden="true"
         >
-          <path d="M4 10h12M11.5 5.5L16 10l-4.5 4.5" strokeLinecap="square" />
+          <path d="M4 10h12M11.5 5.5L16 10l-4.5 4.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
     </form>

@@ -65,58 +65,59 @@ export default async function WelcomePage() {
   const firstName = me.user.name?.split(' ')[0] || me.user.email.split('@')[0];
 
   return (
-    <div className="site min-h-screen bg-ground">
-      <header className="border-b border-rule bg-white">
+    <div className="site min-h-screen bg-paper">
+      <header className="border-b border-line bg-white/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5">
-          <Link href="/" aria-label="Postelyo home">
+          <Link href="/" aria-label="Postelyo home" className="rounded-lg">
             <Wordmark />
           </Link>
           <Link
             href="/workspaces"
-            className="text-[15px] font-semibold text-navy underline-offset-4 hover:underline"
+            className="rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft hover:text-ink"
           >
             Skip to dashboard
           </Link>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-5 py-12">
-        <p className="text-base font-semibold text-ink-2">{ws.name}</p>
-        <h1 className="mt-1 text-4xl leading-[1.05] font-extrabold tracking-[-0.025em] sm:text-5xl">
+      <main className="mx-auto max-w-3xl px-5 py-14">
+        <p className="text-sm font-medium text-brand">{ws.name}</p>
+        <h1 className="mt-1 text-4xl leading-[1.08] font-semibold tracking-[-0.03em] sm:text-5xl">
           Welcome, {firstName}
         </h1>
-        <p className="mt-4 text-lg leading-7 text-ink-2">
+        <p className="mt-4 text-lg leading-8 text-ink-soft">
           Three steps and your Notion calendar starts publishing. You can leave and come back any
           time; this page remembers your progress.
         </p>
 
         <div className="mt-8 flex items-center gap-4">
-          <div className="flex h-3 flex-1 gap-1" aria-hidden="true">
-            {steps.map((s) => (
-              <span key={s.title} className={`flex-1 ${s.done ? 'bg-navy' : 'bg-rule'}`} />
-            ))}
+          <div className="h-2 flex-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
+            <div
+              className="brand-gradient h-full rounded-full transition-all"
+              style={{ width: `${(doneCount / steps.length) * 100}%` }}
+            />
           </div>
-          <span className="tnum text-base font-semibold">
+          <span className="text-sm font-medium text-ink-soft tabular-nums">
             {doneCount} of {steps.length} done
           </span>
         </div>
 
-        <ol className="mt-8 border-[1.5px] border-navy bg-white">
+        <ol className="mt-8 space-y-4">
           {steps.map((s, i) => {
             const current = s === nextStep;
             return (
               <li
                 key={s.title}
-                className={`flex gap-5 border-b border-rule p-5 last:border-b-0 sm:p-6 ${
-                  current ? 'bg-white' : s.done ? 'bg-ground' : 'bg-white'
+                className={`flex gap-4 rounded-3xl p-5 sm:p-6 ${
+                  current ? 'gradient-ring shadow-lift' : 'bg-white shadow-soft ring-1 ring-line'
                 }`}
               >
                 <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center font-narrow text-lg font-bold ${
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${
                     s.done
-                      ? 'bg-navy text-white'
+                      ? 'bg-ok text-white'
                       : current
-                        ? 'bg-signal text-navy'
-                        : 'border-[1.5px] border-rule text-ink-2'
+                        ? 'brand-gradient text-white'
+                        : 'bg-paper text-ink-faint ring-1 ring-line'
                   }`}
                 >
                   {s.done ? (
@@ -128,20 +129,20 @@ export default async function WelcomePage() {
                       strokeWidth={2.6}
                       aria-hidden="true"
                     >
-                      <path d="M4.5 10.5l3.5 3.5 7.5-8" strokeLinecap="square" />
+                      <path d="M5 10.5l3 3 7-7" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   ) : (
                     i + 1
                   )}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-xl font-bold tracking-[-0.01em]">
+                  <h2 className="text-lg font-semibold tracking-[-0.01em]">
                     {s.title}
                     {s.done && (
-                      <span className="ml-2 align-middle text-sm font-semibold text-go">Done</span>
+                      <span className="ml-2 align-middle text-sm font-medium text-ok">Done</span>
                     )}
                   </h2>
-                  <p className="mt-1.5 text-base leading-7 text-ink-2">{s.body}</p>
+                  <p className="mt-1.5 text-[15px] leading-7 text-ink-soft">{s.body}</p>
                   {!s.done && (
                     <div className="mt-4">
                       <CtaLink href={s.href} variant={current ? 'primary' : 'secondary'}>
@@ -156,8 +157,8 @@ export default async function WelcomePage() {
           })}
         </ol>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-[1.5px] border-rule bg-white p-5">
-          <p className="text-base text-ink-2">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-white p-5 shadow-soft ring-1 ring-line">
+          <p className="text-[15px] text-ink-soft">
             {doneCount === steps.length
               ? 'All set. Your posts publish on schedule and results flow back to Notion.'
               : 'Need the full picture first? The dashboard has every setting.'}

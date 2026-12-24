@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { approvePost, revokeApproval } from '@/app/actions';
+import { PlatformIcon, type PlatformId } from '@/components/brand-icons';
 import { Shell } from '@/components/shell';
 import { MarkedLabel, StateLabel, humanize, needsAction, providerLabel } from '@/components/status';
 import { Badge, Button, Card, QueryNotices, Table } from '@/components/ui';
@@ -70,6 +71,24 @@ function boardTime(local: string | undefined): { time: string; day: string } | n
   return { time: local.slice(11, 16), day };
 }
 
+/** Provider id → platform mark (the fake test provider has none). */
+const PLATFORM_ICON: Record<string, PlatformId | undefined> = {
+  linkedin: 'linkedin',
+  x: 'x',
+  facebook: 'facebook',
+  instagram: 'instagram',
+};
+
+/** Notion platform names ("LinkedIn Page", "X", "Instagram: Acme") → mark; unknown names get none. */
+function platformFromName(name: string): PlatformId | undefined {
+  const n = name.toLowerCase();
+  if (n.startsWith('linkedin')) return 'linkedin';
+  if (n === 'x' || n.startsWith('x:') || n.startsWith('x ')) return 'x';
+  if (n.startsWith('facebook')) return 'facebook';
+  if (n.startsWith('instagram')) return 'instagram';
+  return undefined;
+}
+
 const WAITING = new Set(['pending', 'scheduled', 'queued', 'retry_wait']);
 
 export default async function PostsPage({
@@ -115,14 +134,14 @@ export default async function PostsPage({
       <QueryNotices notice={q.notice} error={q.error} />
 
       {/* Summary line: what needs a person, what is waiting, what went out. */}
-      <p className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border border-rule bg-white px-5 py-3 text-base font-semibold text-ink-2">
+      <p className="grid grid-cols-3 gap-2 rounded-2xl bg-white px-4 py-3.5 text-sm font-medium text-ink-soft shadow-soft ring-1 ring-line sm:flex sm:gap-x-8 sm:px-5">
         <Figure n={attention.length} alarm={attention.length > 0}>
           {attention.length === 1 ? 'needs action' : 'need action'}
         </Figure>
-        <Link href={`${base}?state=scheduled`} className="underline-offset-4 hover:underline">
+        <Link href={`${base}?state=scheduled`} className="hover:text-brand">
           <Figure n={scheduledCount}>scheduled</Figure>
         </Link>
-        <Link href={`${base}?state=published`} className="underline-offset-4 hover:underline">
+        <Link href={`${base}?state=published`} className="hover:text-brand">
           <Figure n={publishedCount}>published</Figure>
         </Link>
       </p>
@@ -130,7 +149,7 @@ export default async function PostsPage({
       {workspace.approval?.required && (
         <Card title="Awaiting approval">
           {approvals.pending.length === 0 ? (
-            <p className="text-sm text-ink-2">Nothing waiting for a reviewer.</p>
+            <p className="text-sm text-ink-soft">Nothing waiting for a reviewer.</p>
           ) : (
             <Table head={['Post', 'Platforms', 'Publish date', 'State', '']}>
               {approvals.pending.map((p) => (
@@ -144,7 +163,19 @@ export default async function PostsPage({
                       <span className="font-semibold">{p.title}</span>
                     )}
                   </td>
-                  <td>{p.requestedPlatforms.join(', ')}</td>
+                  <td>
+                    <span className="flex flex-wrap gap-x-3 gap-y-1">
+                      {p.requestedPlatforms.map((name) => {
+                        const id = platformFromName(name);
+                        return (
+                          <span key={name} className="inline-flex items-center gap-1.5">
+                            {id && <PlatformIcon id={id} size={16} />}
+                            {name}
+                          </span>
+                        );
+                      })}
+                    </span>
+                  </td>
                   <td className="tnum">{p.requestedPublishLocal ?? '–'}</td>
                   <td>
                     <Badge tone={p.changedSinceApproval ? 'warning' : 'neutral'}>
@@ -169,17 +200,21 @@ export default async function PostsPage({
               ))}
             </Table>
           )}
-          <p className="text-sm text-ink-2">
+          <p className="text-sm text-ink-soft">
             Reviewers approve the exact text they see in Notion; any later edit needs a new
             approval.
           </p>
         </Card>
       )}
 
-      <section className="border border-rule bg-white">
-        <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-navy px-5 py-4 sm:px-6">
-          <h2 className="text-lg font-bold tracking-[-0.01em]">Posts</h2>
-          <nav aria-label="Filter posts by state" className="-mb-1 flex flex-wrap gap-1 text-sm">
+      <section className="overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-line">
+        <div className="border-b border-line px-3 py-3 sm:px-5">
+          {/* The h1 already says Posts; the filters carry the header. */}
+          <h2 className="sr-only">Posts</h2>
+          <nav
+            aria-label="Filter posts by state"
+            className="-mx-1 flex gap-1 overflow-x-auto px-1 text-sm whitespace-nowrap [scrollbar-width:none] max-sm:[mask-image:linear-gradient(90deg,black_85%,transparent)]"
+          >
             {FILTERS.map((f) => (
               <Link
                 key={f}
@@ -193,7 +228,7 @@ export default async function PostsPage({
         </div>
 
         {posts.length === 0 ? (
-          <p className="px-5 py-8 text-base text-ink-2 sm:px-6">
+          <p className="px-5 py-8 text-base text-ink-soft sm:px-6">
             {active === 'all'
               ? 'No posts yet. Connect Notion and set a page to Scheduled.'
               : `No ${humanize(active).toLowerCase()} posts.`}
@@ -203,7 +238,7 @@ export default async function PostsPage({
             {attention.length > 0 && (
               <>
                 <Band tone="alarm">Needs action</Band>
-                <ul className="divide-y divide-rule">
+                <ul className="divide-y divide-line">
                   {attention.map((p) => (
                     <PostRow key={p.id} post={p} workspaceId={workspaceId} nextId={nextId} />
                   ))}
@@ -213,7 +248,7 @@ export default async function PostsPage({
             {rest.length > 0 && (
               <>
                 {attention.length > 0 && <Band>Everything else</Band>}
-                <ul className="divide-y divide-rule">
+                <ul className="divide-y divide-line">
                   {rest.map((p) => (
                     <PostRow key={p.id} post={p} workspaceId={workspaceId} nextId={nextId} />
                   ))}
@@ -237,9 +272,9 @@ function Figure({
   children: ReactNode;
 }) {
   return (
-    <span className="inline-flex items-baseline gap-1.5">
+    <span className="flex flex-col gap-0.5 sm:inline-flex sm:flex-row sm:items-baseline sm:gap-1.5">
       <span
-        className={`tnum font-narrow text-2xl leading-none font-bold ${alarm ? 'text-alarm' : 'text-navy'}`}
+        className={`font-mono text-2xl leading-none font-semibold tabular-nums ${alarm ? 'text-bad' : 'text-ink'}`}
       >
         {n}
       </span>
@@ -251,8 +286,8 @@ function Figure({
 function Band({ tone, children }: { tone?: 'alarm'; children: ReactNode }) {
   return (
     <p
-      className={`border-b border-rule px-5 py-2 font-narrow text-xs font-bold tracking-[0.12em] uppercase sm:px-6 ${
-        tone === 'alarm' ? 'bg-[#fdf0ee] text-[#7d1a12]' : 'bg-ground text-ink-2'
+      className={`border-b border-line px-5 py-2 text-xs font-semibold sm:px-6 ${
+        tone === 'alarm' ? 'bg-bad-soft text-[#7f1d16]' : 'bg-paper text-ink-soft'
       }`}
     >
       {children}
@@ -278,14 +313,16 @@ function PostRow({
     <li className="grid gap-x-6 px-5 py-4 sm:grid-cols-[88px_minmax(0,1fr)] sm:px-6">
       {/* Time first: when this post departs. */}
       <div className="max-sm:mb-1 max-sm:flex max-sm:items-baseline max-sm:gap-2">
-        <p className="tnum font-narrow text-2xl leading-none font-bold">{lead?.time ?? '––:––'}</p>
-        <p className="text-xs font-semibold text-ink-2 sm:mt-1">{lead?.day ?? 'No date'}</p>
+        <p className="font-mono text-xl leading-none font-semibold tabular-nums">
+          {lead?.time ?? '––:––'}
+        </p>
+        <p className="text-xs font-semibold text-ink-soft sm:mt-1">{lead?.day ?? 'No date'}</p>
       </div>
 
       <div className="min-w-0">
         <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-1">
           <div className="min-w-0">
-            <p className="text-base font-bold">
+            <p className="text-[15px] font-semibold">
               {p.externalUrl ? (
                 <a
                   href={p.externalUrl}
@@ -298,7 +335,7 @@ function PostRow({
                 p.title
               )}
             </p>
-            <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-2">
+            <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-soft">
               <span>In Notion: {p.sourceStatus ?? '–'}</span>
               {p.aiAssisted && <Badge>AI assisted</Badge>}
             </p>
@@ -307,54 +344,69 @@ function PostRow({
         </div>
 
         {errors.length > 0 && (
-          <p className="mt-2 text-sm text-alarm">
+          <p className="mt-2 text-sm text-bad">
             <MarkedLabel label="Validation error" kind="alarm" className="mr-2" />
             {errors.map((e) => e.message).join(' ')}
           </p>
         )}
 
         {p.publications.length > 0 && (
-          <ul className="mt-3 border-t border-rule">
+          <ul className="mt-3 border-t border-line">
             {p.publications.map((pub) => {
               const t = boardTime(pub.scheduledLocal);
               const next = pub.id === nextId;
               // One platform: its time is already the post's time, unless it carries the plate.
               const showTime = p.publications.length > 1 || next;
+              // Without a time the row drops the time column at every width instead of leaving a gap.
+              const col = showTime ? 'max-sm:col-start-2' : '';
+              const grid = showTime
+                ? 'grid-cols-[56px_minmax(0,1fr)] sm:grid-cols-[56px_minmax(0,1.2fr)_minmax(0,1fr)_auto]'
+                : 'grid-cols-1 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto]';
+              const icon = PLATFORM_ICON[pub.provider];
               return (
                 <li
                   key={pub.id}
-                  className="grid grid-cols-[56px_minmax(0,1fr)] gap-x-4 gap-y-1 border-b border-rule py-2.5 text-sm last:border-b-0 sm:grid-cols-[56px_minmax(0,1.2fr)_minmax(0,1fr)_auto] sm:items-baseline"
+                  className={`grid gap-x-4 gap-y-1 border-b border-line py-2.5 text-sm last:border-b-0 sm:items-center ${grid}`}
                 >
                   <span
-                    className={`tnum self-start justify-self-start font-narrow text-base font-bold ${
-                      next ? 'bg-signal px-1' : ''
+                    className={`self-start justify-self-start rounded-md font-mono text-sm font-semibold tabular-nums ${showTime ? '' : 'hidden'} ${
+                      next ? 'bg-brand-soft px-1.5 text-brand-deep ring-1 ring-[#dcdfff]' : ''
                     }`}
                   >
                     {showTime && (t?.time ?? '–')}
                     {next && <span className="sr-only"> (next departure)</span>}
                   </span>
-                  <span className="min-w-0">
-                    <span className="font-semibold">{providerLabel(pub.provider)}</span>
-                    {pub.accountName && <span className="text-ink-2"> · {pub.accountName}</span>}
-                    {pub.publishedAt && (
-                      <span className="tnum block text-xs text-ink-2">
-                        Published {fmt(pub.publishedAt)}
-                      </span>
-                    )}
+                  <span className="flex min-w-0 items-start gap-2.5">
+                    {icon && <PlatformIcon id={icon} size={20} className="mt-px" />}
+                    <span className="min-w-0">
+                      <span className="font-semibold">{providerLabel(pub.provider)}</span>
+                      {pub.accountName && (
+                        <span className="text-ink-soft"> · {pub.accountName}</span>
+                      )}
+                      {pub.publishedAt && (
+                        <span className="tnum block text-xs text-ink-soft">
+                          Published {fmt(pub.publishedAt)}
+                        </span>
+                      )}
+                    </span>
                   </span>
-                  <span className="max-sm:col-start-2">
+                  <span className={col}>
                     <StateLabel state={pub.state} of="publication" />
                   </span>
                   {/* The reason sits right under the status; links come after it. */}
                   {pub.lastErrorMessage && (
-                    <span className="text-alarm max-sm:col-start-2 sm:col-span-3 sm:col-start-2 sm:row-start-2">
+                    <span
+                      className={`text-bad sm:row-start-2 ${showTime ? 'sm:col-span-3 sm:col-start-2' : 'sm:col-span-2 sm:col-start-1'} ${col}`}
+                    >
                       {pub.lastErrorMessage}
                     </span>
                   )}
-                  <span className="flex gap-4 max-sm:col-start-2 sm:col-start-4 sm:row-start-1">
+                  <span
+                    className={`flex gap-4 sm:row-start-1 sm:justify-end ${showTime ? 'sm:col-start-4' : 'sm:col-start-3'} ${col}`}
+                  >
                     <Link
                       href={`/w/${workspaceId}/publications/${pub.id}`}
-                      className="font-semibold underline decoration-[1.5px] underline-offset-4 hover:decoration-signal"
+                      className="font-medium text-brand underline-offset-4 hover:underline"
                     >
                       Details
                     </Link>
@@ -362,7 +414,7 @@ function PostRow({
                       <a
                         href={pub.providerPostUrl}
                         rel="noopener"
-                        className="font-semibold underline decoration-[1.5px] underline-offset-4 hover:decoration-signal"
+                        className="font-medium text-brand underline-offset-4 hover:underline"
                       >
                         View post
                       </a>

@@ -3,6 +3,7 @@ import { Shell } from '@/components/shell';
 import { Badge, Button, Card, Input, Notice, QueryNotices, Table } from '@/components/ui';
 import { api, fmt } from '@/lib/api';
 import { loadWorkspace } from '@/lib/workspace';
+import { PlatformIcon, type PlatformId } from '@/components/brand-icons';
 
 interface Account {
   id: string;
@@ -106,7 +107,7 @@ export default async function ConnectionsPage({
         error={q.error}
       />
 
-      <Card title="Notion">
+      <Card title="Notion" icon={<PlatformIcon id="notion" size={20} />}>
         {pending && (
           <Notice kind="info">
             Notion is connected but not set up yet.{' '}
@@ -189,7 +190,7 @@ export default async function ConnectionsPage({
       {groups.map((g) => {
         const rows = active.filter(g.filter);
         return (
-          <Card key={g.title} title={g.title}>
+          <Card key={g.title} title={g.title} icon={<GroupIcons title={g.title} />}>
             {!g.enabled ? (
               <p className="text-sm text-[var(--muted)]">
                 Not enabled for this workspace or not configured on this server.
@@ -248,5 +249,23 @@ export default async function ConnectionsPage({
         );
       })}
     </Shell>
+  );
+}
+
+/** Platform marks for a connection group, from its title (LinkedIn, X, Facebook and Instagram). */
+function GroupIcons({ title }: { title: string }) {
+  const ids: PlatformId[] = title.startsWith('LinkedIn')
+    ? ['linkedin']
+    : title === 'X'
+      ? ['x']
+      : title.startsWith('Facebook')
+        ? ['facebook', 'instagram']
+        : [];
+  return (
+    <span className="flex gap-1">
+      {ids.map((id) => (
+        <PlatformIcon key={id} id={id} size={20} />
+      ))}
+    </span>
   );
 }

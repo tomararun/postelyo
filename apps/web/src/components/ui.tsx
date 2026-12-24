@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { Icon } from '@/components/icons';
-import { Marker, type Kind } from '@/components/status';
+import { MarkedLabel, type Kind } from '@/components/status';
 
 /*
- * Dashboard primitives in the station board world (DESIGN.md): square corners, hairline rules,
- * navy actions, status as word + shape. Every dashboard page is built from these.
+ * Dashboard primitives, revision 2 (docs/visual-design.md R2.5): the modern SaaS look, light and
+ * calm. Rounded white cards with hairline rings and soft shadows, one indigo for actions, states
+ * as soft pills with an icon and a word. Every dashboard page is built from these.
  */
 
 export function Button({
@@ -18,8 +19,8 @@ export function Button({
 }: {
   children: ReactNode;
   /**
-   * `danger` marks a reversible removal (disconnect, revoke, leave) and looks like `secondary`:
-   * red is reserved for alarms. `destructive` is only for typed-confirmation deletes.
+   * `danger` marks a reversible removal (disconnect, revoke, leave) and looks like `secondary`;
+   * `destructive` (red fill) is only for typed-confirmation deletes.
    */
   variant?: 'primary' | 'secondary' | 'danger' | 'destructive' | 'link';
   type?: 'submit' | 'button';
@@ -28,15 +29,17 @@ export function Button({
   href?: string;
 }) {
   const base =
-    'inline-flex items-center justify-center gap-1.5 text-sm font-semibold whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50';
+    'inline-flex items-center justify-center gap-1.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-all disabled:pointer-events-none disabled:opacity-50';
+  const secondary =
+    'h-9 px-3.5 bg-white text-ink ring-1 ring-line shadow-soft hover:ring-[#cfd3e3] hover:bg-paper active:translate-y-px';
   const styles = {
-    primary: 'h-10 px-4 bg-navy text-white hover:bg-[#1a3561] active:translate-y-px',
-    secondary:
-      'h-10 px-4 border-[1.5px] border-navy bg-white text-navy hover:bg-ground active:translate-y-px',
-    danger:
-      'h-10 px-4 border-[1.5px] border-navy bg-white text-navy hover:bg-ground active:translate-y-px',
-    destructive: 'h-10 px-4 bg-alarm text-white hover:bg-[#a8221a] active:translate-y-px',
-    link: 'px-0 text-navy underline decoration-[1.5px] underline-offset-4 hover:decoration-signal hover:decoration-[3px]',
+    primary:
+      'h-9 px-3.5 bg-brand text-white shadow-[0_6px_16px_-8px_rgb(79_70_229/0.8)] hover:bg-brand-deep active:translate-y-px',
+    secondary,
+    danger: secondary,
+    destructive:
+      'h-9 px-3.5 bg-bad text-white shadow-[0_6px_16px_-8px_rgb(194_38_28/0.7)] hover:bg-[#a51f17] active:translate-y-px',
+    link: 'px-0 text-brand underline-offset-4 hover:underline',
   }[variant];
   if (href) {
     return (
@@ -57,19 +60,27 @@ export function Card({
   description,
   children,
   actions,
+  icon,
 }: {
   title?: string;
   description?: string;
   children: ReactNode;
   actions?: ReactNode;
+  /** Optional mark before the title (for example a platform icon). */
+  icon?: ReactNode;
 }) {
   return (
-    <section className="border border-rule bg-white">
+    <section className="rounded-2xl bg-white shadow-soft ring-1 ring-line">
       {(title || actions) && (
-        <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-navy px-5 py-4 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
           <div>
-            {title && <h2 className="text-lg font-bold tracking-[-0.01em]">{title}</h2>}
-            {description && <p className="mt-1 text-sm leading-6 text-ink-2">{description}</p>}
+            {title && (
+              <h2 className="flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em]">
+                {icon}
+                {title}
+              </h2>
+            )}
+            {description && <p className="mt-0.5 text-sm leading-6 text-ink-soft">{description}</p>}
           </div>
           {actions}
         </div>
@@ -80,10 +91,10 @@ export function Card({
 }
 
 /**
- * Two jobs, kept apart (DESIGN.md Word and Shape rule):
+ * Two jobs, kept apart:
  * - `neutral`: a plain tag for things that are not states (a role, "you", "AI assisted").
- * - `success` / `warning` / `danger`: a state, drawn like every status: word + shape marker,
- *   unboxed, sentence case. Danger is only for alarm states (revoked, error).
+ * - `success` / `warning` / `danger`: a state, drawn like every status: a soft pill with an icon
+ *   and the word in sentence case.
  */
 export function Badge({
   children,
@@ -92,31 +103,33 @@ export function Badge({
   children: ReactNode;
   tone?: 'neutral' | 'success' | 'warning' | 'danger';
 }) {
-  const text =
-    typeof children === 'string'
-      ? children.charAt(0).toUpperCase() + children.slice(1).replace(/_/g, ' ')
-      : children;
   if (tone === 'neutral') {
+    const text =
+      typeof children === 'string'
+        ? children.charAt(0).toUpperCase() + children.slice(1).replace(/_/g, ' ')
+        : children;
     return (
-      <span className="inline-flex items-center bg-ground px-1.5 py-0.5 text-xs font-semibold whitespace-nowrap text-ink-2">
+      <span className="inline-flex items-center rounded-full bg-[#f1f2f7] px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-ink-soft">
         {text}
       </span>
     );
   }
   const kind: Kind = { success: 'done', warning: 'active', danger: 'alarm' }[tone] as Kind;
-  const color = { success: 'text-go', warning: 'text-navy', danger: 'text-alarm' }[tone];
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap ${color}`}
-    >
-      <Marker kind={kind} />
-      {text}
-    </span>
+  const label =
+    typeof children === 'string'
+      ? children.charAt(0).toUpperCase() + children.slice(1).replace(/_/g, ' ')
+      : null;
+  return label !== null ? (
+    <MarkedLabel label={label} kind={kind} />
+  ) : (
+    <MarkedLabel label="" kind={kind}>
+      {children}
+    </MarkedLabel>
   );
 }
 
 const fieldClass =
-  'h-10 w-full border-[1.5px] border-navy bg-white px-3 text-sm text-navy placeholder:text-[#5a6a80] focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-navy';
+  'h-10 w-full rounded-lg bg-white px-3 text-sm text-ink shadow-soft ring-1 ring-line transition-shadow placeholder:text-ink-faint hover:ring-[#cfd3e3] focus:ring-2 focus:ring-brand focus:outline-none';
 
 export function Input({
   name,
@@ -135,7 +148,7 @@ export function Input({
 }) {
   return (
     <label className="block text-sm">
-      <span className="mb-1.5 block font-semibold text-ink-2">{label}</span>
+      <span className="mb-1.5 block font-medium text-ink">{label}</span>
       <input
         name={name}
         type={type}
@@ -174,7 +187,7 @@ export function Select({
   );
   return label ? (
     <label className="block text-sm">
-      <span className="mb-1.5 block font-semibold text-ink-2">{label}</span>
+      <span className="mb-1.5 block font-medium text-ink">{label}</span>
       {select}
     </label>
   ) : (
@@ -203,22 +216,23 @@ function labelCells(rows: ReactNode, head: string[]): ReactNode {
 
 export function Table({ head, children }: { head: string[]; children: ReactNode }) {
   return (
-    <div className="-mx-5 overflow-x-auto sm:-mx-6">
-      <table className="ui-table w-full text-sm [&_td]:px-5 [&_td]:py-3 [&_td]:align-top sm:[&_td]:px-6 [&_tbody_tr:hover]:bg-[#f5f7fa]">
+    // A table that opens a card sits flush under the card header (no blank band, no double rule).
+    <div className="ui-table-wrap -mx-5 overflow-x-auto sm:-mx-6">
+      <table className="ui-table w-full text-sm [&_td]:px-5 [&_td]:py-3 [&_td]:align-middle sm:[&_td]:px-6 [&_tbody_tr:hover]:bg-paper">
         <thead>
-          <tr className="border-b border-navy text-left">
+          <tr className="border-b border-line bg-[#fafbfd] text-left">
             {head.map((h, i) => (
               <th
                 key={`${h}-${i}`}
                 scope="col"
-                className="px-5 py-2.5 font-narrow text-xs font-semibold tracking-[0.12em] whitespace-nowrap text-ink-2 uppercase sm:px-6"
+                className="px-5 py-2.5 text-xs font-medium whitespace-nowrap text-ink-faint sm:px-6"
               >
                 {h}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-rule">{labelCells(children, head)}</tbody>
+        <tbody className="divide-y divide-line">{labelCells(children, head)}</tbody>
       </table>
     </div>
   );
@@ -232,24 +246,22 @@ export function Notice({
   children: ReactNode;
 }) {
   const tones = {
-    info: 'border-rule bg-ground text-navy',
-    error: 'border-alarm bg-[#fdf0ee] text-[#7d1a12]',
-    success: 'border-go bg-[#edf7f0] text-[#14552a]',
+    info: 'bg-brand-soft text-[#2e2a8f] ring-[#dcdfff] [&_svg]:text-brand',
+    error: 'bg-bad-soft text-[#7f1d16] ring-[#f6d3cf] [&_svg]:text-bad',
+    success: 'bg-ok-soft text-[#14532d] ring-[#cdebd9] [&_svg]:text-ok',
   }[kind];
   const icon = kind === 'error' ? 'alert' : kind === 'success' ? 'check' : 'info';
   const word = { info: 'Note', error: 'Problem', success: 'Done' }[kind];
   return (
     <div
       role={kind === 'error' ? 'alert' : 'status'}
-      className={`flex gap-2.5 border-[1.5px] px-4 py-3 text-sm leading-6 ${tones}`}
+      className={`flex gap-2.5 rounded-xl px-4 py-3 text-sm leading-6 ring-1 ring-inset ${tones}`}
     >
       <span className="mt-[3px] shrink-0">
         <Icon name={icon} />
       </span>
       <div className="min-w-0">
-        <span className="mr-2 font-narrow text-xs font-bold tracking-[0.12em] uppercase">
-          {word}
-        </span>
+        <span className="mr-1.5 font-semibold">{word}:</span>
         {children}
       </div>
     </div>

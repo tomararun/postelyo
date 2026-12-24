@@ -23,7 +23,7 @@ export function SecretForm({
       {state.error && (
         <p
           role="alert"
-          className="border-[1.5px] border-alarm bg-[#fdf0ee] px-4 py-3 text-sm text-[#7d1a12]"
+          className="rounded-xl bg-bad-soft px-4 py-3 text-sm text-[#7f1d16] ring-1 ring-[#f6d3cf] ring-inset"
         >
           {state.error}
         </p>
@@ -31,12 +31,12 @@ export function SecretForm({
       {state.secret && (
         <div
           role="status"
-          className="space-y-2 border-[1.5px] border-go bg-[#edf7f0] px-4 py-3 text-sm text-[#14552a]"
+          className="space-y-2 rounded-xl bg-ok-soft px-4 py-3 text-sm text-[#14532d] ring-1 ring-[#cdebd9] ring-inset"
         >
           <p className="font-semibold">
             {state.label ?? 'Secret'}: copy it now, it is not shown again.
           </p>
-          <code className="block bg-white px-2 py-1.5 font-mono text-xs break-all text-navy">
+          <code className="block rounded-lg bg-white px-2 py-1.5 font-mono text-xs break-all text-ink">
             {state.secret}
           </code>
         </div>
@@ -45,7 +45,7 @@ export function SecretForm({
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex h-10 items-center justify-center bg-navy px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1a3561] disabled:opacity-50"
+        className="inline-flex h-9 items-center justify-center rounded-lg bg-brand px-3.5 text-sm font-semibold text-white shadow-[0_6px_16px_-8px_rgb(79_70_229/0.8)] transition-colors hover:bg-brand-deep disabled:opacity-50"
       >
         {pending ? 'Working…' : submitLabel}
       </button>

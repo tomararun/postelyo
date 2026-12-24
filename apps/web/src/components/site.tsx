@@ -1,29 +1,19 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { requestMagicLink } from '@/app/actions';
+import { BrandMark } from '@/components/brand-icons';
 
 /*
- * Public-site chrome in the station board world (docs/visual-design.md). Every public page wraps
- * its content in `.site`, which switches the type to Archivo and the focus ring to navy.
+ * Public-site chrome, revision 2 (docs/visual-design.md R2): the modern SaaS look. Every public
+ * page wraps its content in `.site`, which sets Geist and the indigo focus ring.
  */
 
-/** Wordmark: a navy station-sign plate with a yellow bar, then the name. */
-export function Wordmark({ onNavy = false }: { onNavy?: boolean }) {
+export function Wordmark({ dark = false, size = 30 }: { dark?: boolean; size?: number }) {
   return (
     <span className="inline-flex items-center gap-2.5">
+      <BrandMark size={size} />
       <span
-        aria-hidden="true"
-        className={`relative inline-flex h-8 w-8 items-center justify-center font-narrow text-[19px] font-bold ${
-          onNavy ? 'bg-signal text-navy' : 'bg-navy text-white'
-        }`}
-      >
-        P
-        <span
-          className={`absolute inset-x-1.5 bottom-1 h-[3px] ${onNavy ? 'bg-navy' : 'bg-signal'}`}
-        />
-      </span>
-      <span
-        className={`text-[19px] font-extrabold tracking-[-0.01em] ${onNavy ? 'text-white' : 'text-navy'}`}
+        className={`text-[18px] font-semibold tracking-[-0.02em] ${dark ? 'text-white' : 'text-ink'}`}
       >
         Postelyo
       </span>
@@ -32,78 +22,87 @@ export function Wordmark({ onNavy = false }: { onNavy?: boolean }) {
 }
 
 const NAV: [string, string][] = [
+  ['Product', '/#product'],
   ['How it works', '/#how-it-works'],
-  ['Platforms', '/#platforms'],
   ['Pricing', '/pricing'],
   ['FAQ', '/#faq'],
 ];
 
-/** Header for the public pages; the right side adapts to the visitor's session. */
-export function SiteHeader({ signedIn }: { signedIn: boolean }) {
+/** Sticky header. `dark` sits on the ink hero; `light` on paper pages. */
+export function SiteHeader({ signedIn, dark = false }: { signedIn: boolean; dark?: boolean }) {
+  const shell = dark
+    ? 'on-dark border-white/10 bg-ink/70 text-white supports-[backdrop-filter]:bg-ink/55'
+    : 'border-line/80 bg-white/80 text-ink supports-[backdrop-filter]:bg-white/65';
+  const link = dark ? 'text-mist hover:text-white' : 'text-ink-soft hover:text-ink';
   return (
-    <header className="sticky top-0 z-30 border-b border-rule bg-white">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-12">
-        <Link href="/" aria-label="Postelyo home">
-          <Wordmark />
+    <header className={`sticky top-0 z-40 border-b backdrop-blur-xl ${shell}`}>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
+        <Link href="/" aria-label="Postelyo home" className="rounded-lg">
+          <Wordmark dark={dark} />
         </Link>
-        <nav
-          aria-label="Main"
-          className="hidden items-center gap-8 text-[15px] font-medium md:flex"
-        >
+        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {NAV.map(([label, href]) => (
             <Link
               key={href}
               href={href}
-              className="text-ink-2 underline-offset-[6px] hover:text-navy hover:underline"
+              className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${link}`}
             >
               {label}
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-2">
           {signedIn ? (
-            <CtaLink href="/workspaces">Open dashboard</CtaLink>
+            <CtaLink href="/workspaces" variant={dark ? 'light' : 'primary'}>
+              Open dashboard
+            </CtaLink>
           ) : (
             <>
               <Link
                 href="/sign-in"
-                className="hidden px-2 py-2 text-[15px] font-semibold text-navy underline-offset-[6px] hover:underline sm:inline-flex"
+                className={`hidden rounded-full px-3.5 py-2 text-sm font-medium transition-colors sm:inline-flex ${link}`}
               >
                 Sign in
               </Link>
-              <CtaLink href="/sign-up">Start free</CtaLink>
+              <CtaLink href="/sign-up" variant={dark ? 'light' : 'primary'}>
+                Start free
+              </CtaLink>
             </>
           )}
           <details className="group relative md:hidden">
             <summary
               aria-label="Menu"
-              className="flex h-10 w-10 cursor-pointer list-none items-center justify-center border border-rule text-navy [&::-webkit-details-marker]:hidden"
+              className={`flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full [&::-webkit-details-marker]:hidden ${
+                dark ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-ink/5'
+              }`}
             >
               <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true">
                 <path
                   className="group-open:hidden"
-                  d="M3 6h14M3 10h14M3 14h14"
+                  d="M3.5 6.5h13M3.5 10h13M3.5 13.5h13"
                   stroke="currentColor"
-                  strokeWidth="1.8"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
                 />
                 <path
                   className="hidden group-open:block"
-                  d="M5 5l10 10M15 5L5 15"
+                  d="M5.5 5.5l9 9M14.5 5.5l-9 9"
                   stroke="currentColor"
-                  strokeWidth="1.8"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
                 />
               </svg>
             </summary>
             <nav
               aria-label="Main"
-              className="absolute top-12 right-0 w-56 border border-navy bg-white py-2 shadow-[0_12px_28px_-10px_rgb(13_34_64/0.35)]"
+              className="absolute top-12 right-0 w-60 rounded-2xl border border-line bg-white p-2 text-ink shadow-lift"
             >
               {[...NAV, ...(signedIn ? [] : [['Sign in', '/sign-in'] as [string, string]])].map(
                 ([label, href]) => (
                   <Link
                     key={href}
                     href={href}
-                    className="block px-4 py-3 text-[15px] font-semibold text-navy hover:bg-ground"
+                    className="block rounded-xl px-3.5 py-3 text-[15px] font-medium hover:bg-paper"
                   >
                     {label}
                   </Link>
@@ -126,18 +125,19 @@ export function CtaLink({
   href: string;
   children: ReactNode;
   size?: 'md' | 'lg';
-  variant?: 'primary' | 'secondary' | 'light';
+  variant?: 'primary' | 'secondary' | 'light' | 'ghost-dark';
 }) {
-  const sizes = { md: 'h-10 px-4 text-[15px]', lg: 'h-13 px-6 text-base' }[size];
+  const sizes = { md: 'h-10 px-4.5 text-sm', lg: 'h-12 px-6 text-[15px]' }[size];
   const variants = {
-    primary: 'bg-navy text-white hover:bg-[#1a3561]',
-    secondary: 'border-[1.5px] border-navy bg-white text-navy hover:bg-ground',
-    light: 'bg-signal text-navy hover:bg-[#ffd633]',
+    primary: 'bg-brand text-white shadow-[0_8px_20px_-8px_rgb(79_70_229/0.7)] hover:bg-brand-deep',
+    secondary: 'bg-white text-ink ring-1 ring-line shadow-soft hover:ring-[#cfd3e3]',
+    light: 'bg-white text-ink shadow-[0_8px_24px_-10px_rgb(0_0_0/0.5)] hover:bg-[#eef0ff]',
+    'ghost-dark': 'text-white ring-1 ring-white/20 hover:bg-white/10',
   }[variant];
   return (
     <Link
       href={href}
-      className={`inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap transition-colors active:translate-y-px ${sizes} ${variants}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-all hover:-translate-y-px active:translate-y-0 ${sizes} ${variants}`}
     >
       {children}
     </Link>
@@ -146,58 +146,59 @@ export function CtaLink({
 
 /**
  * Email field + Start free, posting straight to the magic-link sign-up (same action and fields
- * as the sign-up page). `onNavy` uses the yellow button on the board colour.
+ * as the sign-up page).
  */
 export function SignupForm({
-  onNavy = false,
+  dark = false,
   id = 'signup-email',
+  center = false,
 }: {
-  onNavy?: boolean;
+  dark?: boolean;
   id?: string;
+  center?: boolean;
 }) {
   return (
-    <form action={requestMagicLink} className="w-full max-w-xl">
-      <label
-        htmlFor={id}
-        className={`mb-2 block text-sm font-semibold ${onNavy ? 'text-board-muted' : 'text-ink-2'}`}
-      >
+    <form action={requestMagicLink} className={`w-full max-w-md ${center ? 'mx-auto' : ''}`}>
+      <label htmlFor={id} className="sr-only">
         Work email
       </label>
-      <div className={`flex flex-col gap-2 sm:flex-row sm:gap-0 ${onNavy ? '' : ''}`}>
+      <div
+        className={`flex flex-col gap-2 rounded-2xl p-1.5 sm:flex-row sm:gap-1 sm:rounded-full ${
+          dark
+            ? 'bg-white/8 ring-1 ring-white/15 backdrop-blur'
+            : 'bg-white shadow-soft ring-1 ring-line'
+        }`}
+      >
         <input
           id={id}
           name="email"
           type="email"
           required
           autoComplete="email"
-          placeholder="you@company.com"
-          className={`h-13 w-full min-w-0 border-[1.5px] sm:flex-1 px-4 text-base text-navy placeholder:text-[#5a6a80] focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 ${
-            onNavy
-              ? 'border-white bg-white focus-visible:outline-signal'
-              : 'border-navy bg-white focus-visible:outline-navy'
+          placeholder="Work email"
+          className={`h-11 min-w-0 rounded-xl bg-transparent px-4 text-[15px] focus:outline-none sm:flex-1 sm:rounded-full ${
+            dark ? 'text-white placeholder:text-[#a3abc6]' : 'text-ink placeholder:text-ink-faint'
           }`}
         />
         <input type="hidden" name="next" value="/welcome" />
         <input type="hidden" name="from" value="sign-up" />
         <button
           type="submit"
-          className={`h-13 px-6 text-base font-semibold whitespace-nowrap transition-colors active:translate-y-px ${
-            onNavy
-              ? 'bg-signal text-navy hover:bg-[#ffd633]'
-              : 'bg-navy text-white hover:bg-[#1a3561]'
-          }`}
+          className="h-11 rounded-xl bg-brand px-5 text-[15px] font-semibold whitespace-nowrap text-white shadow-[0_8px_20px_-8px_rgb(79_70_229/0.8)] transition-colors hover:bg-brand-deep sm:rounded-full"
         >
           Start free
         </button>
       </div>
-      <p className={`mt-2.5 text-sm ${onNavy ? 'text-board-muted' : 'text-ink-2'}`}>
+      <p
+        className={`mt-3 text-[13px] ${center ? 'text-center' : ''} ${dark ? 'text-[#a3abc6]' : 'text-ink-faint'}`}
+      >
         Free plan, no card needed. We email you a one-time sign-in link.
       </p>
     </form>
   );
 }
 
-/** Inline message on public pages (sign-in, sign-up, legal). Text first, colour second. */
+/** Inline message on public pages (sign-in, sign-up, legal). */
 export function SiteNotice({
   kind = 'info',
   children,
@@ -206,17 +207,15 @@ export function SiteNotice({
   children: ReactNode;
 }) {
   const tone = {
-    info: 'border-rule bg-ground text-navy',
-    error: 'border-alarm bg-[#fdf0ee] text-[#7d1a12]',
-    success: 'border-go bg-[#edf7f0] text-[#14552a]',
+    info: 'bg-brand-soft text-[#2e2a8f] ring-[#dcdfff]',
+    error: 'bg-bad-soft text-[#7f1d16] ring-[#f6d3cf]',
+    success: 'bg-ok-soft text-[#14532d] ring-[#cdebd9]',
   }[kind];
-  const word = { info: 'Note', error: 'Problem', success: 'Done' }[kind];
   return (
     <div
       role={kind === 'error' ? 'alert' : 'status'}
-      className={`border-[1.5px] px-4 py-3 text-sm leading-6 ${tone}`}
+      className={`rounded-xl px-4 py-3 text-sm leading-6 ring-1 ring-inset ${tone}`}
     >
-      <span className="mr-2 font-narrow text-xs font-bold tracking-[0.12em] uppercase">{word}</span>
       {children}
     </div>
   );
@@ -225,13 +224,14 @@ export function SiteNotice({
 export function SiteFooter() {
   const year = new Date().getUTCFullYear();
   return (
-    <footer className="on-navy bg-navy text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:px-12">
+    <footer className="on-dark relative bg-ink text-white">
+      <div aria-hidden="true" className="brand-gradient absolute inset-x-0 top-0 h-px opacity-70" />
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div>
-          <Link href="/" aria-label="Postelyo home">
-            <Wordmark onNavy />
+          <Link href="/" aria-label="Postelyo home" className="inline-flex rounded-lg">
+            <Wordmark dark />
           </Link>
-          <p className="mt-4 max-w-xs text-[15px] leading-6 text-board-muted">
+          <p className="mt-4 max-w-xs text-sm leading-6 text-mist">
             Plan your social content in Notion. Postelyo publishes it on time, exactly once, and
             writes the result back to the page.
           </p>
@@ -239,8 +239,8 @@ export function SiteFooter() {
         <FooterCol
           title="Product"
           links={[
+            ['Product', '/#product'],
             ['How it works', '/#how-it-works'],
-            ['Platforms', '/#platforms'],
             ['Pricing', '/pricing'],
             ['FAQ', '/#faq'],
           ]}
@@ -261,8 +261,8 @@ export function SiteFooter() {
           ]}
         />
       </div>
-      <div className="border-t border-navy-rule">
-        <p className="mx-auto max-w-7xl px-4 py-6 text-xs leading-5 text-board-muted sm:px-6 lg:px-12">
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-6xl px-4 py-6 text-xs leading-5 text-[#8b93b0] sm:px-6">
           © {year} Postelyo. Notion, LinkedIn, X, Facebook and Instagram are trademarks of their
           respective owners.
         </p>
@@ -274,13 +274,11 @@ export function SiteFooter() {
 function FooterCol({ title, links }: { title: string; links: [string, string][] }) {
   return (
     <div>
-      <p className="font-narrow text-xs font-bold tracking-[0.14em] text-signal uppercase">
-        {title}
-      </p>
-      <ul className="mt-4 space-y-2.5 text-[15px]">
+      <p className="text-sm font-semibold text-white">{title}</p>
+      <ul className="mt-4 space-y-2.5 text-sm">
         {links.map(([label, href]) => (
-          <li key={href}>
-            <Link href={href} className="text-white underline-offset-4 hover:underline">
+          <li key={label}>
+            <Link href={href} className="text-mist transition-colors hover:text-white">
               {label}
             </Link>
           </li>

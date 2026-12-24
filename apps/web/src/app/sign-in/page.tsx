@@ -21,7 +21,7 @@ export default async function SignInPage({
   return (
     <AuthLayout>
       <AuthTitle>Welcome back</AuthTitle>
-      <p className="mt-3 text-base leading-7 text-ink-2">
+      <p className="mt-3 text-base leading-7 text-ink-soft">
         Sign in with your email. We&apos;ll send you a one-time link, no password needed.
       </p>
       <div className="mt-8 space-y-4">
@@ -34,13 +34,13 @@ export default async function SignInPage({
         {devLink && <DevLinkNotice href={devLink} />}
         {error && <SiteNotice kind="error">{error}</SiteNotice>}
         <EmailForm next={target} from="sign-in" sent={sent} label="Continue with email" />
-        <p className="pt-2 text-base text-ink-2">
+        <p className="pt-2 text-[15px] text-ink-soft">
           New to Postelyo?{' '}
-          <Link href="/sign-up" className="font-semibold text-navy underline underline-offset-4">
+          <Link href="/sign-up" className="font-semibold text-brand hover:underline">
             Create a free account
           </Link>
         </p>
-        <p className="text-sm text-ink-2">
+        <p className="text-sm text-ink-faint">
           Teams on single sign-on are sent to their identity provider automatically.
         </p>
       </div>

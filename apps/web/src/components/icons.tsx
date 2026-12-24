@@ -142,20 +142,3 @@ export function Icon({ name, className }: { name: IconName; className?: string }
       );
   }
 }
-
-/** The station-sign plate: navy square, white narrow "P", yellow bar. Matches Wordmark in site.tsx. */
-export function Logo({ size = 32 }: { size?: number }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="relative inline-flex shrink-0 items-center justify-center bg-navy font-narrow font-bold text-white"
-      style={{ width: size, height: size, fontSize: Math.round(size * 0.6) }}
-    >
-      P
-      <span
-        className="absolute bg-signal"
-        style={{ left: size * 0.19, right: size * 0.19, bottom: size * 0.125, height: 3 }}
-      />
-    </span>
-  );
-}

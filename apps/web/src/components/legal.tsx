@@ -18,21 +18,21 @@ export const TERMS = [
 
 export function LegalPage({ title, paragraphs }: { title: string; paragraphs: string[] }) {
   return (
-    <div className="site min-h-screen bg-white">
-      <header className="border-b border-rule">
+    <div className="site min-h-screen bg-paper">
+      <header className="border-b border-line bg-white/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-3xl items-center px-5">
-          <Link href="/" aria-label="Postelyo home">
+          <Link href="/" aria-label="Postelyo home" className="rounded-lg">
             <Wordmark />
           </Link>
         </div>
       </header>
       <main className="mx-auto max-w-3xl space-y-6 px-5 py-14">
-        <h1 className="text-4xl leading-[1.05] font-extrabold tracking-[-0.025em] sm:text-5xl">
+        <h1 className="text-4xl leading-[1.08] font-semibold tracking-[-0.03em] sm:text-5xl">
           {title}
         </h1>
         <SiteNotice kind="info">Placeholder text pending legal review.</SiteNotice>
         {paragraphs.map((p) => (
-          <p key={p} className="max-w-[68ch] text-[17px] leading-8 text-ink-2">
+          <p key={p} className="max-w-[68ch] text-[17px] leading-8 text-ink-soft">
             {p}
           </p>
         ))}

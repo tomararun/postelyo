@@ -84,7 +84,7 @@ export default async function SecurityPage({
               {data.tenantKeys.enabled ? (
                 <Badge tone="success">enabled · v{data.tenantKeys.version}</Badge>
               ) : (
-                <Badge>platform key</Badge>
+                <Badge tone="success">Platform key</Badge>
               )}
             </dd>
           </div>

@@ -1,6 +1,6 @@
 # Postelyo – Visual redesign plan
 
-Status: **Step A approved 2026-12-23, built 2026-12-24** · **Step B approved and built 2026-12-24**
+Status: **Step A approved 2026-12-23, built 2026-12-24** · **Step B approved and built 2026-12-24** · Revision 2 approved and built 2026-12-25 (see end)
 Created: 2026-12-23
 Related: [PRODUCT.md](../PRODUCT.md), surface brief `apps/web/.impeccable/surfaces/src-app-page-tsx.md`, decision sketch `.impeccable/mocks/decision/model-pick.html`
 
@@ -79,3 +79,54 @@ No API, server action, route or data changes in either step.
 ## 8. Delivery
 
 Step A is committed and pushed to `staging` after you check it, then step B the same way. Commit messages follow the standing rule (no tool attribution).
+
+---
+
+# Revision 2 – Modern SaaS look (proposed 2026-12-25)
+
+Status: **Approved and built 2026-12-25** (step C website, step D dashboard; both finish reviews: ship)
+
+## R2.1 Why
+
+After using the Station board build locally, the product owner found the website still reads as plain and asked for it to look as attractive and visually rich as other popular SaaS sites. The Station board world (square corners, no gradients, no shadows, no product mockups) is replaced by the familiar modern SaaS look, executed at the craft level of the reference sites.
+
+## R2.2 Decisions (2026-12-25)
+
+| # | Question | Decision |
+|---|----------|----------|
+| V12 | Direction | **Modern SaaS look.** Replaces the Station board world (V3). Content, copy, routes, features and the accessibility rules stay. |
+| V13 | Quality bar | **Buffer / Later, Linear / Vercel, Stripe.** They set the finish level, not a look to copy: friendly social-post previews (Buffer/Later), crisp product UI and motion (Linear/Vercel), rich layered gradients (Stripe). |
+| V14 | Scope | **Website and dashboard**, website first (step C), then dashboard (step D). |
+| V15 | Kept from revision 1 | Status always as word + icon (never colour alone), WCAG 2.2 AA, no invented customers, logos, testimonials or metrics, demo content labelled, plans from the API, the removed claims (V9, V10) stay removed, the Posts board structure (needs action first, time first, reason inline). |
+| V16 | "Early access pricing" | **Removed** from the plan cards, the pricing page note and its description (2026-12-25). |
+
+## R2.3 The new look
+
+- **Colour.** Deep ink `#0b1020` for text and the dark hero band; one brand primary, electric indigo `#4f46e5`, for actions and links; a signature gradient (indigo → violet `#8b5cf6` → coral `#ff7a59` → warm yellow `#ffc83d`) used for the hero glow, the gradient CTA band and highlight borders. Light page ground `#f7f8fc`, white cards. Status colours: green, amber, red, each with an icon. Exact tokens are contrast-checked during the build.
+- **Type.** Geist (UI and headings) and Geist Mono (times, figures, code), via `next/font/google`, replacing Archivo. Large, tight headings; comfortable 16–18px body.
+- **Shape and depth.** Rounded corners (8px controls, 12px cards, 16–24px large panels, pill badges), soft layered shadows, hairline borders, gradient borders on the featured plan and key panels.
+- **Imagery.** Built product mockups in code (crisp, scalable, labelled demo): a Notion-style content database, social post previews for LinkedIn, X, Facebook and Instagram with platform icons, the scheduling board, an analytics chart. Platform icons appear where Postelyo integrates with them (an integrations row, not customer logos).
+- **Motion.** Subtle and purposeful: a slowly shifting hero gradient, mockup elements that animate in once (a post moving from Scheduled to Published), fade-up on scroll, hover lift on cards. Everything respects `prefers-reduced-motion`.
+
+## R2.4 Step C – website
+
+| Area | Change |
+|------|--------|
+| Header / footer | Translucent sticky header with blur, logo mark with gradient, rounded pill CTA; dark footer with gradient hairline. |
+| Homepage hero | Dark ink band with the animated gradient glow; centred headline and email + Start free; below it a large layered product mockup (Notion database → Postelyo → post previews on four platforms, one flipping to Published). |
+| Homepage body | Integrations row with platform icons; how it works in three steps, each with a small UI visual; feature bento grid with mini visuals (approvals, campaigns, analytics chart, AI drafts, API, security); the exactly-once guarantee as an outage timeline card; pricing cards (featured plan with gradient border); FAQ accordion; gradient CTA band. |
+| Pricing, sign-in/up, welcome, legal, OG image | Same look: rounded cards, gradient accents, auth pages with a product-preview side panel. |
+
+## R2.5 Step D – dashboard
+
+Light and calm (V4 stays): white rounded cards on the light ground, soft shadows, indigo primary, sidebar with icons and a rounded active pill, status pills with icon + word, the Posts board restyled with platform icons (post-preview thumbnails are not possible yet: the posts API returns no post text or media to the dashboard; adding them needs an API change), rounded inputs and buttons, mobile drawer kept.
+
+## R2.6 Risks
+
+1. This is the look most competitors share (chosen deliberately, V12); differentiation comes from the Notion-to-platform mockups and the exactly-once story, not the styling.
+2. Platform icons (LinkedIn, X, Facebook, Instagram, Notion) are shown only to name integrations, with the existing trademark notice in the footer.
+3. DESIGN.md is rewritten from the new build; the Station board rules (square corners, no gradients/shadows, Time First as a typographic rule) are retired, but the Posts board's needs-action-first structure is kept.
+
+## R2.7 Verification and delivery
+
+Same as revision 1 (§7–8): typecheck, lint, build, screenshots at 1440 and 390 (dashboard via a throwaway demo database), independent finish review, DESIGN.md rewrite, then commit to `staging` per step after your check.
